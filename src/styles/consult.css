@@ -60,7 +60,7 @@ header {
 }
 .c-hero h1 b { font-weight: 700; color: var(--o); }
 .c-hero .lead { font-size: 20px; font-weight: 400; color: #c4cad4; max-width: 38em; margin: 28px 0 36px; }
-.c-hero .hcta { display: flex; flex-wrap: wrap; gap: 14px; }
+.c-hero .hcta, .pit .hcta, .cta-band .hcta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .btn-line {
   display: inline-flex;
   align-items: center;
@@ -338,6 +338,16 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; }
 }
+
+.plug-band { background: #11161c; color: #fff; padding: 56px 0; }
+.plug-band h2 { color: #fff; max-width: 16em; margin: 0 0 12px; font-weight: 300; }
+.plug-band h2 b { font-weight: 700; color: var(--o); }
+.plug-band p { color: #c4cad4; max-width: 40em; margin: 0 0 22px; }
+.plug-band .hcta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.team-link { margin: 28px 0 0; }
+.team-link a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.c-hero .lead a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cta-band .more, .c-hero .more { white-space: normal; display: inline-block; margin-top: 12px; }
 
 .pit h1 { max-width: 16em; }
 .pit-micro { color: #aab2be; font-size: 14px; margin: 16px 0 0; }

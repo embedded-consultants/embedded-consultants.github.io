@@ -105,6 +105,6 @@ Put your top three candidates in a table and score each 1–5 on: peripheral fit
 
 ## How we help
 
-Embedded Consultants covers hardware, embedded firmware, software, and mechanical design for industrial, consumer, automotive, and medical products. We are happy to review an MCU shortlist or architecture before you commit to layout. It is one of the cheapest points in a project to change course.
+Embedded Consultants covers hardware, [embedded firmware](/services/embedded-firmware/), software, and mechanical design for industrial, consumer, automotive, and medical products. We are happy to review an MCU shortlist or architecture before you commit to layout. It is one of the cheapest points in a project to [change course](/plug-in-team/).
 
-**[Send a project brief and pick a call window](https://embedded-consultants.com/#contact)** for a free 30-minute call. NDA-first is available, and we reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

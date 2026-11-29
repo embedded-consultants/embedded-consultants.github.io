@@ -6,7 +6,7 @@ export const site = {
   legalName: 'Embedded Consultants LLC',
   url: 'https://embedded-consultants.com',
   email: 'contact@embedded-consultants.com',
-  title: 'Electronics Product Development and PCB Design | Embedded Consultants',
+  title: 'Electronics Product Development, Idea to Production | Embedded Consultants',
   description:
     'Electronics product development and PCB design services. Hardware, firmware, software, and mechanical design, from idea to production.',
   schemaDescription:

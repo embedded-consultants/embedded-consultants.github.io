@@ -1,0 +1,15 @@
+---
+interface Props {
+  discipline?: string;
+  location: string;
+}
+const { discipline, location } = Astro.props;
+const first = discipline ? `/contact/?discipline=${discipline}#brief` : '/contact/';
+const verdict = `/contact/?need=${encodeURIComponent('5-Day Project Verdict')}#brief`;
+---
+
+<div class="hcta">
+  <a class="btn btn-primary" href={first} data-umami-event="First Look" data-umami-event-location={location}>Get your free First Look</a>
+  <a class="more" href={verdict} data-umami-event="Verdict" data-umami-event-location={location}>Order the 5-Day Project Verdict</a>
+</div>
+<p class="pit-micro">Free 30-minute call · written First Look within 1 business day · NDA before you share anything</p>

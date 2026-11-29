@@ -115,9 +115,21 @@ const verdict = '5-Day Project Verdict';
   const form = document.querySelector('[data-contact-form]');
   const need = document.querySelector('#need');
   const verdict = '5-Day Project Verdict';
-  const preset = new URLSearchParams(location.search).get('need');
+  const params = new URLSearchParams(location.search);
+  const preset = params.get('need');
   if (need instanceof HTMLSelectElement && preset && [...need.options].some((option) => option.value === preset)) {
     need.value = preset;
+  }
+  const disciplines: Record<string, string> = {
+    hardware: 'Hardware/PCB',
+    firmware: 'Firmware',
+    software: 'Software/App',
+    mechanical: 'Mechanical',
+  };
+  const picked = disciplines[params.get('discipline') || ''];
+  if (picked) {
+    const box = form?.querySelector(`input[name="Disciplines involved"][value="${picked}"]`);
+    if (box instanceof HTMLInputElement) box.checked = true;
   }
   document.querySelector('[data-verdict]')?.addEventListener('click', (event) => {
     event.preventDefault();

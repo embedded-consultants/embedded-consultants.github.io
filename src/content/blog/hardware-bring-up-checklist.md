@@ -146,6 +146,6 @@ Most of these cost almost nothing on the BOM and save hours on the bench.
 
 ## How we help
 
-Embedded Consultants designs boards with bring-up and production test in mind, and brings up hardware together with the firmware that runs on it. If you have new boards on the way, or a board that works on some units and not on others, we can help find the cause quickly. See our [PCB design review checklist](/blog/pcb-design-review-checklist/) for what we review before a board is released.
+Embedded Consultants designs [boards](/services/pcb-design/) with bring-up and production test in mind, and brings up hardware together with the [firmware](/services/embedded-firmware/) that runs on it. If you have new boards on the way, or a board that works on some units and not on others, we can help find the cause quickly. See our [PCB design review checklist](/blog/pcb-design-review-checklist/) for what we review before a board is released.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

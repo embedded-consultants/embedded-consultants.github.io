@@ -107,6 +107,6 @@ That is the part that comes from experience. Patterns such as a buck converter t
 
 ## How we help
 
-Embedded Consultants reviews schematics and layouts, and also takes on electronics product development from prototype toward production. [PCB design services](/#services) are part of that work. If you are a few weeks from releasing a board, a review now is far cheaper than a respin later.
+Embedded Consultants reviews schematics and layouts, and also takes on [electronics product development](/plug-in-team/) from prototype toward production. [PCB design services](/services/pcb-design/) are part of that work. If you are a few weeks from releasing a board, a review now is far cheaper than a respin later.
 
-**[Send a project brief and pick a call window](https://embedded-consultants.com/#contact)**: a free 30-minute call, NDA-first on request, and a reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

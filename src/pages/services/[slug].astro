@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import DiscCta from '../../components/DiscCta.astro';
+import Partners from '../../components/Partners.astro';
+import { breadcrumb, faqPage, graph } from '../../lib/schema';
+import { absolute, site } from '../../config';
+import { disciplinePages } from '../../data/disciplinePages';
+
+export function getStaticPaths() {
+  return disciplinePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const path = `/services/${page.slug}/`;
+const service = {
+  '@type': 'Service',
+  name: page.serviceName,
+  serviceType: page.serviceName,
+  description: page.serviceDescription,
+  url: absolute(path),
+  provider: {
+    '@type': 'Organization',
+    name: site.legalName,
+    url: `${site.url}/`,
+    email: site.email,
+    sameAs: [site.linkedin, site.x],
+  },
+};
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  jsonLd={graph(
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'What we do', path: '/services/' },
+      { name: page.crumb, path },
+    ]),
+    service,
+    faqPage(page.faq, `${absolute(path)}#faq`),
+  )}
+>
+  <main id="main" class="pit">
+    <header class="c-hero">
+      <div class="w" data-reveal>
+        <p class="eyebrow">Home · What we do · {page.crumb}</p>
+        <h1>{page.h1}</h1>
+        <p class="lead">{page.lede}</p>
+        <DiscCta discipline={page.discipline} location={page.slug} />
+      </div>
+    </header>
+    <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
+    <Partners />
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>When teams <b>bring us in</b></h2>
+        <ul class="pit-points">
+          {page.problems.map((item) => <li>{item}</li>)}
+        </ul>
+        {page.problemsNote && <p>{page.problemsNote}</p>}
+      </div>
+    </section>
+
+    <section class="c-sec workband">
+      <div class="w" data-reveal>
+        <h2>{page.scopeTitle}</h2>
+        {page.scopeIntro && <p>{page.scopeIntro}</p>}
+        <ul class="pit-points">
+          {page.scope.map((item) => <li>{item}</li>)}
+        </ul>
+        <p><a class="more" href="/portfolio/">See selected work</a></p>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>What you <b>get</b></h2>
+        <ul class="pit-points">
+          {page.deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w">
+        <h2 data-reveal>How we work in this discipline</h2>
+        <div class="pit-obj">
+          {page.practice.map((item) => (
+            <article data-reveal>
+              <h3>{item.h}</h3>
+              <p>{item.p}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {page.tools && page.tools.length > 0 && (
+      <section class="c-sec">
+        <div class="w" data-reveal>
+          <h2>Tools and standards</h2>
+          <ul class="pit-points">
+            {page.tools.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>Typical engagements</h2>
+        <ul class="pit-points">
+          {page.engagements.map((item) => <li>{item}</li>)}
+        </ul>
+        <p><strong>How it starts:</strong> {page.start}</p>
+        <p><strong>How it's priced:</strong> {page.price}</p>
+        <DiscCta discipline={page.discipline} location={page.slug} />
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>How it fits with the other disciplines</h2>
+        <ul class="pit-points">
+          {page.fit.map((item) => <li set:html={item.html} />)}
+        </ul>
+        {page.fitNote && <p>{page.fitNote}</p>}
+        <p><a class="more" href="/plug-in-team/">How a plug-in team works</a></p>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>From our engineering notes</h2>
+        <ul class="pit-notes">
+          {page.notes.map((note) => <li><a href={note.href}>{note.label}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="c-sec" id="faq">
+      <div class="w faq-grid">
+        <h2>{page.faqTitle}</h2>
+        <div>
+          {page.faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="w">
+        <h2>{page.finalTitle}</h2>
+        <div>
+          <p>{page.finalText}</p>
+          <DiscCta discipline={page.discipline} location={page.slug} />
+          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

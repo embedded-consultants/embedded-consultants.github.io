@@ -13,8 +13,9 @@ const showBlog = (await publishedPosts()).length > 0;
       <Logo alt="Embedded Consultants" />
     </a>
     <ul class="nav-links" id="site-nav" data-nav-panel>
-      <li><a href={to('services')}>What we do</a></li>
+      <li><a href="/services/">What we do</a></li>
       <li><a href={to('industries')}>Industries</a></li>
+      <li><a href="/plug-in-team/">Plug-in team</a></li>
       <li><a href="/portfolio/">Our work</a></li>
       {showBlog && <li><a href="/blog/">Insights</a></li>}
       <li><a href="/contact/">Contact</a></li>

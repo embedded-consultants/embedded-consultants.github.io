@@ -99,6 +99,6 @@ As a practical rule, aim for at least 6 dB of margin below limits in pre-complia
 
 ## How we help
 
-Embedded Consultants designs hardware with EMC in mind from the first schematic, and supports teams in troubleshooting emissions and immunity issues before formal testing. We work across industrial, consumer, automotive and medical products.
+Embedded Consultants designs [hardware](/services/pcb-design/) with EMC in mind from the first schematic, and [supports teams](/plug-in-team/) in troubleshooting emissions and immunity issues before formal testing. We work across industrial, consumer, automotive and medical products.
 
-**[Send a project brief and pick a call window](https://embedded-consultants.com/#contact)** for a free 30-minute call. NDA-first is available, and we reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

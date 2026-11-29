@@ -98,6 +98,6 @@ Plus the applicable regulation for your market, such as FDA requirements in the 
 
 Most of the cost in these domains comes from late discoveries: an insulation distance that cannot be achieved in the enclosure, a non-qualified component on a critical path, or software developed without the required lifecycle evidence. Foresight here is worth far more than speed.
 
-Embedded Consultants has worked on industrial, consumer, automotive and medical electronics for around a decade, covering hardware, firmware, software and mechanical design, from prototype to mass production. We can help you scope the regulatory impact on your design early and build products that are ready for certification.
+Embedded Consultants has worked on industrial, consumer, automotive and medical electronics for around a decade, covering [hardware, firmware, software and mechanical design](/services/), [from prototype to mass production](/plug-in-team/). We can help you scope the regulatory impact on your design early and build products that are ready for certification.
 
-**[Send a project brief and pick a call window](https://embedded-consultants.com/#contact)**: a free 30-minute call, NDA-first if required, and a reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

@@ -142,6 +142,6 @@ That page does more for the schedule than any Gantt chart.
 
 ## How we help
 
-Embedded Consultants covers hardware, [PCB design](/services/), embedded firmware, software and mechanical design, so one team can carry a product through EVT, DVT and PVT instead of handing it between vendors at each gate. If you have a working prototype and need a realistic path to production, we can help you define the stages and their exit criteria.
+Embedded Consultants covers hardware, [PCB design](/services/pcb-design/), embedded firmware, software and mechanical design, so [one team](/plug-in-team/) can carry a product through EVT, DVT and PVT instead of handing it between vendors at each gate. If you have a working prototype and need a realistic path to production, we can help you define the stages and their exit criteria.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

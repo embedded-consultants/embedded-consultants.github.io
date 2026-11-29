@@ -120,6 +120,6 @@ When a part is scarce, independent brokers may be the only ones with stock. Part
 
 ## How we help
 
-Embedded Consultants designs industrial electronics to stay buildable, from part selection and approved alternates to firmware that can follow a hardware change. We also review existing products facing end-of-life notices and help choose between last-time buy, alternate and redesign. If a part on your BOM has just gone end-of-life, or you want a lifecycle review before the next production order, talk to us.
+Embedded Consultants designs industrial electronics to stay buildable, from [part selection](/services/pcb-design/) and approved alternates to firmware that can follow a hardware change. We also review existing products facing end-of-life notices and help choose between last-time buy, alternate and [redesign](/plug-in-team/). If a part on your BOM has just gone end-of-life, or you want a lifecycle review before the next production order, talk to us.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

@@ -111,6 +111,6 @@ Connected products increasingly need a documented update and vulnerability handl
 
 ## How we help
 
-Embedded Consultants develops firmware and the surrounding hardware and software for connected products, from bootloader and OTA design to production programming and fleet tooling. If you are planning a connected product, or retrofitting updates to an existing one, we can help get the architecture right before it is in thousands of devices.
+Embedded Consultants develops [firmware](/services/embedded-firmware/) and the [surrounding hardware and software](/plug-in-team/) for connected products, from bootloader and OTA design to production programming and fleet tooling. If you are planning a connected product, or retrofitting updates to an existing one, we can help get the architecture right before it is in thousands of devices.
 
-**[Send a project brief and pick a call window](https://embedded-consultants.com/#contact)** for a free 30-minute call. NDA-first on request, with a reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

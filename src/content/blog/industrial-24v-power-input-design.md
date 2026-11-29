@@ -130,6 +130,6 @@ Test with repeated dips and slow ramps, not only with clean power cycles.
 
 ## How we help
 
-Industrial electronics is our main focus. We design power inputs, I/O and field interfaces as part of complete hardware and firmware development, and we review existing designs that fail in the field or at the test lab. If your input stage has a question mark over it, a review before the next build is far cheaper than a field return.
+Industrial electronics is our main focus. We design [power inputs](/services/pcb-design/), I/O and field interfaces as part of complete [hardware and firmware development](/plug-in-team/), and we review existing designs that fail in the field or at the test lab. If your input stage has a question mark over it, a review before the next build is far cheaper than a field return.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

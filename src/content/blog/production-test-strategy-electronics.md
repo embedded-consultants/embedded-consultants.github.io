@@ -134,6 +134,6 @@ A fixture is a production tool and wears out. Plan for:
 
 ## How we help
 
-Embedded Consultants plans production test alongside the hardware and firmware, so test points, factory modes and programming flows exist before the factory asks for them. We can review a design for testability, write the test specification, or develop test firmware and station software with your contract manufacturer. For the wider picture, see our guide to [EVT, DVT and PVT](/blog/hardware-prototype-to-production-evt-dvt-pvt/).
+Embedded Consultants plans [production test](/services/product-software/) alongside the [hardware and firmware](/plug-in-team/), so test points, factory modes and programming flows exist before the factory asks for them. We can review a design for testability, write the test specification, or develop test firmware and station software with your contract manufacturer. For the wider picture, see our guide to [EVT, DVT and PVT](/blog/hardware-prototype-to-production-evt-dvt-pvt/).
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

@@ -59,6 +59,17 @@ const industries = [
       </div>
     </header>
 
+    <section class="plug-band">
+      <div class="w" data-reveal>
+        <h2>Short on engineers? <b>Plug in a full product team.</b></h2>
+        <p>Your engineer left and the launch date didn't move. Hiring takes months. Your roadmap doesn't wait.</p>
+        <div class="hcta">
+          <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="home-band">Get your free First Look</a>
+          <a class="btn-line" href="/plug-in-team/">See how it works →</a>
+        </div>
+      </div>
+    </section>
+
     <div class="stats">
       <div class="w">
         <div class="s"><b data-count="10" data-suffix="+">10+</b><span>years of experience</span></div>
@@ -82,10 +93,11 @@ const industries = [
               <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={icons[i]} />
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-              <a class="more" href="/services/">Learn more</a>
+              <a class="more" href={['/services/pcb-design/', '/services/embedded-firmware/', '/services/product-software/', '/services/mechanical-design/'][i]}>Learn more</a>
             </article>
           ))}
         </div>
+        <p class="team-link" data-reveal><a href="/plug-in-team/">Need a whole team? → Plug-in team</a></p>
       </div>
     </section>
 
@@ -199,7 +211,8 @@ const industries = [
         <h2>Let’s build your <b>next product.</b></h2>
         <div>
           <p>Tell us what you are making. A short brief is enough. We reply within one business day.</p>
-          <a class="btn btn-primary" href="#contact" style="background:#000;color:#fff">Start a project</a>
+          <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="home-end" style="background:#000;color:#fff">Get your free First Look</a>
+          <a class="more" href={`/contact/?need=${encodeURIComponent('5-Day Project Verdict')}#brief`} data-umami-event="Verdict" data-umami-event-location="home-end">Order the 5-Day Project Verdict</a>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

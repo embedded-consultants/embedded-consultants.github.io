@@ -1,28 +1,145 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DiscCta from '../../components/DiscCta.astro';
+import { breadcrumb, faqPage, graph, webPageFor } from '../../lib/schema';
 import { site } from '../../config';
-import { services } from '../../data/home';
+import type { FaqItem } from '../../data/home';
+
+const title = 'Product Development Services | Embedded Consultants';
+const description =
+  'Hardware and PCB design, embedded firmware, software and mechanical design from one team, from idea to production. Free First Look.';
+const faq: FaqItem[] = [
+  {
+    q: 'Do I have to use all four disciplines?',
+    a: 'No. Many teams bring us in to cover one gap, such as firmware after an engineer leaves or a board design nobody in-house can do. Because the other disciplines sit in the same team, we can step in when a problem crosses the line.',
+  },
+  {
+    q: 'Which industries do you work in?',
+    a: 'Industrial, consumer, automotive and medical. For regulated products we work with traceability and regulated-product practice in mind.',
+  },
+  {
+    q: 'How do we start?',
+    a: 'Send a short brief. A senior engineer replies within one business day, we sign an NDA if you need one, and after a free 30-minute call you get a one-page written First Look within one business day.',
+  },
+];
+const cards = [
+  {
+    n: '01',
+    title: 'Hardware & PCB',
+    text: 'Architecture, schematic, part choice and layout, reviewed for power, signals, EMC and assembly.',
+    points: ['Board design from block diagram to factory files', 'Design reviews before you send a board to fab', 'Prototype to production redesigns'],
+    href: '/services/pcb-design/',
+    link: 'See hardware and PCB design',
+  },
+  {
+    n: '02',
+    title: 'Embedded firmware',
+    text: 'Drivers, bring-up, and the application on the board.',
+    points: ['Firmware written before the first boards arrive', 'Bootloaders and safe over-the-air updates', 'Takeover of code someone else started'],
+    href: '/services/embedded-firmware/',
+    link: 'See embedded firmware development',
+  },
+  {
+    n: '03',
+    title: 'Software',
+    text: 'Tools, apps, and the link around the product.',
+    points: ['Configuration, service and production test tools', 'Apps that talk to your device', 'One protocol, owned with the firmware'],
+    href: '/services/product-software/',
+    link: 'See device software, apps and tools',
+  },
+  {
+    n: '04',
+    title: 'Mechanical',
+    text: 'Enclosures, fit, and the path to assembly.',
+    points: ['Enclosures designed with the board outline', 'Tolerance stack-ups before tooling', 'Assembly drawings and sequence'],
+    href: '/services/mechanical-design/',
+    link: 'See mechanical and enclosure design',
+  },
+];
 ---
 
 <Base
-  title={`PCB design and product development services | ${site.name}`}
-  description="PCB design services plus firmware, software and mechanical design. Electronics product development from idea to production."
+  title={title}
+  description={description}
+  jsonLd={graph(
+    webPageFor({ title, description, path: '/services/' }),
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'What we do', path: '/services/' },
+    ]),
+    faqPage(faq, `${site.url}/services/#faq`),
+  )}
 >
-  <main id="main" class="page">
-    <div class="w page-hero">
-      <p class="eyebrow">What we do</p>
-      <h1>PCB design and the rest of the product.</h1>
-      <p class="lead">Four disciplines, one team. The board, the firmware, the software and the enclosure are designed together.</p>
-      <div class="svc" style="margin-top:40px">
-        {services.map((service, i) => (
-          <article data-reveal>
-            <span class="no">0{i + 1}</span>
-            <h3>{service.title}</h3>
-            <p>{service.text}</p>
-          </article>
-        ))}
+  <main id="main" class="pit">
+    <header class="c-hero">
+      <div class="w" data-reveal>
+        <p class="eyebrow">Home · What we do</p>
+        <h1>One team for the board, the code and the enclosure.</h1>
+        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware, software and mechanical design, from idea to production. The four are designed together, so nothing falls between vendors.</p>
+        <DiscCta location="services" />
       </div>
-      <p style="margin-top:36px"><a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="service">Get your free First Look</a></p>
-    </div>
+    </header>
+    <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
+    <p class="pit-trust">Partners and clients: Lyra · Sensa · Kingpin · Valsogard · ProSys · AISLER</p>
+
+    <section class="c-sec">
+      <div class="w">
+        <h2 data-reveal>Four disciplines. <b>Pick one, or all four.</b></h2>
+        <div class="svc" style="margin-top:36px">
+          {cards.map((card) => (
+            <article data-reveal>
+              <span class="no">{card.n}</span>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <ul class="pit-points">
+                {card.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a class="more" href={card.href}>{card.link}</a>
+            </article>
+          ))}
+        </div>
+        <p class="team-link" data-reveal><a href="/plug-in-team/">Need a whole team? → Plug-in team</a></p>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w pit-copy" data-reveal>
+        <h2>Why one team matters</h2>
+        <p>Most hardware projects don't stall inside one discipline. They stall between them: a connector that doesn't line up with the enclosure, firmware waiting on boards, an app that speaks a different protocol from the device. When one team owns all four, those hand-offs are decisions made in the same review instead of emails between vendors.</p>
+        <p>You can bring us in for a single discipline to fill a gap in your team, or for the whole product. Either way, you get one accountable lead, a fixed price per gate, and every file in your repository from day 1.</p>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w pit-copy" data-reveal>
+        <h2>How we work</h2>
+        <p>Eight steps from the brief to production files, with a gate before the next one starts: Discovery, Feasibility, Architecture, Schematic &amp; PCB, Firmware, Prototype, Validation, Production. Each gate has a written deliverable, acceptance criteria and a fixed price. Hourly work applies only to changes you request, estimated and approved in writing first. <a href="/plug-in-team/">See how a plug-in team works</a>.</p>
+      </div>
+    </section>
+
+    <section class="c-sec" id="faq">
+      <div class="w faq-grid">
+        <h2>Questions</h2>
+        <div>
+          {faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="w">
+        <h2>Send us what you have. <b>We'll tell you what we see.</b></h2>
+        <div>
+          <p>A short brief is enough. So are half-finished files.</p>
+          <DiscCta location="services" />
+          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </section>
   </main>
 </Base>

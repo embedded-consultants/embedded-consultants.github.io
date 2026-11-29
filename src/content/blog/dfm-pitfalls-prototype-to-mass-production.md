@@ -94,6 +94,6 @@ A practical way to build this into your process:
 
 ## How we help
 
-Embedded Consultants covers hardware, [PCB design](/#services), firmware, software, and mechanical design, from a first prototype toward production. If a design works on the bench and the next step is volume, we can review it for manufacturability and test before it reaches the factory.
+Embedded Consultants covers hardware, [PCB design](/services/pcb-design/), firmware, software, and [mechanical design](/services/mechanical-design/), from a first prototype toward production. If a design works on the bench and the next step is volume, we can review it for manufacturability and test before it reaches the factory.
 
-**[Send us a project brief and pick a call window](https://embedded-consultants.com/#contact)**: a free 30-minute call, NDA first if you need it, and a reply within one business day.
+**[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.
