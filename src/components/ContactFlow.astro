@@ -146,8 +146,7 @@ import { formAction, mailto, site } from '../config';
     <h3>What happens next</h3>
     <ol>
       <li>We read the brief.</li>
-      <li>Reply by <span data-reply>—</span>.</li>
-      <li>The first call and the initial research are free.</li>
+      <li>Reply within one business day.</li>
       <li>The first call and the initial research are free.</li>
     </ol>
   </aside>
@@ -535,6 +534,7 @@ import { formAction, mailto, site } from '../config';
     }
 
     function renderReply() {
+      if (!replyEl) return;
       const when = replyInstant();
       replyEl.textContent = `${dayLabel(when, zone)} ${clock(when, zone)} ${gmtLabel(when, zone)}`;
     }
@@ -626,7 +626,6 @@ import { formAction, mailto, site } from '../config';
     }
 
     function briefMarkdown() {
-      const when = replyEl.textContent;
       const lines = [
         `# Project brief ${ref}`,
         '',
@@ -643,8 +642,7 @@ import { formAction, mailto, site } from '../config';
         `- Work email: ${form.querySelector('#work-email').value.trim()}`,
         `- Company: ${form.querySelector('#company').value.trim() || '—'}`,
         '',
-        `We reply by ${when}.`,
-        'The first call and the initial research are free.',
+        'We reply within one business day.',
         'The first call and the initial research are free.',
         '',
       ];
@@ -657,7 +655,7 @@ import { formAction, mailto, site } from '../config';
       const panel = root.querySelector('[data-confirm]');
       panel.hidden = false;
       root.querySelector('[data-confirm-title]').textContent = `${ref} is with us.`;
-      root.querySelector('[data-confirm-reply]').textContent = `We reply by ${replyEl.textContent}.`;
+      root.querySelector('[data-confirm-reply]').textContent = 'We reply within one business day.';
       root.querySelector('[data-confirm-body]').textContent = briefMarkdown();
       panel.querySelector('h3').tabIndex = -1;
       panel.querySelector('h3').focus();
