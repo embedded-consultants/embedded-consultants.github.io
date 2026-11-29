@@ -313,6 +313,32 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 }
 .fb { display: flex; justify-content: space-between; gap: 12px; padding-top: 22px; font-size: 12.5px; }
 
+.contact-page h1 { max-width: 14em; }
+.contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+.contact-grid .brief { display: grid; gap: 16px; }
+.next-box, .verdict {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 18px;
+  padding: 28px;
+}
+.next-box h2, .verdict h2 { color: #fff; font-size: 22px; font-weight: 600; max-width: none; margin: 0 0 16px; }
+.next-box ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.next-box li strong { display: block; }
+.next-box li p, .verdict p { color: #c4cad4; margin: 4px 0 0; font-size: 15px; }
+.next-line { margin: 18px 0 0; font-weight: 700; color: var(--o); }
+.verdict { margin-top: 16px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.verdict h2 { color: var(--ink); }
+.verdict a { font-weight: 700; color: var(--ink); }
+.fallback { margin-top: 28px; color: var(--g); }
+.fallback a { color: var(--ink); font-weight: 700; }
+.contact-success { padding: 12px 0 48px; }
+.contact-success h2 { max-width: none; }
+.contact-success[hidden], .contact-grid[hidden], .fallback[hidden] { display: none; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
 .page-hero { padding: 72px 0 20px; }
 .page-hero h1 {
   font-family: var(--f-head);

@@ -1,23 +1,170 @@
 ---
 import Base from '../layouts/Base.astro';
-import ContactFlow from '../components/ContactFlow.astro';
-import { site } from '../config';
+import { formAction, site } from '../config';
+
+const verdict = '5-Day Project Verdict';
 ---
 
-<Base title={`Contact | ${site.name}`} description={site.description}>
-  <main id="main">
+<Base
+  title={`Tell us what's stuck. We'll tell you what it takes. | ${site.name}`}
+  description="Tell us what's stuck. We'll tell you what it takes. Send a short brief and get a clear, written read on your project."
+>
+  <main id="main" class="contact-page">
     <section class="page-hero">
       <div class="w">
         <p class="eyebrow">Contact</p>
-        <h1>Tell us about the product.</h1>
-        <p class="lead">A short brief is enough. We reply within one business day.</p>
-        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <h1>Tell us what's stuck. We'll tell you what it takes.</h1>
+        <p class="lead">Missing skills, not enough people, or someone left mid-project? Send a short brief. Half-finished files are fine. We'll come back with a clear, written read on your project.</p>
       </div>
     </section>
-    <section id="contact" class="contact dark">
-      <div class="w">
-        <ContactFlow />
+
+    <section class="c-sec" id="brief" style="padding-top:0">
+      <div class="w contact-grid">
+        <form class="brief" id="contact-form" action={formAction} method="POST" accept-charset="UTF-8" data-contact-form>
+          <div class="f">
+            <label for="person">Name *</label>
+            <input id="person" name="Name" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+          <div class="f">
+            <label for="work-email">Work email *</label>
+            <input id="work-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+          </div>
+          <div class="f">
+            <label for="company">Company *</label>
+            <input id="company" name="Company" type="text" autocomplete="organization" required maxlength="160" />
+          </div>
+          <div class="f">
+            <label for="need">What do you need? *</label>
+            <select id="need" name="What do you need?" required>
+              <option value="" selected disabled>Select</option>
+              <option>Free First Look</option>
+              <option>5-Day Project Verdict</option>
+              <option>Extra engineers for an existing team</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="stuck">What are you building and where is it stuck? *</label>
+            <textarea id="stuck" name="What are you building and where is it stuck?" required maxlength="4000" placeholder="e.g. Battery-powered sensor, firmware 60% done, our embedded engineer left, pilot in March."></textarea>
+          </div>
+          <div class="f">
+            <span class="lbl" id="disc-label">Disciplines involved</span>
+            <div class="chips" role="group" aria-labelledby="disc-label">
+              {['Hardware/PCB', 'Firmware', 'Software/App', 'Mechanical', 'Not sure'].map((label) => (
+                <label class="chip">
+                  <input type="checkbox" name="Disciplines involved" value={label} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div class="f">
+            <label for="target">Target date</label>
+            <input id="target" name="Target date" type="text" maxlength="160" placeholder="e.g. Pilot units by Q2" />
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="gotcha">Leave this empty</label>
+            <input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="_subject" value="Contact — embedded-consultants.com" />
+          <p class="form-status" data-status data-state="idle" role="status"></p>
+          <button class="btn btn-primary" type="submit" data-umami-event="Contact submit">Get my free First Look</button>
+          <p class="fine">Reply within one business day · NDA before you share anything · Your details are only used to reply to you.</p>
+        </form>
+
+        <div>
+          <aside class="next-box">
+            <h2>What happens next</h2>
+            <ol>
+              <li>
+                <strong>Send your brief</strong>
+                <p>A few lines is enough. Tell us what you're building, where it's stuck and when it needs to ship. Don't attach anything confidential yet.</p>
+              </li>
+              <li>
+                <strong>Reply within one business day</strong>
+                <p>A senior engineer reads it and replies. If you need one, we sign an NDA before you share files.</p>
+              </li>
+              <li>
+                <strong>Free 30-minute call</strong>
+                <p>We go through the project, the gaps and the risks with you. No sales script.</p>
+              </li>
+              <li>
+                <strong>Your written First Look</strong>
+                <p>Within one business day of the call, you get a one-page assessment covering the 3 biggest risks and what skills or headcount are missing.</p>
+              </li>
+            </ol>
+            <p class="next-line">The first call and the First Look are free.</p>
+          </aside>
+          <aside class="verdict">
+            <h2>Need a full answer fast?</h2>
+            <p>The 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict and a stage-by-stage plan with fixed prices for the first stages. It costs €2,900 and is credited in full if your project starts with us within 45 days.</p>
+            <a href={`?need=${encodeURIComponent(verdict)}#brief`} data-verdict>Ask about the Verdict →</a>
+          </aside>
+        </div>
+      </div>
+      <p class="w fallback">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+      <div class="w contact-success" data-success hidden>
+        <p tabindex="-1">Got it. A senior engineer will reply within one business day. If you'd like an NDA first, just reply to that email and we'll send one over.</p>
       </div>
     </section>
   </main>
 </Base>
+
+<script>
+  const form = document.querySelector('[data-contact-form]');
+  const need = document.querySelector('#need');
+  const verdict = '5-Day Project Verdict';
+  const preset = new URLSearchParams(location.search).get('need');
+  if (need instanceof HTMLSelectElement && preset && [...need.options].some((option) => option.value === preset)) {
+    need.value = preset;
+  }
+  document.querySelector('[data-verdict]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (need instanceof HTMLSelectElement) need.value = verdict;
+    const url = new URL(location.href);
+    url.searchParams.set('need', verdict);
+    url.hash = 'brief';
+    history.replaceState(null, '', url);
+    document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
+    need?.focus();
+  });
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = form.querySelector('[data-status]');
+    if (String(new FormData(form).get('_gotcha') || '').trim() !== '') {
+      showSuccess();
+      return;
+    }
+    const button = form.querySelector('[type="submit"]');
+    if (button instanceof HTMLButtonElement) button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) showSuccess();
+      else if (status) {
+        status.dataset.state = 'error';
+        status.textContent = 'We could not send that. Email contact@embedded-consultants.com and we will reply within one business day.';
+      }
+    } catch {
+      if (status) {
+        status.dataset.state = 'error';
+        status.textContent = 'Network problem. Email contact@embedded-consultants.com and we will reply within one business day.';
+      }
+    } finally {
+      if (button instanceof HTMLButtonElement) button.disabled = false;
+    }
+  });
+  function showSuccess() {
+    document.querySelector('.contact-grid')?.setAttribute('hidden', '');
+    document.querySelector('.fallback')?.setAttribute('hidden', '');
+    const panel = document.querySelector('[data-success]');
+    if (panel instanceof HTMLElement) {
+      panel.hidden = false;
+      panel.querySelector('p')?.focus();
+    }
+  }
+</script>
