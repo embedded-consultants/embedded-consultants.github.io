@@ -7,10 +7,10 @@ import type { FaqItem } from '../../data/home';
 
 const title = 'Product Development Services | Embedded Consultants';
 const description =
-  'Hardware and PCB design, embedded firmware, software and mechanical design from one team, from idea to production. Free First Look.';
+  'Hardware and PCB design, embedded firmware and mechanical design from one team, from idea to production. Free First Look.';
 const faq: FaqItem[] = [
   {
-    q: 'Do I have to use all four disciplines?',
+    q: 'Do I have to use all three disciplines?',
     a: 'No. Many teams bring us in to cover one gap, such as firmware after an engineer leaves or a board design nobody in-house can do. Because the other disciplines sit in the same team, we can step in when a problem crosses the line.',
   },
   {
@@ -41,14 +41,6 @@ const cards = [
   },
   {
     n: '03',
-    title: 'Software',
-    text: 'Tools, apps, and the link around the product.',
-    points: ['Configuration, service and production test tools', 'Apps that talk to your device', 'One protocol, owned with the firmware'],
-    href: '/services/product-software/',
-    link: 'See device software, apps and tools',
-  },
-  {
-    n: '04',
     title: 'Mechanical',
     text: 'Enclosures, fit, and the path to assembly.',
     points: ['Enclosures designed with the board outline', 'Tolerance stack-ups before tooling', 'Assembly drawings and sequence'],
@@ -75,7 +67,7 @@ const cards = [
       <div class="w" data-reveal>
         <p class="eyebrow">Home · What we do</p>
         <h1>One team for the board, the code and the enclosure.</h1>
-        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware, software and mechanical design, from idea to production. The four are designed together, so nothing falls between vendors.</p>
+        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware and mechanical design, from idea to production. They are designed together, so nothing falls between vendors.</p>
         <DiscCta location="services" />
       </div>
     </header>
@@ -84,8 +76,8 @@ const cards = [
 
     <section class="c-sec">
       <div class="w">
-        <h2 data-reveal>Four disciplines. <b>Pick one, or all four.</b></h2>
-        <div class="svc" style="margin-top:36px">
+        <h2 data-reveal>Three disciplines. <b>Pick one, or all three.</b></h2>
+        <div class="svc cols-3" style="margin-top:36px">
           {cards.map((card) => (
             <article data-reveal>
               <span class="no">{card.n}</span>
@@ -105,7 +97,7 @@ const cards = [
     <section class="c-sec">
       <div class="w pit-copy" data-reveal>
         <h2>Why one team matters</h2>
-        <p>Most hardware projects don't stall inside one discipline. They stall between them: a connector that doesn't line up with the enclosure, firmware waiting on boards, an app that speaks a different protocol from the device. When one team owns all four, those hand-offs are decisions made in the same review instead of emails between vendors.</p>
+        <p>Most hardware projects don't stall inside one discipline. They stall between them: a connector that doesn't line up with the enclosure, firmware waiting on boards, an app that speaks a different protocol from the device. When one team owns the board, the firmware and the enclosure, those hand-offs are decisions made in the same review instead of emails between vendors.</p>
         <p>You can bring us in for a single discipline to fill a gap in your team, or for the whole product. Either way, you get one accountable lead, a fixed price per gate, and every file in your repository from day 1.</p>
       </div>
     </section>
@@ -113,7 +105,14 @@ const cards = [
     <section class="c-sec">
       <div class="w pit-copy" data-reveal>
         <h2>How we work</h2>
-        <p>Eight steps from the brief to production files, with a gate before the next one starts: Discovery, Feasibility, Architecture, Schematic &amp; PCB, Firmware, Prototype, Validation, Production. Each gate has a written deliverable, acceptance criteria and a fixed price. Hourly work applies only to changes you request, estimated and approved in writing first. <a href="/plug-in-team/">See how a plug-in team works</a>.</p>
+        <p>Eight steps from the brief to production files: Discovery, Feasibility, Architecture, Schematic &amp; PCB, Firmware, Prototype, Validation, Production. Each step is a review point, with a written deliverable and a fixed price for that scope. Hourly work applies only to changes you request, estimated and approved in writing first. <a href="/plug-in-team/">See how a plug-in team works</a>.</p>
+      </div>
+    </section>
+
+    <section class="c-sec" id="software">
+      <div class="w pit-copy" data-reveal>
+        <h2>Apps &amp; connectivity, as part of your product</h2>
+        <p>Most products need something around the device: a configuration tool, a companion app, or a link to your backend. When a project needs it, we build that layer alongside the hardware and firmware, so the whole product is tested and handed over together. We don't take on standalone software projects. Our focus is the device and everything it needs to ship.</p>
       </div>
     </section>
 

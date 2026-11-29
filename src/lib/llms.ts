@@ -6,12 +6,24 @@ function link(title: string, url: string, note: string): string {
   return `- [${title}](${url}): ${note}`;
 }
 
+function serviceUrl(title: string): string {
+  if (title === 'Hardware & PCB') return `${site.url}/services/pcb-design/`;
+  if (title === 'Embedded firmware') return `${site.url}/services/embedded-firmware/`;
+  if (title === 'Mechanical') return `${site.url}/services/mechanical-design/`;
+  if (title === 'Software') return `${site.url}/services/#software`;
+  return `${site.url}/#services`;
+}
+
+function serviceName(title: string): string {
+  return title === 'Software' ? 'Apps & connectivity' : title;
+}
+
 export async function llmsText(): Promise<string> {
   const posts = await publishedPosts();
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is an electronics product development company. PCB design services, firmware, software, and mechanical design, from idea to production.`,
+    `> ${site.name} is an electronics product development company. PCB design, firmware and mechanical design, from idea to production, with apps and connectivity when a product needs them.`,
     '',
     `${site.name} is an embedded systems development company. The legal entity is ${site.legalName}. Email: ${site.email}. The first call and the initial research are free.`,
     '',
@@ -21,8 +33,8 @@ export async function llmsText(): Promise<string> {
     link('Privacy', `${site.url}/privacy/`, 'What the brief collects, Formspree, and cookieless Umami analytics.'),
     '',
     '## Services',
-    ...services.map((service) => link(service.title, `${site.url}/#services`, service.text)),
-    link('PCB design services', `${site.url}/#services`, 'Schematic, part choice, and board layout.'),
+    ...services.map((service) => link(serviceName(service.title), serviceUrl(service.title), service.text)),
+    link('PCB design services', `${site.url}/services/pcb-design/`, 'Schematic, part choice, and board layout.'),
     '',
     '## Process',
     ...steps.map((step) => link(`${step.n} ${step.title}`, `${site.url}/#process`, step.text)),
@@ -43,9 +55,9 @@ export async function llmsFullText(): Promise<string> {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is an electronics product development company. PCB design services, firmware, software, and mechanical design, from idea to production.`,
+    `> ${site.name} is an electronics product development company. PCB design, firmware and mechanical design, from idea to production, with apps and connectivity when a product needs them.`,
     '',
-    `${site.name} (${site.legalName}) provides hardware design, PCB design services, embedded firmware development, software for connected products, mechanical design, and design for manufacturing. IoT product development is in scope when the product is the device.`,
+    `${site.name} (${site.legalName}) provides hardware design, PCB design services, embedded firmware development and mechanical design, and design for manufacturing. Apps and connectivity are supporting work inside a product project, not standalone software. IoT product development is in scope when the product is the device.`,
     '',
     'Working hours for calls are Monday to Friday, 08:00–18:00 Central European time.',
     '',
@@ -54,7 +66,7 @@ export async function llmsFullText(): Promise<string> {
     `Same profiles: ${site.linkedin} and ${site.x} (${site.twitter}).`,
     '',
     '## Services',
-    ...services.map((service) => `### ${service.title}\n\n${service.text}\n\n${site.url}/#services`),
+    ...services.map((service) => `### ${serviceName(service.title)}\n\n${service.text}\n\n${serviceUrl(service.title)}`),
     '',
     '## Process',
     ...steps.map((step) => `### ${step.n} ${step.title}\n\n${step.text}`),

@@ -8,9 +8,9 @@ export const site = {
   email: 'contact@embedded-consultants.com',
   title: 'Electronics Product Development, Idea to Production | Embedded Consultants',
   description:
-    'Electronics product development and PCB design services. Hardware, firmware, software, and mechanical design, from idea to production.',
+    'Electronics product development and PCB design services. Hardware, firmware and mechanical design, from idea to production.',
   schemaDescription:
-    'Electronics product development and PCB design services: hardware, firmware, software, and mechanical design, from idea to production.',
+    'Electronics product development and PCB design services: hardware, firmware and mechanical design, from idea to production.',
   locale: 'en_US',
   twitter: '@embdd_consult',
   linkedin: 'https://www.linkedin.com/company/embedded-consultants/',

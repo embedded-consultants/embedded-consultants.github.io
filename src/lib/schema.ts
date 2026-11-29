@@ -130,12 +130,24 @@ export function breadcrumb(items: { name: string; path: string }[]) {
   };
 }
 
+const servicePaths: Record<string, string> = {
+  'Hardware & PCB': '/services/pcb-design/',
+  'Embedded firmware': '/services/embedded-firmware/',
+  Mechanical: '/services/mechanical-design/',
+  Software: '/services/#software',
+};
+
 export function serviceList() {
-  return [
-    ...services.map((service) =>
-      serviceNode({ name: service.title, description: service.text, path: '/#services' }),
-    ),
-  ];
+  return services.map((service) =>
+    serviceNode({
+      name: service.title === 'Software' ? 'Apps & connectivity' : service.title,
+      description:
+        service.title === 'Software'
+          ? "Most products need something around the device: a configuration tool, a companion app, or a link to your backend. When a project needs it, we build that layer alongside the hardware and firmware, so the whole product is tested and handed over together. We don't take on standalone software projects. Our focus is the device and everything it needs to ship."
+          : service.text,
+      path: servicePaths[service.title] ?? '/#services',
+    }),
+  );
 }
 
 export function blogPosting(post: {

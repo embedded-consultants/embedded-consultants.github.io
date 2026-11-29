@@ -167,6 +167,7 @@ html.motion .circ .ring { animation: draw 2.2s ease forwards; }
 .more::after { content: " →"; color: var(--o); }
 
 .svc { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.svc.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .svc article {
   padding: 28px 28px 32px 0;
   border-right: 1px solid var(--line);

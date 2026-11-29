@@ -2,7 +2,7 @@ import type { FaqItem } from './home';
 
 export interface DisciplinePage {
   slug: string;
-  discipline: 'hardware' | 'firmware' | 'software' | 'mechanical';
+  discipline: 'hardware' | 'firmware' | 'mechanical';
   title: string;
   description: string;
   crumb: string;
@@ -32,8 +32,9 @@ export interface DisciplinePage {
 
 const price =
   'A fixed price per gate for a defined scope. Hourly work applies only to changes you request, estimated and approved in writing before any work starts.';
+const priceWithLength = `${price} Whole-product projects typically run 6 to 12 months.`;
 const startHw =
-  'Send a brief and get a free First Look after a 30-minute call. If you need a full answer fast, the 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict on existing work and a gate plan with fixed prices for the first gates. It costs €2,900 and is credited in full if your project starts with us within 45 days.';
+  'Send a brief and get a free First Look after a 30-minute call. If you need a full answer fast, the 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict on existing work and a gate plan with fixed prices for the first gates. It costs €2,900.';
 
 export const disciplinePages: DisciplinePage[] = [
   {
@@ -78,6 +79,7 @@ export const disciplinePages: DisciplinePage[] = [
       'A fabrication and assembly package: fab files, assembly drawings, BOM and the notes a factory needs, not Gerbers alone.',
       'Review records, with every finding owned and closed.',
       'Bring-up and change notes from the prototype stage.',
+      'Native design files in your repository from day 1. We work in Altium Designer and KiCad, or in your tool if we agree that at the start, and we deliver every file needed, from Gerbers to mechanical data.',
     ],
     practice: [
       {
@@ -98,8 +100,11 @@ export const disciplinePages: DisciplinePage[] = [
       },
     ],
     tools: [
-      'EMC pre-compliance: emissions and immunity checks before formal testing.',
-      'Target markets: pre-compliance against the standards for your market, such as CE or FCC. Formal certification is done by an accredited lab.',
+      'Design tools: Altium Designer and KiCad. We can work in your tool, which we agree at the start.',
+      'Footprints follow the IPC standard.',
+      'We take your product through EMC and certification testing at an accredited lab and manage the process for you.',
+      'In-house soldering for testing and small batches, and the debugging gear a board needs.',
+      'We take care of shipping and logistics.',
       'Regulated products: for medical and automotive products we design with traceability, component qualification and documented process in mind.',
     ],
     engagements: [
@@ -110,11 +115,11 @@ export const disciplinePages: DisciplinePage[] = [
       'Extra hardware capacity for an existing team, with one accountable lead.',
     ],
     start: startHw,
-    price,
+    price: priceWithLength,
     fit: [
       { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: pin assignments, peripherals and the programming interface are chosen with the firmware team, and code is underway before the first boards arrive.' },
       { html: '<a href="/services/mechanical-design/">Mechanical design</a>: the board outline, keep-outs and connector positions are shared with the enclosure design from one source of truth, so the first assembled unit fits.' },
-      { html: '<a href="/services/product-software/">Software and tools</a>: the production test and programming tools are planned with the test points on the board.' },
+      { html: '<a href="/services/#software">Apps and connectivity</a>: the production test and programming tools are planned with the test points on the board.' },
     ],
     fitNote: 'Not sure which disciplines you need? That is what the First Look is for.',
     notes: [
@@ -127,9 +132,10 @@ export const disciplinePages: DisciplinePage[] = [
       { q: 'What do your PCB design services include?', a: 'Architecture and block diagram, part choice, schematic and PCB layout, reviewed for power, signals, EMC and assembly. We also prepare the BOM and the fabrication and assembly package, support prototype bring-up, and take the design through to production files.' },
       { q: 'Can you review our schematic or layout before we send it to fab?', a: 'Yes. We review the schematic, the layout and the release package in stages and give you written findings, each with a clear fix. A review before release is one of the cheapest points in a project to change course.' },
       { q: 'Can you take over a board design another engineer or contractor started?', a: "Yes. Send the files under NDA. The First Look or the 5-Day Project Verdict will tell you what to keep, what to fix and what to redo before more money goes in." },
-      { q: 'Do you handle certification?', a: 'We design for EMC from the first schematic and run pre-compliance for your target market, such as CE or FCC, before formal testing. Certification itself is carried out by an accredited lab.' },
+      { q: 'Which EDA tools do you use?', a: 'Altium Designer and KiCad. We can work in your tool, which we agree at the start, and we deliver every file needed, from Gerbers to mechanical data.' },
+      { q: 'Do you handle certification?', a: 'We take your product through EMC and certification testing at an accredited lab and manage the process for you.' },
       { q: 'Who owns the design files?', a: 'You do. We sign an NDA before you share anything, the files are in your repository from day 1, and at the end you receive the full handover package, verified on a clean machine.' },
-      { q: 'What does a board design cost?', a: 'It depends on the scope, so each gate gets a fixed price for a defined scope after the First Look or the Verdict. Hourly work applies only to changes you request and approve in writing. The 5-Day Project Verdict costs €2,900 and is credited in full if the project starts with us within 45 days.' },
+      { q: 'What does a board design cost?', a: 'It depends on the scope, so each gate gets a fixed price for a defined scope after the First Look or the Verdict. Hourly work applies only to changes you request and approve in writing. Whole-product projects typically run 6 to 12 months. The 5-Day Project Verdict costs €2,900.' },
     ],
     finalTitle: "Send us the schematic. We'll tell you what we see.",
     finalText: 'A short brief is enough. So are half-finished files. We reply within one business day and sign an NDA before you share anything confidential.',
@@ -181,7 +187,9 @@ export const disciplinePages: DisciplinePage[] = [
       { h: "Nothing lives in one person's head.", p: 'Documentation is a deliverable at every gate, the code is in your repository from the first commit, and handover is checked on a clean machine.' },
     ],
     tools: [
-      'Operating systems: bare-metal and RTOS-based designs.',
+      'Microcontrollers: mostly Espressif, STM32, Microchip, GigaDevice and Nordic.',
+      'Operating systems: bare-metal designs, mostly FreeRTOS, plus Zephyr. Embedded Linux is in scope.',
+      'Languages: C and C++.',
       'Debug and programming: SWD/JTAG access designed into the board and the production fixture.',
       'Regulated products: for medical and automotive firmware we work with traceability and documented process in mind.',
     ],
@@ -192,11 +200,11 @@ export const disciplinePages: DisciplinePage[] = [
       "Add a safe update path to a product that doesn't have one.",
       'Extra firmware capacity for an existing team, with one accountable lead.',
     ],
-    start: 'Send a brief and get a free First Look after a 30-minute call. If you need a full answer fast, the 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict on the existing code and a gate plan with fixed prices for the first gates. It costs €2,900 and is credited in full if your project starts with us within 45 days.',
-    price,
+    start: 'Send a brief and get a free First Look after a 30-minute call. If you need a full answer fast, the 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict on the existing code and a gate plan with fixed prices for the first gates. It costs €2,900.',
+    price: priceWithLength,
     fit: [
       { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: pin assignments, peripherals, power modes and the programming interface are agreed with the board designer, so bring-up isn\'t a negotiation.' },
-      { html: '<a href="/services/product-software/">Software and tools</a>: the device side and the app or tool side share one protocol specification, owned by one team.' },
+      { html: '<a href="/services/#software">Apps and connectivity</a>: the device side and the app or tool side share one protocol specification, owned by one team.' },
       { html: '<a href="/services/mechanical-design/">Mechanical design</a>: programming and debug access is planned into the enclosure and the production fixture.' },
     ],
     fitNote: 'Not sure where the problem sits, code, board or both? That is what the First Look is for.',
@@ -210,86 +218,13 @@ export const disciplinePages: DisciplinePage[] = [
       { q: 'Can you take over firmware someone else wrote, with little or no documentation?', a: "Yes. That's one of the most common reasons teams call us. Send the code under NDA. We review it, tell you in writing what's sound and what isn't, and then document and carry it forward or rebuild the parts that need it." },
       { q: 'Do you only write firmware for hardware you design?', a: 'No. We write firmware for your existing boards too. Because hardware design sits in the same team, we can also spot and fix board-level causes of firmware problems.' },
       { q: 'Can you add over-the-air updates to an existing product?', a: 'Usually, yes, depending on flash space and the hardware. We design the bootloader, image slots, signing, rollback and power-fail behaviour so a failed update never leaves a device unusable, and we plan a staged rollout across your fleet.' },
-      { q: 'Which microcontrollers and operating systems do you work with?', a: "We help you choose the microcontroller for the product's whole life: peripherals, memory headroom, power, security, toolchain, supply and lifecycle." },
+      { q: 'Which microcontrollers and operating systems do you work with?', a: "Mostly Espressif, STM32, Microchip, GigaDevice and Nordic, on bare metal, FreeRTOS or Zephyr, and on embedded Linux. We also help you choose the microcontroller for the product's whole life: peripherals, memory headroom, power, security, toolchain, supply and lifecycle." },
       { q: 'How do you get firmware into production units?', a: 'We plan programming access on the board and in the fixture, define how per-unit data such as serial numbers, calibration and keys is generated, written and logged, and hand your manufacturer a written programming procedure.' },
       { q: 'Who owns the source code?', a: 'You do. We sign an NDA before you share anything, the code is in your repository from day 1, and at the end you receive the full handover, verified on a clean machine.' },
-      { q: 'What does firmware development cost?', a: 'Each gate gets a fixed price for a defined scope after the First Look or the Verdict. Hourly work applies only to changes you request and approve in writing. The 5-Day Project Verdict costs €2,900 and is credited in full if the project starts with us within 45 days.' },
+      { q: 'What does firmware development cost?', a: 'Each gate gets a fixed price for a defined scope after the First Look or the Verdict. Hourly work applies only to changes you request and approve in writing. Whole-product projects typically run 6 to 12 months. The 5-Day Project Verdict costs €2,900.' },
     ],
     finalTitle: "Send us the code. We'll tell you what we see.",
     finalText: 'A short brief is enough. So is a repository nobody has touched since your engineer left. We reply within one business day and sign an NDA before you share anything confidential.',
-  },
-  {
-    slug: 'product-software',
-    discipline: 'software',
-    title: 'Device Software, Apps & Tools | Embedded Consultants',
-    description:
-      'Software around your hardware product: apps, configuration and test tools, and the link between device and user. Built with the firmware team.',
-    crumb: 'Software',
-    h1: 'The software around your product: tools, apps and the link.',
-    lede: 'We build the software that surrounds a hardware product: the tools to configure, test and program it, the apps that talk to it, and the link between the device and the people and systems that use it. The same team writes the firmware, so both ends speak the same protocol.',
-    serviceName: 'Device software, apps and tools',
-    serviceDescription:
-      'Software around a hardware product: apps, configuration and test tools, and the link between device and user, built with the firmware team.',
-    problems: [
-      'Only the original engineer can configure or update the device. The tool lives on one laptop.',
-      "The app team and the firmware team don't speak the same language. Every release breaks something on the other side.",
-      'Production test is a script and a hope. Your manufacturer needs a tool they can run, not instructions by email.',
-      'The link to the device is unreliable. Pairing, provisioning or updates fail often enough that support notices.',
-      "You're a software company adding a device. You know apps and systems, not what happens at the board end.",
-    ],
-    problemsNote: '',
-    scopeTitle: 'What we build',
-    scopeIntro: '',
-    scope: [
-      'Tools: configuration and service tools for your team and your field engineers, plus production test and programming tools for your manufacturer.',
-      'Apps: applications that connect to your device, show its data and control it.',
-      'The link: the communication protocol between the device and the app or system, pairing or provisioning, and the path that delivers firmware updates.',
-    ],
-    deliverables: [
-      'Source code in your repository from day 1.',
-      'A protocol specification shared by the firmware and the software, so both ends are built against one document.',
-      'Build and release instructions that work on a clean machine.',
-      'Production test and programming tools with an operator procedure for your manufacturer.',
-      'Test notes for each delivered feature.',
-      'A full handover, verified on a clean machine.',
-    ],
-    practice: [
-      { h: 'One protocol, one owner.', p: "The device side and the software side are specified together and versioned together, so a firmware release and an app release don't surprise each other." },
-      { h: 'Built against real hardware early.', p: 'Software is tested against prototypes as soon as they exist, not against a simulation that drifts from the real device.' },
-      { h: 'Production tools are designed with the board.', p: 'Test points, programming access and the fixture are planned with the hardware team, and the test tool is built to match.' },
-      { h: 'Updates are part of the design.', p: 'The software that delivers firmware updates follows the same rules as the firmware: signed images, rollback, and a device that always comes back up.' },
-    ],
-    tools: [
-      'Connectivity: device links over the interfaces the hardware provides, such as USB, Ethernet, serial and radio.',
-    ],
-    engagements: [
-      'Software for a new product, built alongside the firmware and hardware.',
-      'Tools for an existing device: configuration, service or production test.',
-      'Take over an app or tool after the original developer has left.',
-      'Work with your app team: we own the device end and the protocol, you own the app.',
-      'Extra capacity for an existing team, with one accountable lead.',
-    ],
-    start: startHw,
-    price,
-    fit: [
-      { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: both ends of the link are written by one team against one protocol specification.' },
-      { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: production test tools are planned with the test points and programming access on the board.' },
-      { html: '<a href="/services/mechanical-design/">Mechanical design</a>: test and programming fixtures are designed to match the tools that drive them.' },
-    ],
-    fitNote: '',
-    notes: [
-      { href: '/blog/firmware-architecture-ota-updates/', label: 'Firmware architecture for reliable OTA updates' },
-      { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'From prototype to mass production: 9 DFM pitfalls that cost months' },
-    ],
-    faqTitle: 'Questions about device software',
-    faq: [
-      { q: 'What does "software" cover at Embedded Consultants?', a: 'The software around a hardware product: tools to configure, service, test and program it, apps that talk to it, and the communication link between the device and its users or systems. Firmware on the device itself is covered by our embedded firmware work.' },
-      { q: 'We already have an app team. Can you work with them?', a: 'Yes. We can own the device end and the protocol specification while your team owns the app, so both sides build against the same document.' },
-      { q: 'Can you build production test tools for our manufacturer?', a: 'Yes. We plan test points and programming access with the board design, build the test and programming tool to match the fixture, and give your manufacturer a written operator procedure.' },
-      { q: 'Who owns the code?', a: 'You do. We sign an NDA before you share anything, the code is in your repository from day 1, and at the end you receive the full handover, verified on a clean machine.' },
-    ],
-    finalTitle: "Tell us what the device needs to talk to. We'll tell you what it takes.",
-    finalText: 'A short brief is enough. We reply within one business day and sign an NDA before you share anything confidential.',
   },
   {
     slug: 'mechanical-design',
@@ -321,6 +256,7 @@ export const disciplinePages: DisciplinePage[] = [
       'The path to assembly: how the product goes together, in what order, and with what fixtures.',
     ],
     deliverables: [
+      'Enclosure CAD in your repository from day 1, mostly in Fusion 360 or AutoCAD.',
       'Tolerance stack-ups for every interface between the board and the enclosure.',
       'A shared board outline and keep-out definition, used by both electrical and mechanical design.',
       'Assembly drawings and an assembly sequence.',
@@ -332,6 +268,11 @@ export const disciplinePages: DisciplinePage[] = [
       { h: 'Tolerances before tooling.', p: 'We run a tolerance stack-up for every board–enclosure interface, using real tolerances for board outline, connector placement and material shrinkage, before anything is tooled.' },
       { h: 'Designed for the assembly sequence.', p: 'Every manual step is cost, cycle time and a new source of variation. We design so the product goes together in a clear order with as few manual steps as possible.' },
       { h: 'Gates, not guesswork.', p: 'Mechanical design follows the same gates as the electronics: architecture agreed first, then detailed design, prototype fit, validation and production files.' },
+    ],
+    tools: [
+      'Design tools: mostly Fusion 360 and AutoCAD.',
+      'We design mainly for injection molding, 3D printing and CNC machining.',
+      'Prototypes are made through fast, low-cost fabrication partners.',
     ],
     engagements: [
       'An enclosure for a new product, designed together with the board.',
@@ -345,7 +286,7 @@ export const disciplinePages: DisciplinePage[] = [
     fit: [
       { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: the board outline, connector positions and keep-outs are defined once and shared, so the board and the enclosure are designed for each other.' },
       { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: programming and debug access is planned into the enclosure and the production fixture.' },
-      { html: '<a href="/services/product-software/">Software and tools</a>: test and programming fixtures are designed to match the tools that drive them.' },
+      { html: '<a href="/services/#software">Apps and connectivity</a>: test and programming fixtures are designed to match the tools that drive them.' },
     ],
     fitNote: '',
     notes: [
@@ -356,6 +297,7 @@ export const disciplinePages: DisciplinePage[] = [
     faq: [
       { q: 'Can you design an enclosure around a board we already have?', a: "Yes. We take your board's outline and connector positions as the starting point, check them against the enclosure, and tell you early if a small board change would make the mechanics simpler or cheaper." },
       { q: 'Why design the enclosure and the PCB together?', a: 'Because most fit problems sit at the interface: connectors, buttons, light pipes and screw bosses. When one team owns both, the board outline and keep-outs come from one source of truth, and tolerance stack-ups are done before tooling, not after the first production run.' },
+      { q: 'Which manufacturing processes do you design for?', a: 'Mainly injection molding, 3D printing and CNC machining. Prototypes are made through fast, low-cost fabrication partners.' },
       { q: 'Can you make our hand-fitted prototype ready for production?', a: 'Yes. We run tolerance stack-ups on every board–enclosure interface, adjust the design for the assembly sequence, and produce the drawings and files your manufacturer needs.' },
       { q: 'Who owns the CAD files?', a: 'You do. We sign an NDA before you share anything, the files are in your repository from day 1, and at the end you receive the full handover, verified on a clean machine.' },
     ],

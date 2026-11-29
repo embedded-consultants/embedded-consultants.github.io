@@ -14,8 +14,12 @@ const selected = projects.slice(0, 4);
 const icons = [
   '<rect x="14" y="14" width="28" height="28"/><path d="M20 14V6M28 14V6M36 14V6M20 42v8M28 42v8M36 42v8M14 20H6M14 28H6M14 36H6M42 20h8M42 28h8M42 36h8"/><circle cx="28" cy="28" r="5" stroke="#E0843A"/>',
   '<path d="M18 18L6 28l12 10M38 18l12 10-12 10"/><path d="M32 12L24 44" stroke="#E0843A"/>',
-  '<rect x="6" y="10" width="44" height="30" rx="2"/><path d="M20 48h16M28 40v8"/><path d="M16 22l6 6-6 6M26 34h10" stroke="#E0843A"/>',
   '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22" stroke="#E0843A"/>',
+];
+const disciplines = [
+  { service: services[0], href: '/services/pcb-design/', icon: icons[0] },
+  { service: services[1], href: '/services/embedded-firmware/', icon: icons[1] },
+  { service: services[3], href: '/services/mechanical-design/', icon: icons[2] },
 ];
 const industries = [
   { title: 'Industrial', text: 'Controllers, sensing and gateways built for long life and harsh environments.' },
@@ -84,19 +88,20 @@ const industries = [
       <div class="w">
         <div class="sh" data-reveal>
           <h2>What we <b>do</b></h2>
-          <p>Four disciplines under one roof, so the electronics, the code and the enclosure are designed together.</p>
+          <p>Hardware, firmware and mechanical under one roof, so the electronics, the code and the enclosure are designed together.</p>
         </div>
-        <div class="svc">
-          {services.map((service, i) => (
+        <div class="svc cols-3">
+          {disciplines.map((item, i) => (
             <article data-reveal>
               <span class="no">0{i + 1}</span>
-              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={icons[i]} />
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <a class="more" href={['/services/pcb-design/', '/services/embedded-firmware/', '/services/product-software/', '/services/mechanical-design/'][i]}>Learn more</a>
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={item.icon} />
+              <h3>{item.service.title}</h3>
+              <p>{item.service.text}</p>
+              <a class="more" href={item.href}>Learn more</a>
             </article>
           ))}
         </div>
+        <p class="team-link" data-reveal><a href="/services/#software">Apps &amp; connectivity, as part of your product</a></p>
         <p class="team-link" data-reveal><a href="/plug-in-team/">Need a whole team? → Plug-in team</a></p>
       </div>
     </section>

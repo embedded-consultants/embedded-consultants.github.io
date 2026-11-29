@@ -140,7 +140,7 @@ export const services = [
   },
   {
     title: 'Software',
-    text: 'Tools, apps, and the link around the product.',
+    text: "Most products need something around the device: a configuration tool, a companion app, or a link to your backend. When a project needs it, we build that layer alongside the hardware and firmware, so the whole product is tested and handed over together. We don't take on standalone software projects.",
     tags: ['BLE · Wi-Fi', 'NFC', 'Web & mobile', 'Backend'],
     icon: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
   },
@@ -166,7 +166,7 @@ export const steps = [
 export const faq: FaqItem[] = [
   {
     q: 'What is electronics product development here?',
-    a: 'We design the hardware, the PCB, the firmware, the software, and the enclosure, then prepare the product for assembly.',
+    a: 'We design the hardware, the PCB, the firmware and the enclosure, then prepare the product for assembly. When a project needs it, we also build the app or the link around the device.',
   },
   {
     q: 'What do PCB design services include?',
