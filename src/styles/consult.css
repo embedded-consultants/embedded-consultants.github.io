@@ -339,6 +339,36 @@ html.motion .pcard:hover, html.motion .note-card:hover {
   .contact-grid { grid-template-columns: 1fr; }
 }
 
+.pit h1 { max-width: 16em; }
+.pit-micro { color: #aab2be; font-size: 14px; margin: 16px 0 0; }
+.pit-trust {
+  margin: 0;
+  padding: 18px 48px;
+  background: #000;
+  color: #c4cad4;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.pit-copy { max-width: 68ch; display: grid; gap: 14px; }
+.pit-copy p { margin: 0; }
+.pit-points, .pit-steps, .pit-notes { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; max-width: 72ch; }
+.pit-points { list-style: none; }
+.pit-steps { padding-left: 1.2rem; }
+.pit-notes a { font-weight: 700; }
+.pit-table { margin-top: 28px; border-top: 1px solid var(--line); }
+.pit-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pit-head { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g); }
+.pit-obj { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+.pit-obj article { border-top: 3px solid var(--ink); padding-top: 16px; }
+.pit-obj h3 { margin: 0 0 8px; font-size: 20px; }
+.pit-obj p { margin: 0; color: var(--g); }
+.cta-band .pit-micro { color: #1a1a1a; }
+@media (max-width: 900px) {
+  .pit-row, .pit-obj { grid-template-columns: 1fr; }
+  .pit-trust { padding: 16px 22px; }
+}
+
 .page-hero { padding: 72px 0 20px; }
 .page-hero h1 {
   font-family: var(--f-head);

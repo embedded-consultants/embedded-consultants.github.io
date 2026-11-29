@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+
+const verdict = '5-Day Project Verdict';
+const verdictHref = `/contact/?need=${encodeURIComponent(verdict)}#brief`;
+const notes = [
+  { href: '/blog/pcb-design-review-checklist/', label: 'PCB design review checklist' },
+  { href: '/blog/how-to-choose-a-microcontroller/', label: 'MCU selection framework' },
+  { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'Nine design-for-manufacturing mistakes' },
+  { href: '/blog/emc-pre-compliance-testing/', label: 'EMC pre-compliance in-house' },
+];
+const gates = [
+  ['1. Scope locked', 'Requirements written back to you, confirmed vs open', "It's not what we expected"],
+  ['2. Risks retired', 'Feasibility, rough BOM, certification and supply risks', 'Late-discovered showstoppers'],
+  ['3. Design frozen', 'Architecture and key parts agreed first', 'Expensive rework'],
+  ['4. Boards & code built', 'Schematic, layout, firmware under way before boards arrive', 'Serial delays'],
+  ['5. It works on the bench', 'Prototype built, brought up, changes until it matches', 'Prototype that lies'],
+  ['6. Proven & pre-compliance-ready', 'Validation and pre-compliance for the target market', 'Failing at the test lab'],
+  ['7. Factory-ready files', 'DFM, fixtures, assembly files', "Prototype that can't be built at volume"],
+];
+---
+
+<Base
+  title={`Plug in a senior team | ${site.name}`}
+  description="Your project needs engineers you don't have. We plug in a senior team, so it ships. Free First Look, then an optional 5-Day Project Verdict."
+>
+  <main id="main" class="pit">
+    <header class="c-hero">
+      <div class="w">
+        <div data-reveal>
+          <p class="eyebrow">Plug-in team</p>
+          <h1>Your project needs engineers you don't have. <b>We plug in a senior team, so it ships.</b></h1>
+          <p class="lead">Hardware, PCB, firmware, software and mechanical from one team. Get a written verdict on your project in 5 working days, then a fixed price per gate and every file yours. NDA first.</p>
+          <div class="hcta">
+            <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing">Get your free First Look</a>
+            <a class="more" href={verdictHref} data-umami-event="Verdict" data-umami-event-location="landing">Order the 5-Day Project Verdict →</a>
+          </div>
+          <p class="pit-micro">Free 30-minute call · written First Look within 1 business day · NDA before you share anything</p>
+        </div>
+      </div>
+    </header>
+
+    <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>The date is committed. <b>The people aren't there.</b></h2>
+        <div class="pit-copy">
+          <p>Maybe your firmware engineer left and nobody fully understands the design. Maybe a freelancer or contractor went quiet halfway through. Maybe the project was scoped as "just make it work", and turned out two or three times bigger than anyone could see.</p>
+          <p>You've posted the job ad. Senior embedded roles often stay open for months. Recruiters keep calling with the same three CVs. Meanwhile your customer, your board or your investors are still expecting the date.</p>
+          <p>And you can't judge firmware or PCB quality from a portfolio, so every outside option feels like a risk to <em>your</em> name.</p>
+          <p><strong>It's usually not your team's fault.</strong> The skills and headcount were guessed at the start, and nobody can see what a hardware project truly needs from the outside. It's common. It's fixable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-sec ind">
+      <div class="w" data-reveal>
+        <h2>Five days from now, you'll have a plan you can take to your CEO.</h2>
+        <ul class="pit-points">
+          <li><strong>A written verdict:</strong> what skills and hours your project is missing, the top 10 risks ranked, what's salvageable, and a gate plan with dates.</li>
+          <li><strong>A fixed price</strong> for the first gates, and an honest range for the rest.</li>
+          <li><strong>A senior team,</strong> one accountable lead, a working demo every week.</li>
+          <li><strong>In 6–12 months: a product shipped,</strong> and every file yours: source, design files, BOM, build and test instructions.</li>
+          <li><strong>And confidence:</strong> you picked the right team, and you can prove it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w">
+        <div class="sh" data-reveal>
+          <h2>One team. One lead. <b>One price per gate.</b></h2>
+        </div>
+        <ol class="pit-steps">
+          <li data-reveal><strong>Free First Look.</strong> A 30-minute call, then a one-page written assessment of your project within one business day: the 3 biggest risks and the gap.</li>
+          <li data-reveal><strong>5-Day Project Verdict</strong> (optional, €2,900, credited if you start within 45 days). Skill and headcount gap map, ranked risks, salvage-or-rebuild verdict, recommended approach, and a gate plan with a fixed price for the first gates.</li>
+          <li data-reveal><strong>Gate-by-Gate Delivery.</strong> Hardware, firmware, software and mechanical built together. Every gate has a written deliverable, acceptance criteria and a fixed price. The next gate starts only when you've accepted the last.</li>
+          <li data-reveal><strong>Zero-Black-Box Handover.</strong> You receive the complete package, verified on a clean machine, and we stay on hand after launch.</li>
+        </ol>
+        <p class="pit-copy" data-reveal><strong>Why it works:</strong> You see our judgement on <em>your</em> project before the big spend. You pay for accepted work only. And nothing is trapped in anyone's head.</p>
+        <p data-reveal><a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing">Get your free First Look</a></p>
+      </div>
+    </section>
+
+    <section class="c-sec workband">
+      <div class="w" data-reveal>
+        <h2>Gate-by-Gate Delivery: <b>how a plug-in team stays accountable</b></h2>
+        <p class="lead">Most outsourced hardware projects fail the same ways: vague requirements, risks discovered too late, a prototype that can't be manufactured, and a black box at the end.</p>
+        <p>Our eight working steps become seven gates, each built to close one of those failure modes:</p>
+        <div class="pit-table" role="table">
+          <div class="pit-row pit-head" role="row"><span>Gate</span><span>What you get</span><span>The failure it prevents</span></div>
+          {gates.map(([gate, get, fail]) => (
+            <div class="pit-row" role="row"><span>{gate}</span><span>{get}</span><span>{fail}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w" data-reveal>
+        <h2>Built, shipped, and handed over: <b>50+ projects, 10 countries.</b></h2>
+        <p><strong>What we can show now:</strong> the engineering notes we publish.</p>
+        <ul class="pit-notes">
+          {notes.map((note) => (
+            <li><a href={note.href}>{note.label}</a></li>
+          ))}
+        </ul>
+        <p><a class="more" href="/blog/">See how we think</a></p>
+      </div>
+    </section>
+
+    <section class="c-sec">
+      <div class="w">
+        <h2 data-reveal>The objections we hear.</h2>
+        <div class="pit-obj">
+          <article data-reveal>
+            <h3>We'd rather hire in-house.</h3>
+            <p>Hire, after you ship. Senior embedded roles routinely take months to fill, and one hire rarely covers hardware, firmware and mechanical. We build now, and give you a codebase, documentation and a Hiring-Bridge Pack so your first engineer inherits a working system.</p>
+          </article>
+          <article data-reveal>
+            <h3>We've been burned before.</h3>
+            <p>You see our thinking on <em>your</em> project first. You pay per accepted gate against written criteria. And you can stop after any gate and keep every file.</p>
+          </article>
+          <article data-reveal>
+            <h3>What's the catch with fixed price plus hourly?</h3>
+            <p>Fixed covers the agreed scope per gate. Hourly only applies to changes you request, estimated and approved in writing before any work starts.</p>
+          </article>
+          <article data-reveal>
+            <h3>What about our IP?</h3>
+            <p>NDA before you share anything, yours or ours. IP is yours. You have repository access from day 1, and our final invoice is released only after you've received and verified the full handover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="w">
+        <h2>Send us what you have. <b>We'll tell you what we see.</b></h2>
+        <div>
+          <p>A short brief is enough. So are half-finished files and a vague idea of what went wrong. We reply within one business day, sign an NDA before you share anything confidential, and you'll get a written First Look after a free 30-minute call.</p>
+          <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing" style="background:#000;color:#fff">Get your free First Look</a>
+          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <p class="pit-micro">No obligation · NDA first · Reply within one business day</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-sec" id="faq">
+      <div class="w faq-grid">
+        <div data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2>Before you send the brief.</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>Who is this for?</summary>
+            <p>Companies with a committed product date and a skills or headcount gap in electronics, firmware, software or mechanical, typically industrial and connected-product manufacturers and funded hardware startups. If your team can already deliver it, you don't need us. If it can't, or can't in time, you do.</p>
+          </details>
+          <details>
+            <summary>What exactly is the "First Look"?</summary>
+            <p>After a free 30-minute call, you get a one-page written assessment of your project within one business day: the three biggest risks we see, the skills/headcount gap, and a rough path. It's yours to keep.</p>
+          </details>
+          <details>
+            <summary>What's the difference between the First Look and the 5-Day Project Verdict?</summary>
+            <p>The First Look is a short, free read. The Verdict (€2,900, credited if you start within 45 days) is a full written assessment: skill and headcount gap map, ranked risk register, salvage-or-rebuild verdict on existing work, recommended approach, and a gate plan with a fixed price for the first gates, plus a readout with the senior engineers.</p>
+          </details>
+          <details>
+            <summary>Can you start from a prototype, or take over a stalled project?</summary>
+            <p>Yes. A review, a redesign, or the move toward production. Send the files under NDA and the Verdict will tell you what to keep, fix or redo.</p>
+          </details>
+          <details>
+            <summary>How does "fixed price plus hourly" work?</summary>
+            <p>Each gate has a fixed price for a defined scope. Hourly applies only to changes you request, after we send a written estimate and you approve it.</p>
+          </details>
+          <details>
+            <summary>Who owns the IP and the files?</summary>
+            <p>You. We sign an NDA before you share anything, you have repository access from day 1, and at the end you receive the full handover pack, verified on a clean machine.</p>
+          </details>
+          <details>
+            <summary>Which industries?</summary>
+            <p>Industrial, consumer, automotive and medical. For regulated products we work with traceability and documented-process practice in mind.</p>
+          </details>
+          <details>
+            <summary>What if we want to hire in-house later?</summary>
+            <p>Good. That's often the plan. The Hiring-Bridge Pack gives you a job spec, interview questions and an onboarding document so your first engineer inherits a working system.</p>
+          </details>
+          <details>
+            <summary>How fast can you start?</summary>
+            <p>First Look within one business day of our call. Verdict within 5 working days of NDA and materials.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const send = () => {
+    const umami = window.umami;
+    if (umami && typeof umami.track === 'function') umami.track('Landing page view', { path: '/plug-in-team/' });
+  };
+  if (document.readyState === 'complete') send();
+  else window.addEventListener('load', send);
+</script>
