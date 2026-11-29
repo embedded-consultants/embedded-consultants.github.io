@@ -18,9 +18,9 @@ const showBlog = (await publishedPosts()).length > 0;
       <li><a href="/portfolio/">Our work</a></li>
       {showBlog && <li><a href="/blog/">Insights</a></li>}
       <li><a href="/contact/">Contact</a></li>
-      <li class="mobile-only"><a class="btn btn-primary" href="/contact/">Contact us</a></li>
+      <li class="mobile-only"><a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="header">Get your free First Look</a></li>
     </ul>
-    <a class="btn btn-primary nav-cta" href="/contact/" data-umami-event="Contact us">Contact us</a>
+    <a class="btn btn-primary nav-cta" href="/contact/" data-umami-event="First Look" data-umami-event-location="header">Get your free First Look</a>
     <button class="burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span>
       <span></span>
