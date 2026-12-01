@@ -18,16 +18,10 @@ export const site = {
   github: 'https://github.com/embedded-consultants',
   /** Formspree form id. Submissions post to https://formspree.io/f/xqpqqweo */
   formspreeId: 'xqpqqweo',
-  umami: {
-    /** Umami Cloud script. Loaded with defer. */
-    src: 'https://cloud.umami.is/script.js',
-    websiteId: '948494fc-c531-4c80-83d3-450637f2a1f0',
-  },
 } as const;
 
 export const formspreeReady = !site.formspreeId.startsWith('YOUR_');
 export const formAction = `https://formspree.io/f/${site.formspreeId}`;
-export const umamiReady = site.umami.websiteId.trim().length > 0 && site.umami.src.trim().length > 0;
 
 export function absolute(path: string): string {
   return new URL(path, site.url).href;

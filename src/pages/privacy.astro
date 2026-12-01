@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
 
-const description = 'How Embedded Consultants LLC handles inquiries and cookieless analytics.';
+const description = 'How Embedded Consultants LLC handles inquiries and site analytics.';
 ---
 
 <Base title="Privacy" description={description} image="/og/og-privacy.png">
@@ -34,10 +34,10 @@ const description = 'How Embedded Consultants LLC handles inquiries and cookiele
         </p>
         <h2>Analytics</h2>
         <p>
-          We use Umami Cloud (<a href="https://cloud.umami.is">cloud.umami.is</a>). The script is loaded with
-          <code>defer</code> from <code>https://cloud.umami.is/script.js</code>. Umami does not set a cookie and
-          is not used for advertising. It counts page views and a few events, such as a click on the call
-          link or the form. It does not receive your name. There is no Google Analytics tag on this site.
+          We use Google Analytics via Google Tag Manager. The tag loads from
+          <code>https://www.googletagmanager.com/gtm.js</code>. It counts page views and a few events, such as
+          a click on a contact button or a submitted form. It is not used for advertising, and it does not
+          receive your name.
         </p>
         <h2>How long we keep it</h2>
         <p>
@@ -46,7 +46,7 @@ const description = 'How Embedded Consultants LLC handles inquiries and cookiele
         </p>
         <h2>We do not sell personal information</h2>
         <p>We do not sell or rent the details you send. We do not put a person’s name on this website.</p>
-        <p>Updated 18 November 2026.</p>
+        <p>Updated 1 December 2026.</p>
       </div>
     </div>
   </main>

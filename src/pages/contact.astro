@@ -68,7 +68,7 @@ const verdict = '5-Day Project Verdict';
           </div>
           <input type="hidden" name="_subject" value="Contact — embedded-consultants.com" />
           <p class="form-status" data-status data-state="idle" role="status"></p>
-          <button class="btn btn-primary" type="submit" data-umami-event="Contact submit">Get my free First Look</button>
+          <button class="btn btn-primary" type="submit" data-cta="contact_submit" data-cta-location="contact">Get my free First Look</button>
           <p class="fine">Reply within one business day · NDA before you share anything · Your details are only used to reply to you.</p>
         </form>
 
@@ -98,7 +98,7 @@ const verdict = '5-Day Project Verdict';
           <aside class="verdict">
             <h2>Need a full answer fast?</h2>
             <p>The 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict and a stage-by-stage plan with fixed prices for the first stages. It costs €2,900.</p>
-            <a href={`?need=${encodeURIComponent(verdict)}#brief`} data-verdict data-umami-event="Verdict" data-umami-event-location="contact">Ask about the Verdict →</a>
+            <a href={`?need=${encodeURIComponent(verdict)}#brief`} data-verdict data-cta="verdict" data-cta-location="contact">Ask about the Verdict →</a>
           </aside>
         </div>
       </div>
@@ -158,8 +158,8 @@ const verdict = '5-Day Project Verdict';
       });
       if (response.ok) {
         const chosen = need instanceof HTMLSelectElement ? need.value : '';
-        const umami = window.umami;
-        if (umami && typeof umami.track === 'function') umami.track('Form submit', { need: chosen });
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'form_submit', form: 'contact', need: chosen });
         showSuccess();
       }
       else if (status) {

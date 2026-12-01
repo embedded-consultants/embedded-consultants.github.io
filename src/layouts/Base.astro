@@ -23,16 +23,34 @@ const props = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QWFGBRK"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <Seo {...props} />
   </head>
   <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QWFGBRK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <slot />
     <Footer />
+    <script is:inline>
+      document.addEventListener('click', (event) => {
+        const el = event.target instanceof Element ? event.target.closest('[data-cta]') : null;
+        if (!el) return;
+        const payload = { event: 'cta_click', cta: el.getAttribute('data-cta') };
+        const location = el.getAttribute('data-cta-location');
+        if (location) payload.location = location;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+      });
+    </script>
     <script>
       const header = document.querySelector('header');
       const toggle = document.querySelector('[data-nav-toggle]');

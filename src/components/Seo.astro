@@ -1,5 +1,5 @@
 ---
-import { absolute, site, umamiReady } from '../config';
+import { absolute, site } from '../config';
 
 interface Props {
   title: string;
@@ -77,6 +77,3 @@ const imageAlt = `${site.name} — electronics product development, from idea to
 <link rel="alternate" type="application/rss+xml" title={`${site.name} engineering notes`} href={absolute('/rss.xml')} />
 
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-{umamiReady && (
-  <script is:inline defer src={site.umami.src} data-website-id={site.umami.websiteId}></script>
-)}

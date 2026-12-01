@@ -33,8 +33,8 @@ const gates = [
           <h1>Your project needs engineers you don't have. <b>We plug in a senior team, so it ships.</b></h1>
           <p class="lead"><a href="/services/pcb-design/">Hardware</a>, <a href="/services/pcb-design/">PCB</a>, <a href="/services/embedded-firmware/">firmware</a>, <a href="/services/#software">software</a> and <a href="/services/mechanical-design/">mechanical</a> from one team. Get a written verdict on your project in 5 working days, then a fixed price per gate and every file yours. NDA first.</p>
           <div class="hcta">
-            <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing">Get your free First Look</a>
-            <a class="more" href={verdictHref} data-umami-event="Verdict" data-umami-event-location="landing">Order the 5-Day Project Verdict →</a>
+            <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing">Get your free First Look</a>
+            <a class="more" href={verdictHref} data-cta="verdict" data-cta-location="landing">Order the 5-Day Project Verdict →</a>
           </div>
           <p class="pit-micro">Free 30-minute call · written First Look within 1 business day · NDA before you share anything</p>
         </div>
@@ -80,7 +80,7 @@ const gates = [
           <li data-reveal><strong>Zero-Black-Box Handover.</strong> You receive the complete package, verified on a clean machine, and we stay on hand after launch.</li>
         </ol>
         <p class="pit-copy" data-reveal><strong>Why it works:</strong> You see our judgement on <em>your</em> project before the big spend. Each gate is a review point. And nothing is trapped in anyone's head.</p>
-        <p data-reveal><a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing">Get your free First Look</a></p>
+        <p data-reveal><a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing">Get your free First Look</a></p>
       </div>
     </section>
 
@@ -140,7 +140,7 @@ const gates = [
         <h2>Send us what you have. <b>We'll tell you what we see.</b></h2>
         <div>
           <p>A short brief is enough. So are half-finished files and a vague idea of what went wrong. We reply within one business day, sign an NDA before you share anything confidential, and you'll get a written First Look after a free 30-minute call.</p>
-          <a class="btn btn-primary" href="/contact/" data-umami-event="First Look" data-umami-event-location="landing" style="background:#000;color:#fff">Get your free First Look</a>
+          <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing" style="background:#000;color:#fff">Get your free First Look</a>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
           <p class="pit-micro">NDA first · Reply within one business day</p>
         </div>
@@ -198,8 +198,8 @@ const gates = [
 
 <script>
   const send = () => {
-    const umami = window.umami;
-    if (umami && typeof umami.track === 'function') umami.track('Landing page view', { path: '/plug-in-team/' });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'landing_page_view', path: '/plug-in-team/' });
   };
   if (document.readyState === 'complete') send();
   else window.addEventListener('load', send);

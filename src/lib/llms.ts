@@ -30,7 +30,7 @@ export async function llmsText(): Promise<string> {
     '## Company',
     link('Home', `${site.url}/`, 'Who Embedded Consultants is, what it designs, and how to start.'),
     link('Contact', `${site.url}/#contact`, 'Project brief: scope, details, a written reply or up to three call windows, then name and work email. Requests, not bookings.'),
-    link('Privacy', `${site.url}/privacy/`, 'What the brief collects, Formspree, and cookieless Umami analytics.'),
+    link('Privacy', `${site.url}/privacy/`, 'What the brief collects, Formspree, and Google Analytics via Google Tag Manager.'),
     '',
     '## Services',
     ...services.map((service) => link(serviceName(service.title), serviceUrl(service.title), service.text)),
