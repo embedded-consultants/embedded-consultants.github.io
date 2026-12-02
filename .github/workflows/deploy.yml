@@ -6,10 +6,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Hourly, off the hour, so a rebuild follows each 08:00 Europe/Belgrade
-  # publish time even when GitHub starts scheduled runs late.
+  # GitHub often delays or drops scheduled runs, so the hourly cron is only a
+  # backup. The morning crons cover 08:00 Europe/Belgrade in both CET and CEST.
   schedule:
     - cron: '17 * * * *'
+    - cron: '5 6 * * *'
+    - cron: '5 7 * * *'
   workflow_dispatch:
 
 permissions:
