@@ -12,6 +12,11 @@ on:
     - cron: '17 * * * *'
     - cron: '5 6 * * *'
     - cron: '5 7 * * *'
+    # Extra morning slots so an 08:00 Europe/Belgrade post still publishes
+    # when GitHub drops the other ticks. 07:02, 07:17 and 07:40 UTC.
+    - cron: '2 7 * * *'
+    - cron: '17 7 * * *'
+    - cron: '40 7 * * *'
   workflow_dispatch:
 
 permissions:
