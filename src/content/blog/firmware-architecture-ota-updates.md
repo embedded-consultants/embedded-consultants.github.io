@@ -1,9 +1,9 @@
 ---
 title: "Firmware Architecture for Reliable OTA Updates"
-description: "How to design embedded firmware for safe over-the-air updates: bootloader, A/B slots, signing, rollback, power-fail safety and fleet rollout strategy."
+description: "A safe over-the-air update keeps a known-good image and recovers after a power cut. How the bootloader, image slots, signing and rollback fit together."
 date: 2026-11-28T08:00:00+01:00
 category: "firmware"
-metaTitle: "Firmware Architecture for Reliable OTA Updates"
+metaTitle: "How OTA Firmware Updates Recover | Embedded Consultants"
 ogImage: "/blog/og/ota-architecture.png"
 author: "Embedded Consultants Engineering Team"
 tags: ["firmware", "OTA", "security", "IoT"]

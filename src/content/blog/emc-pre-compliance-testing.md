@@ -1,9 +1,9 @@
 ---
 title: "EMC Pre-Compliance Testing: Find Failures Before the Lab Does"
-description: "How to run EMC pre-compliance in-house: near-field probes, LISN, ESD and margin targets, so electronics products pass the certification lab first time."
+description: "EMC pre-compliance finds emission and immunity problems before an accredited lab. Here is what to measure, and what a bench result does not prove."
 date: 2026-11-27T08:00:00+01:00
 category: "EMC"
-metaTitle: "EMC Pre-Compliance Testing: A Practical Guide"
+metaTitle: "EMC Pre-Compliance Before the Lab | Embedded Consultants"
 ogImage: "/blog/og/emc-precompliance.png"
 author: "Embedded Consultants Engineering Team"
 tags: ["EMC", "compliance", "testing"]

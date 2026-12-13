@@ -6,11 +6,11 @@ export const site = {
   legalName: 'Embedded Consultants LLC',
   url: 'https://embedded-consultants.com',
   email: 'contact@embedded-consultants.com',
-  title: 'Electronics Product Development, Idea to Production | Embedded Consultants',
+  title: 'An Embedded Hardware Consultancy | Embedded Consultants',
   description:
-    'Electronics product development and PCB design services. Hardware, firmware and mechanical design, from idea to production.',
+    'An embedded hardware consultancy for the board, firmware and enclosure. One team, from the brief to production files. Start with a free First Look.',
   schemaDescription:
-    'Electronics product development and PCB design services: hardware, firmware and mechanical design, from idea to production.',
+    'An embedded hardware consultancy for the board, firmware and enclosure. One team, from the brief to production files. Start with a free First Look.',
   locale: 'en_US',
   twitter: '@embdd_consult',
   linkedin: 'https://www.linkedin.com/company/embedded-consultants/',
