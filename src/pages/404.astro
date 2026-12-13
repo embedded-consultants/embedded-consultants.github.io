@@ -16,4 +16,31 @@ import Base from '../layouts/Base.astro';
       <a class="btn btn-primary" href="/">Back to the home page</a>
     </div>
   </main>
+  <script is:inline>
+    const path = location.pathname;
+    const rules = [
+      ['/plug-in-team', '/plug-in-team/'],
+      ['/services/pcb-design', '/services/pcb-design/'],
+      ['/services/embedded-firmware', '/services/embedded-firmware/'],
+      ['/services/mechanical-design', '/services/mechanical-design/'],
+      ['/services', '/services/'],
+      ['/blog', '/blog/'],
+      ['/guides', '/guides/'],
+      ['/contact', '/contact/'],
+      ['/portfolio', '/portfolio/'],
+      ['/privacy', '/privacy/'],
+      ['/plug-in', '/plug-in-team/'],
+    ];
+    const matches = (prefix) =>
+      path === prefix ||
+      path.startsWith(prefix + '/') ||
+      path.startsWith(prefix + '-') ||
+      path.startsWith(prefix + '&');
+    for (const [prefix, dest] of rules) {
+      if (matches(prefix) && path !== dest) {
+        location.replace(dest);
+        break;
+      }
+    }
+  </script>
 </Base>

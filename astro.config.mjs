@@ -15,6 +15,8 @@ const REDIRECT_PATHS = new Set([
   '/howwedoit/',
   '/portfolio/',
   '/services/product-software/',
+  '/plug-in/',
+  '/plug-in-/',
   '/blog/pcb-library-management/',
   '/blog/is32fl3202_review/',
   '/blog/tcke9_review/',
