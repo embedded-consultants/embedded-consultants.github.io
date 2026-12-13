@@ -1,3 +1,4 @@
+import { getCollection } from 'astro:content';
 import { site } from '../config';
 import { faq, services, steps } from '../data/home';
 import { publishedPosts } from './posts';
@@ -20,16 +21,19 @@ function serviceName(title: string): string {
 
 export async function llmsText(): Promise<string> {
   const posts = await publishedPosts();
+  const guides = await getCollection('guides');
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is an electronics product development company. PCB design, firmware and mechanical design, from idea to production, with apps and connectivity when a product needs them.`,
+    `> ${site.name} is an embedded hardware consultancy. It designs the board, the firmware and the enclosure as one team, from a brief to production files. Apps and connectivity are added when the product needs them. Engagement starts with a free First Look: a 30-minute call, then a one-page written assessment within one business day.`,
     '',
-    `${site.name} is an embedded systems development company. The legal entity is ${site.legalName}. Email: ${site.email}. The first call and the initial research are free.`,
+    `The legal entity is ${site.legalName}. Email: ${site.email}.`,
     '',
     '## Company',
-    link('Home', `${site.url}/`, 'Who Embedded Consultants is, what it designs, and how to start.'),
-    link('Contact', `${site.url}/#contact`, 'Project brief: scope, details, a written reply or up to three call windows, then name and work email. Requests, not bookings.'),
+    link('Home', `${site.url}/`, 'What the consultancy designs, and how a project starts.'),
+    link('Plug-in team', `${site.url}/plug-in-team/`, 'A full product team for a committed date: hardware, firmware and mechanical design, starting with a free First Look.'),
+    link('Contact', `${site.url}/contact/`, 'Send a brief for a free First Look. A written reply, or a 30-minute call, within one business day.'),
+    link('Guides', `${site.url}/guides/`, 'Answer-first comparisons and definitions. Published as they are written.'),
     link('Privacy', `${site.url}/privacy/`, 'What the brief collects, Formspree, and Google Analytics via Google Tag Manager.'),
     '',
     '## Services',
@@ -42,6 +46,9 @@ export async function llmsText(): Promise<string> {
     '## Questions',
     ...faq.map((item) => link(item.q, `${site.url}/#faq`, item.a)),
     '',
+    '## Guides',
+    ...guides.map((guide) => link(guide.data.title, `${site.url}/guides/${guide.id}/`, guide.data.description)),
+    '',
     '## Blog',
     link('Engineering notes', `${site.url}/blog/`, 'Published notes, newest first. Later notes appear on their publish date.'),
     ...posts.map((post) => link(post.data.title, `${site.url}/blog/${post.id}/`, post.data.description)),
@@ -52,12 +59,15 @@ export async function llmsText(): Promise<string> {
 
 export async function llmsFullText(): Promise<string> {
   const posts = await publishedPosts();
+  const guides = await getCollection('guides');
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is an electronics product development company. PCB design, firmware and mechanical design, from idea to production, with apps and connectivity when a product needs them.`,
+    `> ${site.name} is an embedded hardware consultancy. It designs the board, the firmware and the enclosure as one team, from a brief to production files. A plug-in team covers a skills or headcount gap. Engagement starts with a free First Look.`,
     '',
     `${site.name} (${site.legalName}) provides hardware design, PCB design services, embedded firmware development and mechanical design, and design for manufacturing. Apps and connectivity are supporting work inside a product project, not standalone software. IoT product development is in scope when the product is the device.`,
+    '',
+    `Plug-in team: ${site.url}/plug-in-team/`,
     '',
     'Working hours for calls are Monday to Friday, 08:00–18:00 Central European time.',
     '',
@@ -73,6 +83,18 @@ export async function llmsFullText(): Promise<string> {
     '',
     '## Questions',
     ...faq.map((item) => `### ${item.q}\n\n${item.a}`),
+    '',
+    '## Guides',
+    ...guides.flatMap((guide) => [
+      `### ${guide.data.title}`,
+      '',
+      guide.data.description,
+      '',
+      guide.data.definition,
+      '',
+      `URL: ${site.url}/guides/${guide.id}/`,
+      '',
+    ]),
     '',
     '## Published notes',
     ...posts.flatMap((post) => [

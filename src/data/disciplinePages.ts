@@ -45,7 +45,7 @@ export const disciplinePages: DisciplinePage[] = [
       'PCB design services: architecture, schematic, part choice and layout, reviewed for power, signals, EMC and assembly. NDA first. Free First Look.',
     crumb: 'Hardware & PCB',
     h1: 'Hardware and PCB design, from block diagram to factory files.',
-    lede: 'We design the electronics of your product: architecture, part choice, schematic and PCB layout, reviewed for power, signals, EMC and assembly. The same team writes the firmware and designs the enclosure, so the board fits the rest of the product the first time it is assembled.',
+    lede: 'We design the electronics of your product: architecture, part choice, schematic and PCB layout, reviewed for power, signals, EMC and assembly. The same team writes the firmware and designs the enclosure, so the board fits the rest of the product the first time it is assembled. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
     serviceName: 'PCB design services',
     serviceDescription:
       'Architecture, schematic, part choice and layout, reviewed for power, signals, EMC and assembly.',
@@ -148,7 +148,7 @@ export const disciplinePages: DisciplinePage[] = [
       'Embedded firmware development: drivers, board bring-up, application code and safe OTA updates, built alongside the hardware. NDA first. Free First Look.',
     crumb: 'Embedded firmware',
     h1: 'Embedded firmware, from first bring-up to field updates.',
-    lede: 'We write the firmware that runs on your board: drivers, bring-up, the application, and the bootloader and update path that keep devices working in the field. The same team designs the hardware, so firmware starts before the first boards arrive.',
+    lede: 'We write the firmware that runs on your board: drivers, bring-up, the application, and the bootloader and update path that keep devices working in the field. The same team designs the hardware, so firmware starts before the first boards arrive. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
     serviceName: 'Embedded firmware development',
     serviceDescription:
       'Drivers, board bring-up, application code and OTA update architecture for microcontroller-based products, built alongside the hardware.',
@@ -234,7 +234,7 @@ export const disciplinePages: DisciplinePage[] = [
       'Enclosure and mechanical design for electronics: fit, tolerances and the path to assembly, designed together with the PCB. NDA first. Free First Look.',
     crumb: 'Mechanical',
     h1: 'Enclosures designed with the board, not around it.',
-    lede: 'We design the enclosure and mechanics of your electronic product: fit, tolerances and the path to assembly. The same team designs the PCB, so the board outline, connectors and keep-outs come from one source of truth, and the first assembled unit fits.',
+    lede: 'We design the enclosure and mechanics of your electronic product: fit, tolerances and the path to assembly. The same team designs the PCB, so the board outline, connectors and keep-outs come from one source of truth, and the first assembled unit fits. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
     serviceName: 'Enclosure and mechanical design',
     serviceDescription:
       'Enclosure and mechanical design for electronics: fit, tolerances and the path to assembly, designed together with the PCB.',

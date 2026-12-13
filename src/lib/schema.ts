@@ -150,6 +150,16 @@ export function serviceList() {
   );
 }
 
+export function definedTerm(term: { name: string; description: string; path: string }) {
+  return {
+    '@type': 'DefinedTerm',
+    '@id': `${absolute(term.path)}#term`,
+    name: term.name,
+    description: term.description,
+    url: absolute(term.path),
+  };
+}
+
 export function blogPosting(post: {
   title: string;
   description: string;
@@ -157,6 +167,7 @@ export function blogPosting(post: {
   modified: Date;
   path: string;
   image: string;
+  definition?: string;
 }) {
   return {
     '@type': 'Article',
@@ -167,6 +178,9 @@ export function blogPosting(post: {
     image: absolute(post.image),
     mainEntityOfPage: absolute(post.path),
     url: absolute(post.path),
+    ...(post.definition
+      ? { about: definedTerm({ name: post.title, description: post.definition, path: post.path }) }
+      : {}),
     author: {
       '@type': 'Organization',
       name: 'Embedded Consultants',

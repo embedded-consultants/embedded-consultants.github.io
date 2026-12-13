@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const path = `/services/${page.slug}/`;
 const service = {
-  '@type': 'Service',
+  '@type': ['ProfessionalService', 'Service'],
   name: page.serviceName,
   serviceType: page.serviceName,
   description: page.serviceDescription,

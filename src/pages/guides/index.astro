@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../lib/posts';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const description = 'Answer-first guides on electronics product decisions: comparisons, definitions and how to choose.';
+---
+
+<Base title="Guides" description={description}>
+  <main id="main" class="page">
+    <div class="w page-hero">
+      <p class="eyebrow">Guides</p>
+      <h1>Answer-first notes on product decisions.</h1>
+      <p class="lead">Comparisons and definitions for hardware, firmware and mechanical choices. Each guide starts with the answer.</p>
+      {guides.length === 0 ? (
+        <p>Guides are published here as they are written.</p>
+      ) : (
+        <div class="page-list">
+          {guides.map((guide) => (
+            <a class="post" href={`/guides/${guide.id}/`}>
+              <span class="copy">
+                <span class="cat">{guide.data.tags[0]}</span>
+                <h3>{guide.data.title}</h3>
+                <p>{guide.data.description}</p>
+                <span class="rd">Updated {formatDate(guide.data.updated ?? guide.data.date)}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+</Base>

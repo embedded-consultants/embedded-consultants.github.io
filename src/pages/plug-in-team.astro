@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import { breadcrumb, faqPage, graph } from '../lib/schema';
+import { absolute, site } from '../config';
 
 const verdict = '5-Day Project Verdict';
 const verdictHref = `/contact/?need=${encodeURIComponent(verdict)}#brief`;
@@ -9,6 +10,17 @@ const notes = [
   { href: '/blog/how-to-choose-a-microcontroller/', label: 'MCU selection framework' },
   { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'Nine design-for-manufacturing mistakes' },
   { href: '/blog/emc-pre-compliance-testing/', label: 'EMC pre-compliance in-house' },
+];
+const faq = [
+  { q: 'Who is this for?', a: "Companies with a committed product date and a skills or headcount gap in electronics, firmware, software or mechanical, typically industrial and connected-product manufacturers and funded hardware startups. If your team can already deliver it, you don't need us. If it can't, or can't in time, you do." },
+  { q: 'What exactly is the "First Look"?', a: "After a free 30-minute call, you get a one-page written assessment of your project within one business day: the three biggest risks we see, the skills/headcount gap, and a rough path. It's yours to keep." },
+  { q: "What's the difference between the First Look and the 5-Day Project Verdict?", a: 'The First Look is a short, free read. The Verdict (€2,900) is a full written assessment: skill and headcount gap map, ranked risk register, salvage-or-rebuild verdict on existing work, recommended approach, and a gate plan with a fixed price for the first gates, plus a readout with the senior engineers.' },
+  { q: 'Can you start from a prototype, or take over a stalled project?', a: 'Yes. A review, a redesign, or the move toward production. Send the files under NDA and the Verdict will tell you what to keep, fix or redo.' },
+  { q: 'How does "fixed price plus hourly" work?', a: 'Each gate has a fixed price for a defined scope. Hourly applies only to changes you request, after we send a written estimate and you approve it.' },
+  { q: 'Who owns the IP and the files?', a: 'You. We sign an NDA before you share anything, you have repository access from day 1, and at the end you receive the full handover pack, verified on a clean machine.' },
+  { q: 'Which industries?', a: 'Industrial, consumer, automotive and medical. For regulated products we work with traceability and documented-process practice in mind.' },
+  { q: 'What if we want to hire in-house later?', a: "Good. That's often the plan. The Hiring-Bridge Pack gives you a job spec, interview questions and an onboarding document so your first engineer inherits a working system." },
+  { q: 'How fast can you start?', a: 'First Look within one business day of our call. Verdict within 5 working days of NDA and materials.' },
 ];
 const gates = [
   ['1. Scope locked', 'Requirements written back to you, confirmed vs open', "It's not what we expected"],
@@ -24,6 +36,21 @@ const gates = [
 <Base
   title={`Plug in a senior team | ${site.name}`}
   description="Your project needs engineers you don't have. We plug in a senior team, so it ships. Free First Look, then an optional 5-Day Project Verdict."
+  jsonLd={graph(
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Plug-in team', path: '/plug-in-team/' },
+    ]),
+    {
+      '@type': ['ProfessionalService', 'Service'],
+      name: 'Plug-in team',
+      serviceType: 'Plug-in team',
+      description: 'Hardware, PCB, firmware and mechanical design from one team, with a free First Look after a 30-minute call.',
+      url: absolute('/plug-in-team/'),
+      provider: { '@id': `${site.url}/#org` },
+    },
+    faqPage(faq, `${site.url}/plug-in-team/#faq`),
+  )}
 >
   <main id="main" class="pit">
     <header class="c-hero">
@@ -31,7 +58,7 @@ const gates = [
         <div data-reveal>
           <p class="eyebrow">Plug-in team</p>
           <h1>Your project needs engineers you don't have. <b>We plug in a senior team, so it ships.</b></h1>
-          <p class="lead"><a href="/services/pcb-design/">Hardware</a>, <a href="/services/pcb-design/">PCB</a>, <a href="/services/embedded-firmware/">firmware</a>, <a href="/services/#software">software</a> and <a href="/services/mechanical-design/">mechanical</a> from one team. Get a written verdict on your project in 5 working days, then a fixed price per gate and every file yours. NDA first.</p>
+          <p class="lead"><a href="/services/pcb-design/">Hardware</a>, <a href="/services/pcb-design/">PCB</a>, <a href="/services/embedded-firmware/">firmware</a>, <a href="/services/#software">software</a> and <a href="/services/mechanical-design/">mechanical</a> from one team, for a date that is already committed and a team that is not. A free First Look is a 30-minute call, then a one-page written assessment within one business day. NDA first. The 5-Day Project Verdict is optional: a skill and headcount gap map, ranked risks, and a gate plan with a fixed price for the first gates.</p>
           <div class="hcta">
             <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing">Get your free First Look</a>
             <a class="more" href={verdictHref} data-cta="verdict" data-cta-location="landing">Order the 5-Day Project Verdict →</a>
@@ -154,42 +181,12 @@ const gates = [
           <h2>Before you send the brief.</h2>
         </div>
         <div>
-          <details open>
-            <summary>Who is this for?</summary>
-            <p>Companies with a committed product date and a skills or headcount gap in electronics, firmware, software or mechanical, typically industrial and connected-product manufacturers and funded hardware startups. If your team can already deliver it, you don't need us. If it can't, or can't in time, you do.</p>
-          </details>
-          <details>
-            <summary>What exactly is the "First Look"?</summary>
-            <p>After a free 30-minute call, you get a one-page written assessment of your project within one business day: the three biggest risks we see, the skills/headcount gap, and a rough path. It's yours to keep.</p>
-          </details>
-          <details>
-            <summary>What's the difference between the First Look and the 5-Day Project Verdict?</summary>
-            <p>The First Look is a short, free read. The Verdict (€2,900) is a full written assessment: skill and headcount gap map, ranked risk register, salvage-or-rebuild verdict on existing work, recommended approach, and a gate plan with a fixed price for the first gates, plus a readout with the senior engineers.</p>
-          </details>
-          <details>
-            <summary>Can you start from a prototype, or take over a stalled project?</summary>
-            <p>Yes. A review, a redesign, or the move toward production. Send the files under NDA and the Verdict will tell you what to keep, fix or redo.</p>
-          </details>
-          <details>
-            <summary>How does "fixed price plus hourly" work?</summary>
-            <p>Each gate has a fixed price for a defined scope. Hourly applies only to changes you request, after we send a written estimate and you approve it.</p>
-          </details>
-          <details>
-            <summary>Who owns the IP and the files?</summary>
-            <p>You. We sign an NDA before you share anything, you have repository access from day 1, and at the end you receive the full handover pack, verified on a clean machine.</p>
-          </details>
-          <details>
-            <summary>Which industries?</summary>
-            <p>Industrial, consumer, automotive and medical. For regulated products we work with traceability and documented-process practice in mind.</p>
-          </details>
-          <details>
-            <summary>What if we want to hire in-house later?</summary>
-            <p>Good. That's often the plan. The Hiring-Bridge Pack gives you a job spec, interview questions and an onboarding document so your first engineer inherits a working system.</p>
-          </details>
-          <details>
-            <summary>How fast can you start?</summary>
-            <p>First Look within one business day of our call. Verdict within 5 working days of NDA and materials.</p>
-          </details>
+          {faq.map((item, index) => (
+            <details open={index === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

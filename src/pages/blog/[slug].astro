@@ -35,6 +35,7 @@ const modified = modifiedDate(post);
       modified,
       path,
       image,
+      definition: post.data.definition,
     }),
     faqPage(post.data.faq, `${absolute(path)}#faq`),
     breadcrumb([
