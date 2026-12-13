@@ -268,7 +268,11 @@ import { formAction, mailto, site } from '../config';
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (response.ok) showSuccess();
+        if (response.ok) {
+          const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+          gtag?.('event', 'contact_form_submit');
+          showSuccess();
+        }
         else show('error', 'We could not send that. Email contact@embedded-consultants.com and we will reply within one business day.');
       } catch {
         show('error', 'Network problem. Email contact@embedded-consultants.com and we will reply within one business day.');
