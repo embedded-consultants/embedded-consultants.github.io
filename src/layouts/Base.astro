@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import Seo from '../components/Seo.astro';
 import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jetbrainsLatin from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -23,15 +24,12 @@ const props = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QWFGBRK"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrainsLatin} as="font" type="font/woff2" crossorigin />
     <Seo {...props} />
   </head>
   <body>
@@ -40,6 +38,38 @@ const props = Astro.props;
     <Header />
     <slot />
     <Footer />
+    <script is:inline>
+      window.dataLayer=window.dataLayer||[];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js',new Date());
+      (function(){
+        var loaded=false;
+        function loadGtm(){
+          if(loaded)return;
+          loaded=true;
+          var s=document.createElement('script');
+          s.async=true;
+          s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5QWFGBRK';
+          document.head.appendChild(s);
+        }
+        function schedule(){
+          if('requestIdleCallback' in window)requestIdleCallback(loadGtm,{timeout:2000});
+          else setTimeout(loadGtm,2000);
+        }
+        function onInteract(){
+          loadGtm();
+          window.removeEventListener('pointerdown',onInteract);
+          window.removeEventListener('keydown',onInteract);
+          window.removeEventListener('scroll',onInteract);
+        }
+        window.addEventListener('pointerdown',onInteract,{once:true,passive:true});
+        window.addEventListener('keydown',onInteract,{once:true});
+        window.addEventListener('scroll',onInteract,{once:true,passive:true});
+        if(document.readyState==='complete')schedule();
+        else window.addEventListener('load',schedule);
+        setTimeout(loadGtm,2000);
+      })();
+    </script>
     <script is:inline>
       document.addEventListener('click', (event) => {
         const el = event.target instanceof Element ? event.target.closest('[data-cta]') : null;

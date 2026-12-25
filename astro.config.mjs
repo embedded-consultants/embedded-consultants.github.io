@@ -36,6 +36,9 @@ export default defineConfig({
   site: 'https://embedded-consultants.com',
   trailingSlash: 'always',
   compressHTML: true,
+  build: {
+    inlineStylesheets: 'always',
+  },
   redirects: {
     '/sitemap.xml': '/sitemap-index.xml',
   },

@@ -152,7 +152,7 @@ section[id] { scroll-margin-top: 84px; }
 
 .btn svg { width: 18px; height: 18px; }
 
-.btn-primary { background: var(--copper); color: var(--ink); }
+.btn-primary { background: var(--copper); color: #0e1116; }
 .btn-primary:hover { background: #e07d38; }
 
 .btn-ghost { border-color: #3a414d; color: var(--paper); background: transparent; }
@@ -992,7 +992,7 @@ html.js .brief[data-current="4"] .brief-submit { display: inline-flex; }
 .datasheet dl { margin: 14px 0; display: grid; gap: 10px; }
 .datasheet dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper); }
 .datasheet dd { margin: 2px 0 0; font-size: 14.5px; }
-.datasheet h3 { font-size: 16px; margin: 8px 0; }
+.datasheet h2, .datasheet h3 { font-size: 16px; margin: 8px 0; max-width: none; }
 .datasheet ol { margin: 0; padding-left: 18px; color: var(--mist); font-size: 14px; display: grid; gap: 6px; }
 .confirm { display: grid; }
 .confirm[hidden], .datasheet[hidden], .brief[hidden] { display: none; }
@@ -1191,7 +1191,7 @@ footer .loc { display: block; font-size: 13px; margin-top: 4px; }
   object-fit: cover;
   border-radius: 10px;
 }
-.page-list .post h3 { font-size: 22px; margin-top: 8px; }
+.page-list .post h2, .page-list .post h3 { font-size: 22px; margin-top: 8px; max-width: none; }
 .page-list .post p { margin-bottom: 12px; }
 
 .article { padding: 64px 0 96px; }

@@ -18,10 +18,10 @@ const icons = [
   '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22" stroke="#E0843A"/>',
 ];
 const disciplines = [
-  { service: services[0], href: '/services/pcb-design/', icon: icons[0] },
-  { service: services[1], href: '/services/embedded-firmware/', icon: icons[1] },
-  { service: services[2], href: '/services/embedded-software/', icon: icons[2] },
-  { service: services[4], href: '/services/mechanical-design/', icon: icons[3] },
+  { service: services[0], href: '/services/pcb-design/', icon: icons[0], more: 'PCB design details' },
+  { service: services[1], href: '/services/embedded-firmware/', icon: icons[1], more: 'Embedded firmware details' },
+  { service: services[2], href: '/services/embedded-software/', icon: icons[2], more: 'Embedded software details' },
+  { service: services[4], href: '/services/mechanical-design/', icon: icons[3], more: 'Mechanical design details' },
 ];
 const industries = [
   { title: 'Industrial', text: 'Controllers, sensing and gateways built for long life and harsh environments.' },
@@ -46,7 +46,7 @@ const industries = [
         <circle cx="695" cy="215" r="18" fill="#E0843A" />
       </svg>
       <div class="w">
-        <div data-reveal>
+        <div>
           <p class="eyebrow">Electronics product development</p>
           <h1>Electronics product development, to <b>mass production.</b></h1>
           <p class="lead">Electronics product development and PCB design services. Hardware, firmware and mechanical design, from idea to production. Embedded systems consulting here covers hardware, embedded software and firmware, and enclosures, from the brief to production files.</p>
@@ -99,7 +99,7 @@ const industries = [
               <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={item.icon} />
               <h3>{item.service.title}</h3>
               <p>{item.service.text}</p>
-              <a class="more" href={item.href}>Learn more</a>
+              <a class="more" href={item.href}>{item.more}</a>
             </article>
           ))}
         </div>
@@ -219,7 +219,7 @@ const industries = [
         <h2>Let’s build your <b>next product.</b></h2>
         <div>
           <p>Tell us what you are making. A short brief is enough. We reply within one business day.</p>
-          <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="home-end" style="background:#000;color:#fff">Get your free First Look</a>
+          <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="home-end">Get your free First Look</a>
           <a class="more" href="/contact/#brief-verdict" data-cta="verdict" data-cta-location="home-end">Order the 5-Day Project Verdict</a>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </div>

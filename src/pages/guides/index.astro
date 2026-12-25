@@ -34,7 +34,7 @@ const description =
             <a class="post" href={`/guides/${guide.id}/`}>
               <span class="copy">
                 <span class="cat">{guide.data.tags[0]}</span>
-                <h3>{guide.data.title}</h3>
+                <h2>{guide.data.title}</h2>
                 <p>{guide.data.description}</p>
                 <span class="rd">Updated {formatDate(guide.data.updated ?? guide.data.date)}</span>
               </span>

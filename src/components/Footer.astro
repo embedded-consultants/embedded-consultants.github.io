@@ -15,12 +15,12 @@ const showBlog = (await publishedPosts()).length > 0;
         <p>Electronics product development and PCB design. Hardware, firmware, embedded software and mechanical design, from idea to production.</p>
         <p style="margin-top:18px"><a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="footer">Get your free First Look</a></p>
         <div class="soc">
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="in LinkedIn">in</a>
           <a href={site.x} target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
         </div>
       </div>
       <div>
-        <h5>What we do</h5>
+        <p class="foot-label">What we do</p>
         <ul>
           <li><a href="/services/pcb-design/">Hardware &amp; PCB</a></li>
           <li><a href="/services/embedded-firmware/">Firmware</a></li>
@@ -30,7 +30,7 @@ const showBlog = (await publishedPosts()).length > 0;
         </ul>
       </div>
       <div>
-        <h5>Work</h5>
+        <p class="foot-label">Work</p>
         <ul>
           <li><a href="/portfolio/">Projects</a></li>
           {showBlog && <li><a href="/blog/">Engineering notes</a></li>}
@@ -39,7 +39,7 @@ const showBlog = (await publishedPosts()).length > 0;
         </ul>
       </div>
       <div>
-        <h5>Company</h5>
+        <p class="foot-label">Company</p>
         <ul>
           <li><a href="/contact/">Contact</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
