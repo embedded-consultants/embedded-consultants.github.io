@@ -1,0 +1,40 @@
+---
+export interface GeoScopeRow {
+  phase: string;
+  deliverables: string;
+  inputs: string;
+}
+
+interface Props {
+  heading?: string;
+  rows: GeoScopeRow[];
+}
+
+const { heading = 'Scope and deliverables', rows } = Astro.props;
+---
+
+<section class="geo-scope">
+  <div class="w" data-reveal>
+    <h2>{heading}</h2>
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr>
+            <th scope="col">Phase / focus area</th>
+            <th scope="col">Concrete deliverables</th>
+            <th scope="col">Typical inputs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">{row.phase}</th>
+              <td>{row.deliverables}</td>
+              <td>{row.inputs}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

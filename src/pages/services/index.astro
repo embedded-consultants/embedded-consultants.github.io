@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DiscCta from '../../components/DiscCta.astro';
+import GeoScopeTable from '../../components/GeoScopeTable.astro';
 import { breadcrumb, faqPage, graph, webPageFor } from '../../lib/schema';
 import { site } from '../../config';
 import type { FaqItem } from '../../data/home';
@@ -72,15 +73,48 @@ const cards = [
 >
   <main id="main" class="pit">
     <header class="c-hero">
-      <div class="w" data-reveal>
-        <p class="eyebrow">Home · What we do</p>
-        <h1>Embedded systems consulting: board, firmware, software, and enclosure.</h1>
-        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware, embedded software and mechanical design, from idea to production. They are designed together, so nothing falls between vendors. After a free 30-minute call you get a one-page written First Look within one business day.</p>
-        <DiscCta location="services" />
+      <div class="w">
+        <div data-reveal>
+          <p class="eyebrow">Home · What we do</p>
+          <h1>Embedded systems consulting: board, firmware, software, and enclosure.</h1>
+          <p class="lead">Embedded Consultants LLC provides end-to-end electronics product development: hardware and PCB design, embedded firmware, embedded software, and mechanical enclosure design, from prototype to mass production. Clients receive native design files, documentation, and a production handover package in their repository. Engage the team for one discipline or a combined board, firmware, software, and enclosure effort on industrial, consumer, automotive, or medical products.</p>
+          <DiscCta location="services" />
+        </div>
       </div>
     </header>
     <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
     <p class="pit-trust">Partners and clients: Lyra · Sensa · Kingpin · Valsogard · ProSys · AISLER</p>
+
+    <GeoScopeTable
+      heading="Service scope and deliverables"
+      rows={[
+        {
+          phase: 'Hardware and PCB',
+          deliverables: 'Architecture, schematic, layout, BOM, and fabrication and assembly files.',
+          inputs: 'Product requirements, interfaces, and any existing board files.',
+        },
+        {
+          phase: 'Embedded firmware',
+          deliverables: 'Drivers, application firmware, bootloader or OTA design, and a programming procedure.',
+          inputs: 'Board files, MCU choice, and protocol or field-update needs.',
+        },
+        {
+          phase: 'Embedded software',
+          deliverables: 'Architecture, RTOS or Linux BSP, stacks, CI, and a production test procedure.',
+          inputs: 'Repository, hardware constraints, and update or test requirements.',
+        },
+        {
+          phase: 'Mechanical enclosure',
+          deliverables: 'CAD, tolerance stack-ups, shared board outline, and assembly drawings.',
+          inputs: 'Board outline, connectors, product envelope, and target process.',
+        },
+        {
+          phase: 'Production handover',
+          deliverables: 'DFM notes, EVT/DVT/PVT support, and the manufacturing package.',
+          inputs: 'Prototype results, manufacturer rules, and certification constraints.',
+        },
+      ]}
+    />
 
     <section class="c-sec">
       <div class="w">

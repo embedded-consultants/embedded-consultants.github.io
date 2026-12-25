@@ -352,6 +352,8 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 .c-hero .lead a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .cta-band .more, .c-hero .more { white-space: normal; display: inline-block; margin-top: 12px; }
 
+.pit .c-hero .w { grid-template-columns: 1fr; }
+.pit .c-hero h1 { max-width: 16em; }
 .pit h1 { max-width: 16em; }
 .pit-micro { color: #aab2be; font-size: 14px; margin: 16px 0 0; }
 .pit-trust {
@@ -369,6 +371,46 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 .pit-points { list-style: none; }
 .pit-steps { padding-left: 1.2rem; }
 .pit-notes a { font-weight: 700; }
+.geo-scope {
+  background: #0e1116;
+  color: #fff;
+  padding: 56px 0 64px;
+}
+.geo-scope h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: var(--f-head);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+}
+.geo-table-wrap { margin-top: 24px; overflow: visible; }
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.geo-table th,
+.geo-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid #2a313c;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.geo-table thead th {
+  color: #d9702b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.geo-table tbody th {
+  color: #fff;
+  font-weight: 700;
+  width: 22%;
+}
+.geo-table td { color: #c4cad4; }
 .pit-table { margin-top: 28px; border-top: 1px solid var(--line); }
 .pit-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .pit-head { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g); }
@@ -380,6 +422,33 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 @media (max-width: 900px) {
   .pit-row, .pit-obj { grid-template-columns: 1fr; }
   .pit-trust { padding: 16px 22px; }
+  .geo-scope { padding: 40px 0 48px; }
+  .geo-table, .geo-table thead, .geo-table tbody, .geo-table tr, .geo-table th, .geo-table td {
+    display: block;
+    width: 100%;
+  }
+  .geo-table thead { display: none; }
+  .geo-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid #2a313c;
+  }
+  .geo-table th,
+  .geo-table td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+  .geo-table tbody th { width: 100%; color: #d9702b; }
+  .geo-table td::before {
+    display: block;
+    margin-bottom: 2px;
+    color: #8b93a0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .geo-table td:nth-child(2)::before { content: "Concrete deliverables"; }
+  .geo-table td:nth-child(3)::before { content: "Typical inputs"; }
 }
 
 .page-hero { padding: 72px 0 20px; }

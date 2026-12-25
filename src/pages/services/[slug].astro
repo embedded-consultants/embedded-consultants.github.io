@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DiscCta from '../../components/DiscCta.astro';
+import GeoScopeTable from '../../components/GeoScopeTable.astro';
 import Partners from '../../components/Partners.astro';
 import { breadcrumb, faqPage, graph } from '../../lib/schema';
 import { absolute, site } from '../../config';
@@ -24,7 +25,7 @@ const service = {
     name: site.legalName,
     url: `${site.url}/`,
     email: site.email,
-    sameAs: [site.linkedin, site.x],
+    sameAs: [site.linkedin, site.x, site.github],
   },
 };
 ---
@@ -44,15 +45,19 @@ const service = {
 >
   <main id="main" class="pit">
     <header class="c-hero">
-      <div class="w" data-reveal>
-        <p class="eyebrow">Home · What we do · {page.crumb}</p>
-        <h1>{page.h1}</h1>
-        <p class="lead">{page.lede}</p>
-        <DiscCta discipline={ctaDiscipline} location={page.slug} />
+      <div class="w">
+        <div data-reveal>
+          <p class="eyebrow">Home · What we do · {page.crumb}</p>
+          <h1>{page.h1}</h1>
+          <p class="lead">{page.geoAnswer}</p>
+          <DiscCta discipline={ctaDiscipline} location={page.slug} />
+        </div>
       </div>
     </header>
     <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
     <Partners />
+
+    <GeoScopeTable rows={page.scopeTable} />
 
     <section class="c-sec">
       <div class="w" data-reveal>

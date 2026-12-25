@@ -8,6 +8,8 @@ export interface DisciplinePage {
   crumb: string;
   h1: string;
   lede: string;
+  geoAnswer: string;
+  scopeTable: { phase: string; deliverables: string; inputs: string }[];
   serviceName: string;
   serviceDescription: string;
   problems: string[];
@@ -46,6 +48,35 @@ export const disciplinePages: DisciplinePage[] = [
     crumb: 'Hardware & PCB',
     h1: 'Hardware and PCB design, from block diagram to factory files.',
     lede: 'We design the electronics of your product: architecture, part choice, schematic and PCB layout, reviewed for power, signals, EMC and assembly. The same team writes the firmware and designs the enclosure, so the board fits the rest of the product the first time it is assembled. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    geoAnswer:
+      'PCB design services cover architecture, schematic capture, part selection, and board layout, reviewed for power, signal integrity, EMC, and assembly. Clients receive schematic and layout files, a lifecycle-checked BOM, fabrication and assembly outputs, and review records. Engage this service for a new board, a design review before fab, a takeover of unfinished hardware, or a prototype-to-production redesign.',
+    scopeTable: [
+      {
+        phase: 'Architecture',
+        deliverables: 'Block diagram and agreed key parts before detailed design.',
+        inputs: 'Product requirements, interfaces, power budget, and volume targets.',
+      },
+      {
+        phase: 'Schematic',
+        deliverables: 'Schematic with explained part choices and review findings.',
+        inputs: 'Architecture, datasheets, and any existing design files.',
+      },
+      {
+        phase: 'PCB layout',
+        deliverables: 'Layout reviewed for power, signals, EMC, and assembly.',
+        inputs: 'Released schematic, stack-up, and enclosure keep-outs.',
+      },
+      {
+        phase: 'Release package',
+        deliverables: 'BOM, fab files, assembly drawings, and factory notes.',
+        inputs: 'Manufacturer rules, test access, and programming needs.',
+      },
+      {
+        phase: 'Bring-up',
+        deliverables: 'Prototype bring-up notes and recorded design changes.',
+        inputs: 'Assembled boards, firmware plan, and a test checklist.',
+      },
+    ],
     serviceName: 'PCB design services',
     serviceDescription:
       'Architecture, schematic, part choice and layout, reviewed for power, signals, EMC and assembly.',
@@ -152,6 +183,35 @@ export const disciplinePages: DisciplinePage[] = [
     crumb: 'Embedded firmware',
     h1: 'Embedded firmware, from first bring-up to field updates.',
     lede: 'We write the embedded software and firmware that runs on your board: drivers, bring-up, the application, and the bootloader and update path that keep devices working in the field. The same team designs the hardware, so firmware starts before the first boards arrive. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    geoAnswer:
+      'Embedded firmware development covers drivers, board bring-up, the application on the microcontroller, bootloaders, and over-the-air updates. Clients receive source code in their repository, architecture and update documentation, build instructions, and a production programming procedure. Engage this service when firmware must start with the hardware, when existing code needs a takeover, or when devices need a safe field-update path.',
+    scopeTable: [
+      {
+        phase: 'Architecture',
+        deliverables: 'Firmware architecture: modules, interfaces, memory, and update design.',
+        inputs: 'Board architecture, MCU choice, and product behaviour requirements.',
+      },
+      {
+        phase: 'Bring-up and drivers',
+        deliverables: 'Working peripherals, driver code, and bring-up test notes.',
+        inputs: 'Prototype boards, pin map, and debug or programming access.',
+      },
+      {
+        phase: 'Application firmware',
+        deliverables: 'Application source in the client repository, with build instructions.',
+        inputs: 'Product logic, protocols, and timing or power constraints.',
+      },
+      {
+        phase: 'Bootloader and OTA',
+        deliverables: 'Update path with signing, rollback, and power-fail recovery.',
+        inputs: 'Flash layout, connectivity, and fleet-update requirements.',
+      },
+      {
+        phase: 'Production programming',
+        deliverables: 'Written programming procedure for serial numbers, calibration, and keys.',
+        inputs: 'Factory flow, fixture access, and per-unit data rules.',
+      },
+    ],
     serviceName: 'Embedded firmware development',
     serviceDescription:
       'Drivers, board bring-up, application code and OTA update architecture for microcontroller-based products, built alongside the hardware.',
@@ -242,6 +302,35 @@ export const disciplinePages: DisciplinePage[] = [
     crumb: 'Embedded software',
     h1: 'Embedded software consulting and development.',
     lede: 'We design and write the embedded software that runs on your product: architecture, bare-metal and RTOS firmware, embedded Linux board bring-up and BSP or driver work, communication protocols and SDKs, OTA updates and security hardening, and automated testing with CI. The same team designs the hardware, so software starts from the board architecture rather than from a finished prototype. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    geoAnswer:
+      'Embedded software consulting covers architecture, bare-metal and RTOS firmware, embedded Linux bring-up and BSP or driver work, communication stacks, OTA and security, and automated testing with CI. Clients receive source, architecture notes, a clean-machine build, protocol documentation, and a production test procedure. Engage this service for new device software, Linux bring-up on a custom board, CI and test gaps, or takeover of an inherited codebase.',
+    scopeTable: [
+      {
+        phase: 'Software architecture',
+        deliverables: 'Modules, interfaces, boot flow, and the RTOS or Linux choice with the reason.',
+        inputs: 'Product requirements, hardware constraints, and maintenance needs.',
+      },
+      {
+        phase: 'Bare-metal or RTOS',
+        deliverables: 'Scheduled or main-loop firmware with timing, memory, and recovery notes.',
+        inputs: 'MCU selection, peripherals, and real-time behaviour.',
+      },
+      {
+        phase: 'Embedded Linux',
+        deliverables: 'Bootloader, kernel, device tree, root filesystem, BSP, and driver notes.',
+        inputs: 'Custom board, boot media, and the vendor or in-house BSP.',
+      },
+      {
+        phase: 'Protocols and OTA',
+        deliverables: 'Device protocol notes, signed updates, rollback, and a recovery path.',
+        inputs: 'Link requirements, fleet size, and security constraints.',
+      },
+      {
+        phase: 'CI and production test',
+        deliverables: 'Clean-machine build, automated tests, and a factory test procedure.',
+        inputs: 'Repository, fixtures, and the checks the line must run.',
+      },
+    ],
     serviceName: 'Embedded software consulting',
     serviceDescription:
       'Embedded software architecture, bare-metal and RTOS firmware, embedded Linux BSP and driver work, communication stacks, OTA updates, security hardening and production testing.',
@@ -372,6 +461,35 @@ export const disciplinePages: DisciplinePage[] = [
     crumb: 'Mechanical',
     h1: 'Enclosures designed with the board, not around it.',
     lede: 'We design the enclosure and mechanics of your electronic product: fit, tolerances and the path to assembly. The same team designs the PCB, so the board outline, connectors and keep-outs come from one source of truth, and the first assembled unit fits. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    geoAnswer:
+      'Mechanical enclosure design covers housings for electronic products, board-to-enclosure fit, tolerances, and the assembly sequence. Clients receive CAD files, tolerance stack-ups, a shared board outline and keep-out definition, and assembly drawings. Engage this service when the enclosure must be designed with the PCB, when a hand-fitted prototype must become a production assembly, or when existing CAD needs a fit review.',
+    scopeTable: [
+      {
+        phase: 'Enclosure architecture',
+        deliverables: 'Housing concept, board outline, connector positions, and keep-outs.',
+        inputs: 'Product envelope, PCB outline, and environmental requirements.',
+      },
+      {
+        phase: 'Detailed CAD',
+        deliverables: 'Enclosure CAD in the client repository, with fit-critical interfaces.',
+        inputs: 'Board 3D data, buttons, light pipes, and sealing needs.',
+      },
+      {
+        phase: 'Tolerances',
+        deliverables: 'Stack-ups for every board-to-enclosure interface before tooling.',
+        inputs: 'Board, connector, and material tolerances.',
+      },
+      {
+        phase: 'Assembly path',
+        deliverables: 'Assembly drawings and a documented assembly sequence.',
+        inputs: 'Target process: injection molding, 3D printing, or CNC.',
+      },
+      {
+        phase: 'Prototype fit',
+        deliverables: 'Fit notes and the CAD changes made after each build.',
+        inputs: 'Prototype housings, assembled boards, and factory feedback.',
+      },
+    ],
     serviceName: 'Enclosure and mechanical design',
     serviceDescription:
       'Enclosure and mechanical design for electronics: fit, tolerances and the path to assembly, designed together with the PCB.',
