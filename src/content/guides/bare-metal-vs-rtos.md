@@ -25,6 +25,8 @@ tags: ["firmware", "RTOS", "comparison"]
 related:
   - href: /services/embedded-firmware/
     label: Embedded firmware development
+  - href: /services/embedded-software/
+    label: Embedded software consulting
   - href: /blog/firmware-architecture-ota-updates/
     label: Firmware architecture for reliable OTA updates
   - href: /blog/how-to-choose-a-microcontroller/

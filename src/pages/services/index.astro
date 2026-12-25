@@ -7,11 +7,11 @@ import type { FaqItem } from '../../data/home';
 
 const title = 'Embedded Systems Consulting Services | Embedded Consultants';
 const description =
-  'Hardware and PCB design, embedded firmware and mechanical design from one team, from idea to production. Free First Look.';
+  'Hardware and PCB design, embedded firmware, embedded software and mechanical design from one team, from idea to production. Free First Look.';
 const faq: FaqItem[] = [
   {
     q: 'Do I have to use all three disciplines?',
-    a: 'No. Many teams bring us in to cover one gap, such as firmware after an engineer leaves or a board design nobody in-house can do. Because the other disciplines sit in the same team, we can step in when a problem crosses the line.',
+    a: 'No. Many teams bring us in to cover one gap, such as firmware after an engineer leaves, embedded software nobody in-house can take over, or a board design nobody in-house can do. Because the other disciplines sit in the same team, we can step in when a problem crosses the line.',
   },
   {
     q: 'Which industries do you work in?',
@@ -41,6 +41,14 @@ const cards = [
   },
   {
     n: '03',
+    title: 'Embedded software',
+    text: 'Architecture, RTOS, Linux, OTA and production testing.',
+    points: ['Bare-metal, RTOS and embedded Linux', 'OTA, security hardening and CI', 'Takeover of inherited codebases'],
+    href: '/services/embedded-software/',
+    link: 'See embedded software consulting',
+  },
+  {
+    n: '04',
     title: 'Mechanical',
     text: 'Enclosures, fit, and the path to assembly.',
     points: ['Enclosures designed with the board outline', 'Tolerance stack-ups before tooling', 'Assembly drawings and sequence'],
@@ -66,8 +74,8 @@ const cards = [
     <header class="c-hero">
       <div class="w" data-reveal>
         <p class="eyebrow">Home · What we do</p>
-        <h1>Embedded systems consulting: board, firmware, and enclosure.</h1>
-        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware and mechanical design, from idea to production. They are designed together, so nothing falls between vendors. After a free 30-minute call you get a one-page written First Look within one business day.</p>
+        <h1>Embedded systems consulting: board, firmware, software, and enclosure.</h1>
+        <p class="lead">Embedded Consultants is an engineering team you plug into your product development: hardware and PCB design, embedded firmware, embedded software and mechanical design, from idea to production. They are designed together, so nothing falls between vendors. After a free 30-minute call you get a one-page written First Look within one business day.</p>
         <DiscCta location="services" />
       </div>
     </header>
@@ -76,8 +84,8 @@ const cards = [
 
     <section class="c-sec">
       <div class="w">
-        <h2 data-reveal>Three disciplines. <b>Pick one, or all three.</b></h2>
-        <div class="svc cols-3" style="margin-top:36px">
+        <h2 data-reveal>Four disciplines. <b>Pick one, or all four.</b></h2>
+        <div class="svc" style="margin-top:36px">
           {cards.map((card) => (
             <article data-reveal>
               <span class="no">{card.n}</span>
@@ -97,7 +105,7 @@ const cards = [
     <section class="c-sec">
       <div class="w pit-copy" data-reveal>
         <h2>Why one team matters</h2>
-        <p>Most hardware projects don't stall inside one discipline. They stall between them: a connector that doesn't line up with the enclosure, firmware waiting on boards, an app that speaks a different protocol from the device. When one team owns the board, the firmware and the enclosure, those hand-offs are decisions made in the same review instead of emails between vendors.</p>
+        <p>Most hardware projects don't stall inside one discipline. They stall between them: a connector that doesn't line up with the enclosure, firmware waiting on boards, embedded software that cannot be built on a clean machine, an app that speaks a different protocol from the device. When one team owns the board, the firmware, the embedded software and the enclosure, those hand-offs are decisions made in the same review instead of emails between vendors.</p>
         <p>You can bring us in for a single discipline to fill a gap in your team, or for the whole product. Either way, you get one accountable lead, a fixed price per gate, and every file in your repository from day 1.</p>
         <p>Related guides: <a href="/guides/two-layer-vs-four-layer-pcb/">two-layer vs four-layer PCB</a>, <a href="/guides/spi-vs-i2c-vs-uart/">SPI vs I2C vs UART</a>, and <a href="/guides/electronics-enclosure-materials-plastic-vs-metal/">plastic vs metal enclosure materials</a>.</p>
       </div>

@@ -2,7 +2,7 @@ import type { FaqItem } from './home';
 
 export interface DisciplinePage {
   slug: string;
-  discipline: 'hardware' | 'firmware' | 'mechanical';
+  discipline: 'hardware' | 'firmware' | 'software' | 'mechanical';
   title: string;
   description: string;
   crumb: string;
@@ -118,6 +118,7 @@ export const disciplinePages: DisciplinePage[] = [
     price: priceWithLength,
     fit: [
       { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: pin assignments, peripherals and the programming interface are chosen with the firmware team, and code is underway before the first boards arrive.' },
+      { html: '<a href="/services/embedded-software/">Embedded software consulting</a>: architecture, RTOS or embedded Linux, protocol stacks and CI are planned with the board, so software is not waiting on a finished schematic.' },
       { html: '<a href="/services/mechanical-design/">Mechanical design</a>: the board outline, keep-outs and connector positions are shared with the enclosure design from one source of truth, so the first assembled unit fits.' },
       { html: '<a href="/services/#software">Apps and connectivity</a>: the production test and programming tools are planned with the test points on the board.' },
     ],
@@ -206,6 +207,7 @@ export const disciplinePages: DisciplinePage[] = [
     price: priceWithLength,
     fit: [
       { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: pin assignments, peripherals, power modes and the programming interface are agreed with the board designer, so bring-up isn\'t a negotiation.' },
+      { html: '<a href="/services/embedded-software/">Embedded software consulting</a>: when the work is architecture, RTOS or embedded Linux, protocol stacks, CI or an inherited codebase, that engagement sits beside the firmware on the board.' },
       { html: '<a href="/services/#software">Apps and connectivity</a>: the device side and the app or tool side share one protocol specification, owned by one team.' },
       { html: '<a href="/services/mechanical-design/">Mechanical design</a>: programming and debug access is planned into the enclosure and the production fixture.' },
     ],
@@ -230,6 +232,136 @@ export const disciplinePages: DisciplinePage[] = [
     ],
     finalTitle: "Send us the code. We'll tell you what we see.",
     finalText: 'A short brief is enough. So is a repository nobody has touched since your engineer left. We reply within one business day and sign an NDA before you share anything confidential.',
+  },
+  {
+    slug: 'embedded-software',
+    discipline: 'software',
+    title: 'Embedded Software Consulting & Development | Embedded Consultants',
+    description:
+      'Embedded software consulting: bare-metal, RTOS, embedded Linux, drivers, communication stacks, OTA and production testing. NDA first. Free First Look.',
+    crumb: 'Embedded software',
+    h1: 'Embedded software consulting and development.',
+    lede: 'We design and write the embedded software that runs on your product: architecture, bare-metal and RTOS firmware, embedded Linux board bring-up and BSP or driver work, communication protocols and SDKs, OTA updates and security hardening, and automated testing with CI. The same team designs the hardware, so software starts from the board architecture rather than from a finished prototype. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    serviceName: 'Embedded software consulting',
+    serviceDescription:
+      'Embedded software architecture, bare-metal and RTOS firmware, embedded Linux BSP and driver work, communication stacks, OTA updates, security hardening and production testing.',
+    problems: [
+      'Your embedded software engineer left, and the architecture lives in one person\'s head. The product still ships, and nobody wants to change the code.',
+      'The board is moving and the software plan is not. Bare-metal, an RTOS or embedded Linux has not been decided, and bring-up has no owner.',
+      'Linux boots on the evaluation kit and fails on your board. Device tree, clocks, storage or a driver is wrong, and nobody has a clean BSP.',
+      'Devices cannot be updated safely, or the update path has no signing, rollback or recovery. A failed download leaves a unit that will not boot.',
+      'There is no automated test or CI. Every release is a laptop, a debugger and a checklist that lives in a chat thread.',
+      'You inherited a codebase from a contractor. It works on the bench, the build is undocumented, and production test is still manual.',
+    ],
+    problemsNote:
+      'It\'s usually not your team\'s fault. Embedded software scope is easy to underestimate when the brief is "make the device work". It\'s fixable.',
+    scopeTitle: 'What we build',
+    scopeIntro: '',
+    scope: [
+      'Embedded software architecture: modules, interfaces, memory and storage layout, boot flow, and the split between board support, drivers and the application.',
+      'Bare-metal and RTOS firmware: main-loop or scheduled designs on the microcontroller the product needs, with timing, memory and recovery written down.',
+      'Embedded Linux board bring-up: bootloader, kernel, device tree and root filesystem on your hardware, not only on a vendor kit.',
+      'BSP and driver work: the board support package, peripheral drivers and the changes needed when a part, pinout or memory map moves.',
+      'Communication protocols and SDKs: CAN, Ethernet, USB, RS-485, field buses and radio links, plus the device-side protocol the app, tool or backend will speak.',
+      'OTA updates and security hardening: signed images, rollback, power-fail safety, key storage and a recovery path that leaves the device bootable.',
+      'Automated testing, CI and production testing: builds on a clean machine, tests that run without a person watching a serial console, and a written procedure for the line.',
+      'Takeover and stabilisation of inherited codebases: review, document, fix the parts that block shipping, then carry the rest forward.',
+    ],
+    deliverables: [
+      'An embedded software architecture document: modules, interfaces, boot and update design, and the RTOS or Linux choice with the reason.',
+      'Source code in your repository from day 1, with history.',
+      'Build instructions and CI that work on a clean machine.',
+      'BSP, device tree and driver notes for embedded Linux boards, or the equivalent bring-up notes for a microcontroller.',
+      'Protocol and SDK notes for the links the product uses.',
+      'OTA, signing and recovery design, including what happens when power fails mid-update.',
+      'Automated tests and a production test procedure your manufacturer can run.',
+      'A full handover, verified on a clean machine, so your next engineer inherits a working system.',
+    ],
+    practice: [
+      {
+        h: 'Architecture is agreed before the first large block of code.',
+        p: 'Boot flow, interfaces, storage and the update path are written down with the hardware design. Changing that on paper is cheap. Changing it after devices are in the field is not.',
+      },
+      {
+        h: 'We choose bare-metal, an RTOS or embedded Linux for the product.',
+        p: 'Timing, memory, drivers, networking, update size and the team that will maintain the code all weigh in. The choice is recorded, including why the other options were not used.',
+      },
+      {
+        h: 'Every device must boot a known-good image.',
+        p: 'Power can fail mid-download, mid-write or mid-reboot. Connectivity drops. An image can be corrupted. Our update designs assume all of that, so a device always comes back up and can try again.',
+      },
+      {
+        h: 'The build and the tests are part of the deliverable.',
+        p: 'A repository that only builds on one laptop is not a handover. CI, a clean-machine build and automated tests are how the next engineer, or your factory, knows the software still works.',
+      },
+    ],
+    tools: [
+      'Microcontrollers: mostly Espressif, STM32, Microchip, GigaDevice and Nordic.',
+      'Operating systems: bare-metal designs, FreeRTOS and Zephyr, and embedded Linux with a board support package.',
+      'Languages: C and C++ on the device. Host-side test and production tools as the product needs them.',
+      'Debug and programming: SWD/JTAG access designed into the board and the production fixture.',
+      'Regulated products: for medical and automotive software we work with traceability and documented process in mind.',
+    ],
+    engagements: [
+      'Full embedded software for a new product, on hardware we design or hardware you already have.',
+      'Take over an inherited codebase: review it, stabilise it, then carry it forward or rebuild the parts that need it.',
+      'Embedded Linux bring-up, BSP and driver work on a custom board.',
+      'Add a safe OTA path, security hardening, automated tests or CI to a product that does not have them.',
+      'Extra embedded software capacity alongside an in-house team, with one accountable lead.',
+    ],
+    start:
+      'Send a brief and get a free First Look after a 30-minute call. If you need a full answer fast, the 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict on the existing code and a gate plan with fixed prices for the first gates. It costs €2,900.',
+    price: priceWithLength,
+    fit: [
+      { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: microcontroller bring-up, drivers, bootloaders and production programming sit next to the wider software architecture, RTOS or Linux work, and CI.' },
+      { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: pin assignments, boot media, memory and the programming interface are agreed with the board designer before software depends on them.' },
+      { html: '<a href="/services/#software">Apps and connectivity</a>: the device protocol and the app or tool share one specification. We do not take standalone app projects; the focus is the device and what it needs to ship.' },
+      { html: '<a href="/services/mechanical-design/">Mechanical design</a>: programming, debug and production-test access is planned into the enclosure and the fixture.' },
+    ],
+    fitNote: 'Not sure whether the gap is firmware, Linux, test or the board? That is what the First Look is for.',
+    notes: [
+      { href: '/guides/bare-metal-vs-rtos/', label: 'Bare-metal vs RTOS: how to choose for embedded firmware' },
+      { href: '/guides/spi-vs-i2c-vs-uart/', label: 'SPI vs I2C vs UART: choosing a serial interface' },
+      { href: '/guides/what-is-a-watchdog-timer/', label: 'What a watchdog timer does in embedded systems' },
+      { href: '/guides/bluetooth-low-energy-vs-wifi-vs-lorawan/', label: 'Bluetooth Low Energy vs Wi-Fi vs LoRaWAN' },
+      { href: '/blog/firmware-architecture-ota-updates/', label: 'Firmware architecture for reliable OTA updates' },
+      { href: '/blog/salvage-or-rebuild-inherited-firmware-and-pcbs/', label: 'Salvage or rebuild inherited firmware and PCBs' },
+      { href: '/services/embedded-firmware/', label: 'Embedded firmware development and consulting' },
+    ],
+    faqTitle: 'Questions about embedded software consulting',
+    faq: [
+      {
+        q: 'What is the difference between an embedded software engagement and a firmware engagement?',
+        a: 'Firmware work is usually the code closest to the microcontroller: bring-up, drivers, the application on the board, bootloaders and production programming. Embedded software consulting covers that work and the wider device software around it: architecture, RTOS or embedded Linux, BSP and drivers, protocol stacks and SDKs, OTA and security, automated testing and CI, and taking over an inherited codebase. Many products need both, and one team can own the lot.',
+      },
+      {
+        q: 'Can you work alongside our in-house team?',
+        a: 'Yes. We plug in for a defined gap: architecture, Linux bring-up, a protocol stack, the update path, CI, or extra capacity while you hire. Your engineers keep access to the repository from day 1, and one lead on our side stays accountable for the gates we own.',
+      },
+      {
+        q: 'Will you hand over clean source, documentation and CI?',
+        a: 'Yes. Source is in your repository from day 1. Documentation is a deliverable at every gate. Build instructions and CI have to work on a clean machine, and the handover is checked that way, so the next engineer is not dependent on a laptop that leaves with us.',
+      },
+      {
+        q: 'When do you use embedded Linux, and when an RTOS?',
+        a: 'An RTOS fits a microcontroller that needs scheduled tasks, modest memory and tight timing. Embedded Linux fits a processor that needs a richer network stack, filesystems, existing userspace software or a vendor BSP, at the cost of boot time, memory and a larger update. We choose from the product requirements and write the reason down. Bare-metal remains the right answer when the work is a few predictable tasks.',
+      },
+      {
+        q: 'Can you take over embedded software someone else wrote, with little or no documentation?',
+        a: 'Yes. Send the repository under NDA. We review it, tell you in writing what is sound and what is not, then document and carry it forward or rebuild the parts that block shipping.',
+      },
+      {
+        q: 'Who owns the source code?',
+        a: 'You do. We sign an NDA before you share anything, the code is in your repository from day 1, and at the end you receive the full handover, verified on a clean machine.',
+      },
+      {
+        q: 'What does embedded software consulting cost?',
+        a: 'Each gate gets a fixed price for a defined scope after the First Look or the Verdict. Hourly work applies only to changes you request and approve in writing. Whole-product projects typically run 6 to 12 months. The 5-Day Project Verdict costs €2,900.',
+      },
+    ],
+    finalTitle: "Send us the repository. We'll tell you what we see.",
+    finalText:
+      'A short brief is enough. So is a codebase nobody has built since your engineer left. We reply within one business day and sign an NDA before you share anything confidential.',
   },
   {
     slug: 'mechanical-design',
@@ -291,6 +423,7 @@ export const disciplinePages: DisciplinePage[] = [
     fit: [
       { html: '<a href="/services/pcb-design/">Hardware and PCB design</a>: the board outline, connector positions and keep-outs are defined once and shared, so the board and the enclosure are designed for each other.' },
       { html: '<a href="/services/embedded-firmware/">Embedded firmware</a>: programming and debug access is planned into the enclosure and the production fixture.' },
+      { html: '<a href="/services/embedded-software/">Embedded software consulting</a>: software architecture, update path and production test follow the same product constraints as the enclosure and the fixture.' },
       { html: '<a href="/services/#software">Apps and connectivity</a>: test and programming fixtures are designed to match the tools that drive them.' },
     ],
     fitNote: '',

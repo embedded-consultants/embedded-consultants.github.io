@@ -12,6 +12,7 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const path = `/services/${page.slug}/`;
+const ctaDiscipline = page.slug === 'embedded-software' ? undefined : page.discipline;
 const service = {
   '@type': ['ProfessionalService', 'Service'],
   name: page.serviceName,
@@ -47,7 +48,7 @@ const service = {
         <p class="eyebrow">Home · What we do · {page.crumb}</p>
         <h1>{page.h1}</h1>
         <p class="lead">{page.lede}</p>
-        <DiscCta discipline={page.discipline} location={page.slug} />
+        <DiscCta discipline={ctaDiscipline} location={page.slug} />
       </div>
     </header>
     <p class="pit-trust">10+ years · 50+ projects · 10 countries · Industrial · Consumer · Automotive · Medical</p>
@@ -116,7 +117,7 @@ const service = {
         </ul>
         <p><strong>How it starts:</strong> {page.start}</p>
         <p><strong>How it's priced:</strong> {page.price}</p>
-        <DiscCta discipline={page.discipline} location={page.slug} />
+        <DiscCta discipline={ctaDiscipline} location={page.slug} />
       </div>
     </section>
 
@@ -159,7 +160,7 @@ const service = {
         <h2>{page.finalTitle}</h2>
         <div>
           <p>{page.finalText}</p>
-          <DiscCta discipline={page.discipline} location={page.slug} />
+          <DiscCta discipline={ctaDiscipline} location={page.slug} />
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

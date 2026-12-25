@@ -25,6 +25,8 @@ tags: ["firmware", "watchdog", "reliability", "definition"]
 related:
   - href: /services/embedded-firmware/
     label: Embedded firmware
+  - href: /services/embedded-software/
+    label: Embedded software consulting
   - href: /guides/bare-metal-vs-rtos/
     label: Bare-metal vs RTOS
   - href: /blog/firmware-architecture-ota-updates/

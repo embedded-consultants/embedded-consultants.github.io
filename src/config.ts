@@ -8,9 +8,9 @@ export const site = {
   email: 'contact@embedded-consultants.com',
   title: 'Embedded Systems & Software Consulting | Embedded Consultants',
   description:
-    'An embedded hardware consultancy for the board, firmware and enclosure. One team, from the brief to production files. Start with a free First Look.',
+    'An embedded hardware consultancy for the board, firmware, embedded software and enclosure. One team, from the brief to production files. Start with a free First Look.',
   schemaDescription:
-    'An embedded hardware consultancy for the board, firmware and enclosure. One team, from the brief to production files. Start with a free First Look.',
+    'An embedded hardware consultancy for the board, firmware, embedded software and enclosure. One team, from the brief to production files. Start with a free First Look.',
   locale: 'en_US',
   twitter: '@embdd_consult',
   linkedin: 'https://www.linkedin.com/company/embedded-consultants/',

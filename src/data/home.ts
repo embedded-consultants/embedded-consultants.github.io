@@ -139,6 +139,12 @@ export const services = [
     icon: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   },
   {
+    title: 'Embedded software',
+    text: 'Architecture, RTOS, Linux, OTA and production testing.',
+    tags: ['Bare-metal', 'RTOS', 'Embedded Linux', 'CI'],
+    icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M8 13l-2 2 2 2M16 13l2 2-2 2"/>',
+  },
+  {
     title: 'Software',
     text: "Most products need something around the device: a configuration tool, a companion app, or a link to your backend. When a project needs it, we build that layer alongside the hardware and firmware, so the whole product is tested and handed over together. We don't take on standalone software projects.",
     tags: ['BLE · Wi-Fi', 'NFC', 'Web & mobile', 'Backend'],

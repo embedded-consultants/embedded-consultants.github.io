@@ -30,6 +30,7 @@ const organization = {
     'Hardware design services',
     'PCB design services',
     'Embedded firmware development',
+    'Embedded software consulting',
     'IoT product development',
     'Electronics design consultancy',
     'Design for manufacturing',
@@ -147,6 +148,7 @@ export function breadcrumb(items: { name: string; path: string }[]) {
 const servicePaths: Record<string, string> = {
   'Hardware & PCB': '/services/pcb-design/',
   'Embedded firmware': '/services/embedded-firmware/',
+  'Embedded software': '/services/embedded-software/',
   Mechanical: '/services/mechanical-design/',
   Software: '/services/#software',
 };

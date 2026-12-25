@@ -135,6 +135,6 @@ Whichever way you go, record the decision, the evidence and what you kept or rep
 
 ## How we help
 
-Embedded Consultants reviews inherited hardware and firmware across [PCB design](/services/pcb-design/), [embedded firmware](/services/embedded-firmware/) and [mechanical design](/services/mechanical-design/), and gives you a written view of what to keep, fix or rebuild. If a project has just changed hands, our [plug-in team](/plug-in-team/) can start with that assessment. You may also want our guide to the [first two weeks after an engineer leaves](/blog/engineer-quit-mid-project-first-two-weeks/).
+Embedded Consultants reviews inherited hardware and firmware across [PCB design](/services/pcb-design/), [embedded firmware](/services/embedded-firmware/), [embedded software](/services/embedded-software/) and [mechanical design](/services/mechanical-design/), and gives you a written view of what to keep, fix or rebuild. If a project has just changed hands, our [plug-in team](/plug-in-team/) can start with that assessment. You may also want our guide to the [first two weeks after an engineer leaves](/blog/engineer-quit-mid-project-first-two-weeks/).
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.
