@@ -1,6 +1,7 @@
 ---
 title: "What Is an IP Rating for Electronics Enclosures?"
 description: "An IP rating (Ingress Protection rating) is a two-part code defined in IEC 60529 that describes how well an enclosure protects against solid objects and dust (first digit) and against water (second digit). For example, IP67 means dust-tight and protected against temporary immersion, under the conditions defined by the standard."
+metaDescription: "An IP rating is a two-digit IEC 60529 code for enclosure protection against dust and water. IP67 means dust-tight and temporary immersion in water."
 metaTitle: "What Is an IP Rating? Enclosure Ingress Protection"
 date: 2026-12-23T08:00:00+01:00
 updated: 2026-12-23T08:00:00+01:00

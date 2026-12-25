@@ -1,6 +1,7 @@
 ---
 title: "What Is a Watchdog Timer in Embedded Systems?"
 description: "A watchdog timer is a timer that resets a microcontroller if firmware does not refresh it within a set period. It lets an embedded system recover on its own when firmware hangs, crashes or gets stuck, provided it is refreshed only when the system is working correctly."
+metaDescription: "A watchdog timer resets a microcontroller if firmware does not refresh it within a set period, so an embedded system can recover from hangs and lock-ups."
 metaTitle: "What Is a Watchdog Timer in Embedded Systems?"
 date: 2026-12-23T08:00:00+01:00
 updated: 2026-12-23T08:00:00+01:00

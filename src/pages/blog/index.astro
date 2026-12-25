@@ -1,34 +1,106 @@
 ---
 import Redirect from '../../components/Redirect.astro';
 import Base from '../../layouts/Base.astro';
+import { breadcrumb, collectionPage, graph } from '../../lib/schema';
 import { formatDate, publishedPosts, readingMinutes } from '../../lib/posts';
 
 const posts = await publishedPosts();
+const title = 'Embedded Systems & Electronics Blog | Embedded Consultants';
 const description = 'Engineering notes on hardware, firmware and taking an electronics product to production.';
+
+const categoryOrder = [
+  'PCB',
+  'hardware',
+  'firmware',
+  'MCU',
+  'power',
+  'EMC',
+  'compliance',
+  'interfaces',
+  'mechanical',
+  'thermal',
+  'process',
+  'DFM',
+  'manufacturing',
+  'testing',
+  'sourcing',
+  'medical',
+  'strategy',
+];
+const categoryHeadings: Record<string, string> = {
+  PCB: 'PCB design notes',
+  hardware: 'Hardware design notes',
+  firmware: 'Firmware notes',
+  MCU: 'Microcontroller notes',
+  power: 'Power design notes',
+  EMC: 'EMC notes',
+  compliance: 'Compliance notes',
+  interfaces: 'Interface notes',
+  mechanical: 'Enclosure and mechanical notes',
+  thermal: 'Thermal notes',
+  process: 'Prototype to production notes',
+  DFM: 'Design for manufacturing notes',
+  manufacturing: 'Manufacturing notes',
+  testing: 'Production test notes',
+  sourcing: 'Sourcing and lifecycle notes',
+  medical: 'Medical and automotive notes',
+  strategy: 'Hardware team and project notes',
+};
+
+const grouped = new Map<string, typeof posts>();
+for (const post of posts) {
+  const key = post.data.category;
+  const list = grouped.get(key) ?? [];
+  list.push(post);
+  grouped.set(key, list);
+}
+const sections = [
+  ...categoryOrder.filter((key) => grouped.has(key)).map((key) => ({ key, heading: categoryHeadings[key] ?? key, posts: grouped.get(key)! })),
+  ...[...grouped.keys()]
+    .filter((key) => !categoryOrder.includes(key))
+    .sort()
+    .map((key) => ({ key, heading: categoryHeadings[key] ?? `${key} notes`, posts: grouped.get(key)! })),
+];
 ---
 
 {posts.length === 0 ? (
   <Redirect to="/" />
 ) : (
-<Base title="Engineering notes" description={description} image="/og/og-blog.png">
+<Base
+  title={title}
+  description={description}
+  image="/og/og-blog.png"
+  jsonLd={graph(
+    collectionPage({ title, description, path: '/blog/' }),
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+    ]),
+  )}
+>
   <main id="main" class="page">
     <div class="w page-hero">
       <p class="eyebrow">Blog</p>
       <h1>Engineering notes from real projects.</h1>
       <p class="lead">Hardware, firmware and the path from a working prototype to production.</p>
-      <div class="page-list">
-        {posts.map((post) => (
-          <a class="post" href={`/blog/${post.id}/`}>
-            <img src={post.data.ogImage} alt="" width="1200" height="630" />
-            <span class="copy">
-              <span class="cat">{post.data.category}</span>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.description}</p>
-              <span class="rd">{formatDate(post.data.date)} · {readingMinutes(post.body)} min read</span>
-            </span>
-          </a>
-        ))}
-      </div>
+      {sections.map((section) => (
+        <section>
+          <h2>{section.heading}</h2>
+          <div class="page-list">
+            {section.posts.map((post) => (
+              <a class="post" href={`/blog/${post.id}/`}>
+                <img src={post.data.ogImage} alt={post.data.title} width="1200" height="630" />
+                <span class="copy">
+                  <span class="cat">{post.data.category}</span>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                  <span class="rd">{formatDate(post.data.date)} · {readingMinutes(post.body)} min read</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </main>
 </Base>

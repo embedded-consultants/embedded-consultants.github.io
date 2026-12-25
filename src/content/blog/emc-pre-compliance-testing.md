@@ -80,7 +80,7 @@ Products also have to survive ESD, radiated RF fields, fast transients (EFT/burs
 Useful bench checks:
 
 - **ESD** on every user-accessible point, connector shell, and seam. Watch for resets, lock-ups, and corrupted data, not just damage.
-- **Firmware robustness:** watchdogs configured, communication stacks recover from errors, and the product returns to a safe state after a disturbance.
+- **Firmware robustness:** watchdogs configured, communication stacks recover from errors, and the product returns to a safe state after a disturbance. Recovery behavior is part of [embedded firmware development](/services/embedded-firmware/), not only a lab checklist.
 - **Burst and surge** on power and long signal lines, if you have the equipment or can borrow lab time.
 
 ## Design for EMC from day one
@@ -89,7 +89,7 @@ Pre-compliance is most effective when it confirms good design rather than rescui
 
 - Solid, uninterrupted ground planes and a defined chassis connection
 - Careful layout of switching regulator hot loops
-- Filtering at every cable entry point
+- Filtering at every cable entry point, planned with the [enclosure and mechanical design](/services/mechanical-design/) so cable exits and shields have a defined path
 - Controlled edge rates on fast signals
 - Placeholder footprints for optional filtering, so fixes do not require a respin
 
@@ -99,6 +99,6 @@ As a practical rule, aim for at least 6 dB of margin below limits in pre-complia
 
 ## How we help
 
-Embedded Consultants designs [hardware](/services/pcb-design/) with EMC in mind from the first schematic, and [supports teams](/plug-in-team/) in troubleshooting emissions and immunity issues before formal testing. We work across industrial, consumer, automotive and medical products.
+Embedded Consultants designs [PCB design services](/services/pcb-design/) with EMC in mind from the first schematic, writes [embedded firmware](/services/embedded-firmware/) that recovers after a disturbance, and [supports teams](/plug-in-team/) in troubleshooting emissions and immunity issues before formal testing. We work across industrial, consumer, automotive and medical products.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

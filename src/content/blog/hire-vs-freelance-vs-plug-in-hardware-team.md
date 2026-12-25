@@ -1,6 +1,6 @@
 ---
 title: "Hire vs Freelance vs Plug-In Team: The Real Timeline for a Hardware Project"
-description: "Compare hiring, freelancers and a plug-in engineering team on the real timeline: search, onboarding, coverage across disciplines, continuity risk and what you own at the end."
+description: "Hire vs freelance vs plug-in hardware team: compare calendar time to useful work, skill coverage, continuity risk and the files you own at handover."
 date: 2026-12-10T08:00:00+01:00
 category: "strategy"
 metaTitle: "Hire vs Freelance vs Plug-In Hardware Team"

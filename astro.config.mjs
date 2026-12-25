@@ -8,13 +8,18 @@ const root = dirname(fileURLToPath(import.meta.url));
 const blogDir = join(root, 'src/content/blog');
 const hasPosts = existsSync(blogDir) && readdirSync(blogDir).some((name) => name.endsWith('.md'));
 
-/** Redirect shells stay out of the sitemap. /blog/ is a redirect while the collection is empty. */
+/** Redirect shells and noindex pages stay out of the sitemap. /blog/ is a redirect while the collection is empty. */
 const REDIRECT_PATHS = new Set([
   '/privacy-policy/',
-  '/contact/',
+  '/privacy/',
   '/howwedoit/',
-  '/portfolio/',
   '/services/product-software/',
+  '/services/hardware-pcb/',
+  '/services/mechanical/',
+  '/services/software/',
+  '/services/dfm/',
+  '/markets/us/',
+  '/markets/serbia/',
   '/plug-in/',
   '/plug-in-/',
   '/blog/pcb-library-management/',

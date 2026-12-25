@@ -98,7 +98,7 @@ const verdict = '5-Day Project Verdict';
           <aside class="verdict">
             <h2>Need a full answer fast?</h2>
             <p>The 5-Day Project Verdict gives you a skill and headcount gap map, ranked risks, a salvage-or-rebuild verdict and a stage-by-stage plan with fixed prices for the first stages. It costs €2,900.</p>
-            <a href={`?need=${encodeURIComponent(verdict)}#brief`} data-verdict data-cta="verdict" data-cta-location="contact">Ask about the Verdict →</a>
+            <a href="#brief-verdict" data-verdict data-cta="verdict" data-cta-location="contact">Ask about the Verdict →</a>
           </aside>
         </div>
       </div>
@@ -116,7 +116,9 @@ const verdict = '5-Day Project Verdict';
   const need = document.querySelector('#need');
   const verdict = '5-Day Project Verdict';
   const params = new URLSearchParams(location.search);
-  const preset = params.get('need');
+  const hash = location.hash.replace(/^#/, '');
+  const hashNeed = hash === 'brief-verdict' ? verdict : '';
+  const preset = hashNeed || params.get('need');
   if (need instanceof HTMLSelectElement && preset && [...need.options].some((option) => option.value === preset)) {
     need.value = preset;
   }
@@ -126,18 +128,19 @@ const verdict = '5-Day Project Verdict';
     software: 'Software/App',
     mechanical: 'Mechanical',
   };
-  const picked = disciplines[params.get('discipline') || ''];
+  const hashDiscipline = hash.startsWith('brief-') ? hash.slice('brief-'.length) : '';
+  const picked = disciplines[hashDiscipline] || disciplines[params.get('discipline') || ''];
   if (picked) {
     const box = form?.querySelector(`input[name="Disciplines involved"][value="${picked}"]`);
     if (box instanceof HTMLInputElement) box.checked = true;
   }
+  if (hash === 'brief' || hash.startsWith('brief-') || params.get('need') || params.get('discipline')) {
+    document.getElementById('brief')?.scrollIntoView();
+  }
   document.querySelector('[data-verdict]')?.addEventListener('click', (event) => {
     event.preventDefault();
     if (need instanceof HTMLSelectElement) need.value = verdict;
-    const url = new URL(location.href);
-    url.searchParams.set('need', verdict);
-    url.hash = 'brief';
-    history.replaceState(null, '', url);
+    history.replaceState(null, '', `${location.pathname}#brief-verdict`);
     document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
     need?.focus();
   });

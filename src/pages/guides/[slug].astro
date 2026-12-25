@@ -14,14 +14,15 @@ const { guide } = Astro.props;
 const { Content } = await render(guide);
 const path = `/guides/${guide.id}/`;
 const updated = guide.data.updated ?? guide.data.date;
+const metaDescription = guide.data.metaDescription ?? guide.data.description;
 ---
 
 <Base
   title={guide.data.metaTitle}
-  description={guide.data.description}
+  description={metaDescription}
   image={guide.data.ogImage}
   jsonLd={graph(
-    webPageFor({ title: guide.data.metaTitle, description: guide.data.description, path }),
+    webPageFor({ title: guide.data.metaTitle, description: metaDescription, path }),
     breadcrumb([
       { name: 'Home', path: '/' },
       { name: 'Guides', path: '/guides/' },
@@ -32,7 +33,7 @@ const updated = guide.data.updated ?? guide.data.date;
     {
       '@type': 'Article',
       headline: guide.data.title,
-      description: guide.data.description,
+      description: metaDescription,
       datePublished: guide.data.date.toISOString(),
       dateModified: updated.toISOString(),
       mainEntityOfPage: absolute(path),

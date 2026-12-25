@@ -390,6 +390,15 @@ html.motion .pcard:hover, html.motion .note-card:hover {
   max-width: 16ch;
   margin: 0 0 12px;
 }
+.page-hero section { margin-top: 40px; }
+.page-hero section h2 {
+  font-family: var(--f-head);
+  font-weight: 500;
+  font-size: 26px;
+  max-width: none;
+  margin: 0 0 8px;
+}
+.page-hero section .page-list { margin-top: 16px; }
 .page-list { display: grid; gap: 22px; margin-top: 28px; }
 .page-list .post { display: grid; grid-template-columns: 220px 1fr; gap: 22px; padding: 0; overflow: hidden; text-decoration: none; color: inherit; }
 .page-list .post img { width: 100%; height: 100%; object-fit: cover; min-height: 140px; }
@@ -404,7 +413,7 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 @media (max-width: 900px) {
   .w { width: min(1280px, calc(100% - 40px)); }
   .c-hero { padding: 56px 0 64px; }
-  .c-hero .w, .stats .w, .svc, .indg, .how-line, .cards4w, .ins, .faq-grid, .cta-band .w, .site-foot .fg, .partners .w, .page-list .post {
+  .c-hero .w, .stats .w, .svc, .svc.cols-3, .indg, .how-line, .cards4w, .ins, .faq-grid, .cta-band .w, .site-foot .fg, .partners .w, .page-list .post {
     grid-template-columns: 1fr;
   }
   .partners .w, .sh, .fb { flex-direction: column; align-items: flex-start; }

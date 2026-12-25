@@ -1,9 +1,9 @@
 ---
 title: "10 Risks We Look For in a Hardware Project Review"
-description: "The ten risks a hardware project review should check: requirements, architecture, supply, power, EMC, firmware, test, mechanical fit, certification and team continuity."
+description: "Hardware project review: 10 risks to check first, including requirements, architecture, supply, power, EMC, firmware, test, mechanical fit and certification."
 date: 2026-12-14T08:00:00+01:00
 category: "strategy"
-metaTitle: "10 Risks in a Hardware Project Review"
+metaTitle: "Hardware Project Review: 10 Risks to Check"
 ogImage: "/blog/og/project-review-risks.png"
 author: "Embedded Consultants Engineering Team"
 tags: ["strategy", "design review", "risk", "hardware"]

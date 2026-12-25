@@ -86,6 +86,20 @@ export function webPageFor(page: { title: string; description: string; path: str
   };
 }
 
+export function collectionPage(page: { title: string; description: string; path: string }) {
+  const url = absolute(page.path);
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#org` },
+    inLanguage: 'en',
+  };
+}
+
 export function serviceNode(service: { name: string; description: string; path: string }) {
   return {
     '@type': 'Service',

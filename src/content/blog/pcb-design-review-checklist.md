@@ -55,7 +55,7 @@ A structured review fixes that. Below is a condensed version of the checklist we
 - [ ] ESD protection on every connector pin that a user or cable can touch
 - [ ] Series termination or common-mode chokes where required by the interface
 - [ ] Connector pinout cross-checked against the mating cable or board drawing
-- [ ] Debug and programming interfaces accessible on production units
+- [ ] Debug and programming interfaces accessible on production units, agreed with [embedded firmware development](/services/embedded-firmware/)
 
 ## 4. Layout: placement
 
@@ -64,7 +64,7 @@ A structured review fixes that. Below is a condensed version of the checklist we
 - [ ] Crystals close to the MCU, guarded, with no high-speed routing underneath
 - [ ] Analog and sensitive circuits separated from switching nodes and digital noise
 - [ ] Components placed with assembly, inspection and rework clearances in mind
-- [ ] Mechanical constraints verified: board outline, mounting holes, keep-outs, connector positions, component heights
+- [ ] Mechanical constraints verified: board outline, mounting holes, keep-outs, connector positions, component heights, shared with [mechanical and enclosure design](/services/mechanical-design/)
 
 ## 5. Layout: routing and stack-up
 
@@ -107,6 +107,6 @@ That is the part that comes from experience. Patterns such as a buck converter t
 
 ## How we help
 
-Embedded Consultants reviews schematics and layouts, and also takes on [electronics product development](/plug-in-team/) from prototype toward production. [PCB design services](/services/pcb-design/) are part of that work. If you are a few weeks from releasing a board, a review now is far cheaper than a respin later.
+Embedded Consultants reviews schematics and layouts, and also takes on [electronics product development](/plug-in-team/) from prototype toward production. [PCB design services](/services/pcb-design/) are part of that work, together with [embedded firmware](/services/embedded-firmware/) and [enclosure design](/services/mechanical-design/). If you are a few weeks from releasing a board, a review now is far cheaper than a respin later.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

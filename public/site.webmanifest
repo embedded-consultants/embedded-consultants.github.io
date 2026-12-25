@@ -1,7 +1,7 @@
 {
   "name": "Embedded Consultants",
   "short_name": "Embedded Consultants",
-  "description": "Electronics product development in Novi Sad. Hardware, PCB, firmware, software and mechanical design from idea to production.",
+  "description": "Electronics product development. Hardware, PCB, firmware, software and mechanical design from idea to production.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

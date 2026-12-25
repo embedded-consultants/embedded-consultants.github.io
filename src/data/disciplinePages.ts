@@ -40,7 +40,7 @@ export const disciplinePages: DisciplinePage[] = [
   {
     slug: 'pcb-design',
     discipline: 'hardware',
-    title: 'PCB Design & Hardware Development | Embedded Consultants',
+    title: 'PCB Design Services & Hardware Development | Embedded Consultants',
     description:
       'PCB design services: architecture, schematic, part choice and layout, reviewed for power, signals, EMC and assembly. NDA first. Free First Look.',
     crumb: 'Hardware & PCB',
@@ -126,6 +126,8 @@ export const disciplinePages: DisciplinePage[] = [
       { href: '/blog/pcb-design-review-checklist/', label: 'The PCB design review checklist we use before every release' },
       { href: '/blog/emc-pre-compliance-testing/', label: 'EMC pre-compliance testing: find failures before the lab does' },
       { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'From prototype to mass production: 9 DFM pitfalls that cost months' },
+      { href: '/guides/two-layer-vs-four-layer-pcb/', label: 'Two-layer vs four-layer PCB: how to choose the stack-up' },
+      { href: '/guides/rigid-vs-flex-vs-rigid-flex-pcb/', label: 'Rigid vs flex vs rigid-flex PCB: which one the product needs' },
     ],
     faqTitle: 'Questions about PCB design',
     faq: [
@@ -143,12 +145,12 @@ export const disciplinePages: DisciplinePage[] = [
   {
     slug: 'embedded-firmware',
     discipline: 'firmware',
-    title: 'Embedded Firmware Development | Embedded Consultants',
+    title: 'Embedded Firmware Development & Consulting | Embedded Consultants',
     description:
       'Embedded firmware development: drivers, board bring-up, application code and safe OTA updates, built alongside the hardware. NDA first. Free First Look.',
     crumb: 'Embedded firmware',
     h1: 'Embedded firmware, from first bring-up to field updates.',
-    lede: 'We write the firmware that runs on your board: drivers, bring-up, the application, and the bootloader and update path that keep devices working in the field. The same team designs the hardware, so firmware starts before the first boards arrive. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
+    lede: 'We write the embedded software and firmware that runs on your board: drivers, bring-up, the application, and the bootloader and update path that keep devices working in the field. The same team designs the hardware, so firmware starts before the first boards arrive. Send a brief and, after a free 30-minute call, you get a written First Look within one business day.',
     serviceName: 'Embedded firmware development',
     serviceDescription:
       'Drivers, board bring-up, application code and OTA update architecture for microcontroller-based products, built alongside the hardware.',
@@ -212,6 +214,9 @@ export const disciplinePages: DisciplinePage[] = [
       { href: '/blog/firmware-architecture-ota-updates/', label: 'Firmware architecture for reliable OTA updates' },
       { href: '/blog/how-to-choose-a-microcontroller/', label: 'How to choose a microcontroller for a product (not a prototype)' },
       { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'From prototype to mass production: 9 DFM pitfalls that cost months' },
+      { href: '/guides/what-is-a-watchdog-timer/', label: 'What a watchdog timer does in embedded systems' },
+      { href: '/guides/bluetooth-low-energy-vs-wifi-vs-lorawan/', label: 'Bluetooth Low Energy vs Wi-Fi vs LoRaWAN' },
+      { href: '/guides/spi-vs-i2c-vs-uart/', label: 'SPI vs I2C vs UART: choosing a serial interface' },
     ],
     faqTitle: 'Questions about embedded firmware',
     faq: [
@@ -292,6 +297,8 @@ export const disciplinePages: DisciplinePage[] = [
     notes: [
       { href: '/blog/dfm-pitfalls-prototype-to-mass-production/', label: 'From prototype to mass production: 9 DFM pitfalls that cost months' },
       { href: '/blog/medical-automotive-electronics-design/', label: 'Designing electronics for medical and automotive: what changes' },
+      { href: '/guides/what-is-an-ip-rating/', label: 'What an IP rating means for electronics enclosures' },
+      { href: '/guides/electronics-enclosure-materials-plastic-vs-metal/', label: 'Plastic vs metal enclosures: how to choose' },
     ],
     faqTitle: 'Questions about mechanical design',
     faq: [

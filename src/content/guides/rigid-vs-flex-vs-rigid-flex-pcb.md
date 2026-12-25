@@ -1,6 +1,7 @@
 ---
 title: "Rigid vs Flex vs Rigid-Flex PCB: Which One Does Your Product Need?"
 description: "Use a rigid PCB for most products; use a flex PCB when the circuit must bend, fold or fit a thin, curved space; use a rigid-flex PCB when rigid sections with components must be connected by flexible sections, replacing board-to-board connectors and cables. Flex and rigid-flex cost more and need specific design rules."
+metaDescription: "Rigid vs flex vs rigid-flex PCB: rigid for most products, flex when the circuit must bend or fold, rigid-flex when rigid sections join through flex."
 metaTitle: "Rigid vs Flex vs Rigid-Flex PCB: How to Choose"
 date: 2026-12-16T08:00:00+01:00
 updated: 2026-12-16T08:00:00+01:00

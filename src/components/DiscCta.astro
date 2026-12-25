@@ -4,8 +4,8 @@ interface Props {
   location: string;
 }
 const { discipline, location } = Astro.props;
-const first = discipline ? `/contact/?discipline=${discipline}#brief` : '/contact/';
-const verdict = `/contact/?need=${encodeURIComponent('5-Day Project Verdict')}#brief`;
+const first = discipline ? `/contact/#brief-${discipline}` : '/contact/#brief';
+const verdict = '/contact/#brief-verdict';
 ---
 
 <div class="hcta">

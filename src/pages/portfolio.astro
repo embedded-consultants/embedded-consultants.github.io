@@ -1,12 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import { breadcrumb, collectionPage, graph } from '../lib/schema';
 import { projects } from '../data/home';
+
+const title = 'Electronics Design Projects | Embedded Consultants';
+const description = 'Electronics products we have designed: controllers, modules, power, sensing, wireless and motion.';
 ---
 
 <Base
-  title={`Projects | ${site.name}`}
-  description="Electronics products we have designed: controllers, modules, power, sensing, wireless and motion."
+  title={title}
+  description={description}
+  jsonLd={graph(
+    collectionPage({ title, description, path: '/portfolio/' }),
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/portfolio/' },
+    ]),
+  )}
 >
   <main id="main" class="page">
     <div class="w page-hero">

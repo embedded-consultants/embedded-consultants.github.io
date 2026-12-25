@@ -9,7 +9,8 @@ Files live in `src/content/guides/<slug>.md` and are published at `/guides/<slug
 ```yaml
 ---
 title: "Short name of the guide"
-description: "The direct answer, shown at the top and used as the meta description."
+description: "The direct answer, shown at the top of the guide."
+metaDescription: "SERP description, about 145-155 characters."
 metaTitle: "Title tag, 55-60 characters, including Embedded Consultants"
 date: 2026-12-15T08:00:00+01:00
 updated: 2026-12-15T08:00:00+01:00

@@ -1,6 +1,7 @@
 ---
 title: "SPI vs I2C vs UART: Choosing a Serial Interface"
 description: "SPI is best for fast, short-distance links to a few peripherals, using separate chip-select lines; I2C suits many low-speed peripherals on two shared wires with addressed devices; UART is best for simple point-to-point links, including debug consoles and modules."
+metaDescription: "SPI vs I2C vs UART: SPI suits fast links to a few peripherals, I2C suits many addressed devices on two wires, and UART suits simple point-to-point links."
 metaTitle: "SPI vs I2C vs UART: Choosing a Serial Interface"
 date: 2026-12-23T08:00:00+01:00
 updated: 2026-12-23T08:00:00+01:00

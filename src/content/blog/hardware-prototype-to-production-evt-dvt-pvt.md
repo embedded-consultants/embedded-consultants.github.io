@@ -1,9 +1,9 @@
 ---
 title: "Hardware Prototype to Production: EVT, DVT and PVT Explained"
-description: "The build stages between a working prototype and mass production, what each one must prove, and the exit criteria that keep an electronics product on schedule."
+description: "Hardware prototype to production: what EVT, DVT and PVT must prove, the firmware track for each build, and the exit criteria that keep a product on schedule."
 date: 2026-12-01T08:00:00+01:00
 category: "process"
-metaTitle: "Prototype to Production: EVT, DVT, PVT Explained"
+metaTitle: "Hardware Prototype to Production: EVT, DVT, PVT"
 ogImage: "/blog/og/prototype-to-production.png"
 author: "Embedded Consultants Engineering Team"
 tags: ["product development", "manufacturing", "hardware"]
@@ -33,8 +33,8 @@ This is how we structure the path for electronics products, and what we check at
 A prototype proves the idea. Production proves that the same product can be built, tested and shipped thousands of times with consistent quality. Between the two sit several kinds of work that do not show up on a dev board:
 
 - Final component choices that can actually be bought in volume
-- An enclosure that fits the board, survives the environment and can be tooled
-- Firmware that handles faults, updates and production programming
+- An enclosure that fits the board, survives the environment and can be tooled, which is the job of [mechanical and enclosure design](/services/mechanical-design/)
+- Firmware that handles faults, updates and production programming, planned as [embedded firmware development](/services/embedded-firmware/)
 - Certification for the target markets
 - A production test that catches bad units before customers do
 - Documentation a contract manufacturer can build from
@@ -142,6 +142,6 @@ That page does more for the schedule than any Gantt chart.
 
 ## How we help
 
-Embedded Consultants covers hardware, [PCB design](/services/pcb-design/), embedded firmware, software and mechanical design, so [one team](/plug-in-team/) can carry a product through EVT, DVT and PVT instead of handing it between vendors at each gate. If you have a working prototype and need a realistic path to production, we can help you define the stages and their exit criteria.
+Embedded Consultants covers hardware, [PCB design services](/services/pcb-design/), [embedded firmware development](/services/embedded-firmware/), software and [mechanical design](/services/mechanical-design/), so [one team](/plug-in-team/) can carry a product through EVT, DVT and PVT instead of handing it between vendors at each gate. If you have a working prototype and need a realistic path to production, we can help you define the stages and their exit criteria.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

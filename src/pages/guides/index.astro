@@ -1,17 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { breadcrumb, graph, webPageFor } from '../../lib/schema';
 import { formatDate } from '../../lib/posts';
 
 const guides = (await getCollection('guides')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const description = 'Answer-first guides on electronics product decisions: comparisons, definitions and how to choose.';
+const title = 'Embedded Systems Guides | Embedded Consultants';
+const description =
+  'Embedded systems guides: answer-first comparisons and definitions for hardware, firmware, PCB, and enclosure decisions.';
 ---
 
-<Base title="Guides" description={description}>
+<Base
+  title={title}
+  description={description}
+  jsonLd={graph(
+    webPageFor({ title, description, path: '/guides/' }),
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides/' },
+    ]),
+  )}
+>
   <main id="main" class="page">
     <div class="w page-hero">
       <p class="eyebrow">Guides</p>
-      <h1>Answer-first notes on product decisions.</h1>
+      <h1>Embedded systems guides: answer-first notes on product decisions.</h1>
       <p class="lead">Comparisons and definitions for hardware, firmware and mechanical choices. Each guide starts with the answer.</p>
       {guides.length === 0 ? (
         <p>Guides are published here as they are written.</p>

@@ -1,6 +1,7 @@
 ---
 title: "What Is a Bill of Materials (BOM) in Electronics?"
 description: "A bill of materials (BOM) in electronics is the structured list of every part needed to build a product, including reference designators, quantities, manufacturer part numbers, descriptions and approved alternates. It drives purchasing, assembly, costing and supply-risk checks, so it must match the schematic and the design revision."
+metaDescription: "A bill of materials (BOM) is the structured parts list for an electronics product: designators, quantities, manufacturer numbers and approved alternates."
 metaTitle: "What Is a Bill of Materials (BOM) in Electronics?"
 date: 2026-12-16T08:00:00+01:00
 updated: 2026-12-16T08:00:00+01:00

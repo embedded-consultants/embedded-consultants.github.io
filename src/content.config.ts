@@ -25,6 +25,7 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    metaDescription: z.string().optional(),
     metaTitle: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

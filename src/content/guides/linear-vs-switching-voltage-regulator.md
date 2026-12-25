@@ -1,6 +1,7 @@
 ---
 title: "Linear vs Switching Voltage Regulator: How to Choose"
 description: "A linear regulator is simple, quiet and low-cost, and suits small voltage drops and low currents; a switching regulator is more efficient, especially with large voltage drops or higher currents, and can step voltage up as well as down, but needs more components and careful layout to control noise."
+metaDescription: "Linear vs switching regulator: a linear part is quiet and simple for small drops; a switching regulator is more efficient and can step up or down."
 metaTitle: "Linear vs Switching Regulator: How to Choose"
 date: 2026-12-23T08:00:00+01:00
 updated: 2026-12-23T08:00:00+01:00

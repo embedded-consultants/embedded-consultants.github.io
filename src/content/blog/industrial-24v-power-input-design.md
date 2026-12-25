@@ -1,9 +1,9 @@
 ---
 title: "Designing a Robust 24 V Power Input for Industrial Electronics"
-description: "How to design a 24 V DC input that survives real industrial installations: voltage range, reverse polarity, surge and burst, inrush, filtering, and brown-out handling."
+description: "24 V power input design for industrial electronics: set the voltage range, reverse-polarity path, TVS clamp, inrush control, filtering and brown-out behavior."
 date: 2026-12-03T08:00:00+01:00
 category: "power"
-metaTitle: "24 V Industrial Power Input Design Guide"
+metaTitle: "24 V Power Input Design for Industrial Electronics"
 ogImage: "/blog/og/industrial-24v-input.png"
 author: "Embedded Consultants Engineering Team"
 tags: ["power", "industrial", "hardware", "EMC"]
@@ -111,7 +111,7 @@ A robust input is also about what happens when power goes away:
 
 - **Holdup:** if the device must ride through short interruptions or finish writing data, size a holdup capacitor and protect it from discharging into the input
 - **Power-fail detection:** a comparator or ADC monitor gives firmware early warning
-- **Firmware response:** stop flash writes, save state, put outputs into a safe condition
+- **Firmware response:** stop flash writes, save state, put outputs into a safe condition. That behavior belongs in [embedded firmware development](/services/embedded-firmware/), specified with the hardware.
 - **Clean restart:** a supervisor or reset IC that holds reset until rails are valid, so slow ramps and dips do not leave the processor in an undefined state
 
 Test with repeated dips and slow ramps, not only with clean power cycles.
@@ -130,6 +130,6 @@ Test with repeated dips and slow ramps, not only with clean power cycles.
 
 ## How we help
 
-Industrial electronics is our main focus. We design [power inputs](/services/pcb-design/), I/O and field interfaces as part of complete [hardware and firmware development](/plug-in-team/), and we review existing designs that fail in the field or at the test lab. If your input stage has a question mark over it, a review before the next build is far cheaper than a field return.
+Industrial electronics is our main focus. We design power inputs, I/O and field interfaces as [PCB design services](/services/pcb-design/), write the [embedded firmware](/services/embedded-firmware/) that handles brown-outs, and review existing designs that fail in the field or at the test lab as part of complete [hardware and firmware development](/plug-in-team/). If your input stage has a question mark over it, a review before the next build is far cheaper than a field return.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.

@@ -1,6 +1,7 @@
 ---
 title: "Plastic vs Metal Enclosures for Electronics: How to Choose"
 description: "Choose a plastic enclosure when cost at volume, weight, radio transparency and design freedom matter most; choose a metal enclosure when heat dissipation, mechanical strength, EMC shielding or a rugged environment matter most. The choice affects thermal design, antennas, sealing, grounding and production method."
+metaDescription: "Plastic vs metal enclosures: plastic for cost, weight and radio transparency; metal for heat dissipation, strength, EMC shielding and rugged use."
 metaTitle: "Plastic vs Metal Electronics Enclosures: How to Choose"
 date: 2026-12-16T08:00:00+01:00
 updated: 2026-12-16T08:00:00+01:00

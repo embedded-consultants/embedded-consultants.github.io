@@ -1,6 +1,6 @@
 ---
 title: "Component Obsolescence: Keeping Industrial Electronics Buildable for Years"
-description: "How to choose parts, approve alternates, monitor lifecycle status and respond to end-of-life notices, so long-lived industrial electronics stay in production."
+description: "Component obsolescence in industrial electronics: choose long-life parts, approve alternates, monitor lifecycle status and respond to end-of-life notices."
 date: 2026-12-07T08:00:00+01:00
 category: "sourcing"
 metaTitle: "Component Obsolescence in Industrial Electronics"
@@ -56,7 +56,7 @@ Not every line on the BOM carries the same risk. Focus on:
 
 - **Single-source parts:** MCUs, processors, FPGAs, radio modules, specialized sensors, custom displays
 - **Parts with fast technology cycles:** memories, display panels, radio chipsets
-- **Mechanical parts tied to the enclosure:** connectors and switches whose replacement changes the housing
+- **Mechanical parts tied to the enclosure:** connectors and switches whose replacement changes the housing, which is why [mechanical and enclosure design](/services/mechanical-design/) belongs in the same review
 - **Parts already in short supply** during design
 
 Passive components in standard packages are rarely the problem, as long as the BOM specifies them generically enough to allow alternates.
@@ -78,7 +78,7 @@ Some layout and firmware decisions make future substitutions much cheaper:
 
 - **Dual footprints** or footprint choices that accept two common packages
 - **Modular partitioning:** isolating fast-moving parts, such as radios or displays, on a module or daughterboard
-- **Firmware hardware abstraction:** keeping peripheral access and part-specific drivers behind a clean interface, so changing an MCU, sensor or memory touches a small part of the code
+- **Firmware hardware abstraction:** keeping peripheral access and part-specific drivers behind a clean interface, so changing an MCU, sensor or memory touches a small part of the code. That split is part of [embedded firmware development](/services/embedded-firmware/).
 - **Configuration readout:** a hardware revision ID that firmware can read, so one firmware image can support board variants
 - **Margin in ratings:** an alternate with slightly different characteristics is easier to approve when the design is not at the edge of the original part's limits
 
@@ -120,6 +120,6 @@ When a part is scarce, independent brokers may be the only ones with stock. Part
 
 ## How we help
 
-Embedded Consultants designs industrial electronics to stay buildable, from [part selection](/services/pcb-design/) and approved alternates to firmware that can follow a hardware change. We also review existing products facing end-of-life notices and help choose between last-time buy, alternate and [redesign](/plug-in-team/). If a part on your BOM has just gone end-of-life, or you want a lifecycle review before the next production order, talk to us.
+Embedded Consultants designs industrial electronics to stay buildable, from part selection and approved alternates in [PCB design services](/services/pcb-design/) to [embedded firmware](/services/embedded-firmware/) that can follow a hardware change. We also review existing products facing end-of-life notices and help choose between last-time buy, alternate and [redesign](/plug-in-team/). If a part on your BOM has just gone end-of-life, or you want a lifecycle review before the next production order, talk to us.
 
 **[Get your free First Look](/contact/)**: a free 30-minute call, then a one-page written assessment of the biggest risks and gaps within one business day. NDA first on request.
