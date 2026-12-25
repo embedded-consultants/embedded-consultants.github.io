@@ -14,12 +14,14 @@ const selected = projects.slice(0, 4);
 const icons = [
   '<rect x="14" y="14" width="28" height="28"/><path d="M20 14V6M28 14V6M36 14V6M20 42v8M28 42v8M36 42v8M14 20H6M14 28H6M14 36H6M42 20h8M42 28h8M42 36h8"/><circle cx="28" cy="28" r="5" stroke="#E0843A"/>',
   '<path d="M18 18L6 28l12 10M38 18l12 10-12 10"/><path d="M32 12L24 44" stroke="#E0843A"/>',
+  '<rect x="12" y="10" width="32" height="36" rx="2"/><path d="M12 18h32"/><path d="M20 30l-5 5 5 5M36 30l5 5-5 5" stroke="#E0843A"/>',
   '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22" stroke="#E0843A"/>',
 ];
 const disciplines = [
   { service: services[0], href: '/services/pcb-design/', icon: icons[0] },
   { service: services[1], href: '/services/embedded-firmware/', icon: icons[1] },
-  { service: services[3], href: '/services/mechanical-design/', icon: icons[2] },
+  { service: services[2], href: '/services/embedded-software/', icon: icons[2] },
+  { service: services[4], href: '/services/mechanical-design/', icon: icons[3] },
 ];
 const industries = [
   { title: 'Industrial', text: 'Controllers, sensing and gateways built for long life and harsh environments.' },
@@ -88,9 +90,9 @@ const industries = [
       <div class="w">
         <div class="sh" data-reveal>
           <h2>What we <b>do</b></h2>
-          <p>Hardware, firmware and mechanical under one roof, so the electronics, the code and the enclosure are designed together.</p>
+          <p>Hardware, firmware, embedded software and mechanical under one roof, so the electronics, the code and the enclosure are designed together.</p>
         </div>
-        <div class="svc cols-3">
+        <div class="svc">
           {disciplines.map((item, i) => (
             <article data-reveal>
               <span class="no">0{i + 1}</span>

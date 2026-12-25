@@ -25,6 +25,8 @@ tags: ["wireless", "connectivity", "comparison"]
 related:
   - href: /services/embedded-firmware/
     label: Embedded firmware
+  - href: /services/embedded-software/
+    label: Embedded software consulting
   - href: /services/pcb-design/
     label: Hardware and PCB design
   - href: /blog/low-power-design-battery-powered-products/

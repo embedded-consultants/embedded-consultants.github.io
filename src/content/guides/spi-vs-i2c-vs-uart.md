@@ -27,6 +27,8 @@ related:
     label: Hardware and PCB design
   - href: /services/embedded-firmware/
     label: Embedded firmware
+  - href: /services/embedded-software/
+    label: Embedded software consulting
   - href: /blog/pcb-design-review-checklist/
     label: PCB design review checklist
   - href: /plug-in-team/

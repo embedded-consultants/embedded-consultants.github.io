@@ -10,6 +10,7 @@ function link(title: string, url: string, note: string): string {
 function serviceUrl(title: string): string {
   if (title === 'Hardware & PCB') return `${site.url}/services/pcb-design/`;
   if (title === 'Embedded firmware') return `${site.url}/services/embedded-firmware/`;
+  if (title === 'Embedded software') return `${site.url}/services/embedded-software/`;
   if (title === 'Mechanical') return `${site.url}/services/mechanical-design/`;
   if (title === 'Software') return `${site.url}/services/#software`;
   return `${site.url}/#services`;
@@ -25,7 +26,7 @@ export async function llmsText(): Promise<string> {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is an embedded hardware consultancy. It designs the board, the firmware and the enclosure as one team, from a brief to production files. Apps and connectivity are added when the product needs them. Engagement starts with a free First Look: a 30-minute call, then a one-page written assessment within one business day.`,
+    `> ${site.name} is an embedded hardware consultancy. It designs the board, the firmware, the embedded software and the enclosure as one team, from a brief to production files. Apps and connectivity are added when the product needs them. Engagement starts with a free First Look: a 30-minute call, then a one-page written assessment within one business day.`,
     '',
     `The legal entity is ${site.legalName}. Email: ${site.email}.`,
     '',
@@ -39,6 +40,7 @@ export async function llmsText(): Promise<string> {
     '## Services',
     ...services.map((service) => link(serviceName(service.title), serviceUrl(service.title), service.text)),
     link('PCB design services', `${site.url}/services/pcb-design/`, 'Schematic, part choice, and board layout.'),
+    link('Embedded software consulting', `${site.url}/services/embedded-software/`, 'Architecture, bare-metal and RTOS firmware, embedded Linux, drivers, stacks, OTA and production testing.'),
     '',
     '## Process',
     ...steps.map((step) => link(`${step.n} ${step.title}`, `${site.url}/#process`, step.text)),
@@ -65,7 +67,7 @@ export async function llmsFullText(): Promise<string> {
     '',
     `> ${site.name} is an embedded hardware consultancy. It designs the board, the firmware and the enclosure as one team, from a brief to production files. A plug-in team covers a skills or headcount gap. Engagement starts with a free First Look.`,
     '',
-    `${site.name} (${site.legalName}) provides hardware design, PCB design services, embedded firmware development and mechanical design, and design for manufacturing. Apps and connectivity are supporting work inside a product project, not standalone software. IoT product development is in scope when the product is the device.`,
+    `${site.name} (${site.legalName}) provides hardware design, PCB design services, embedded firmware development, embedded software consulting and mechanical design, and design for manufacturing. Apps and connectivity are supporting work inside a product project, not standalone software. IoT product development is in scope when the product is the device.`,
     '',
     `Plug-in team: ${site.url}/plug-in-team/`,
     '',
