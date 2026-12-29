@@ -171,7 +171,7 @@ export function serviceList() {
         service.title === 'Software'
           ? "Most products need something around the device: a configuration tool, a companion app, or a link to your backend. When a project needs it, we build that layer alongside the hardware and firmware, so the whole product is tested and handed over together. We don't take on standalone software projects. Our focus is the device and everything it needs to ship."
           : service.text,
-      path: servicePaths[service.title] ?? '/#services',
+      path: servicePaths[service.title] ?? '/services/',
     }),
   );
 }

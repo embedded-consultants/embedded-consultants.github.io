@@ -1,16 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import ContactFlow from '../components/ContactFlow.astro';
 import Partners from '../components/Partners.astro';
 import { site } from '../config';
-import { faq, projects, services, steps } from '../data/home';
-import { breadcrumb, faqPage, graph, serviceList, webPage } from '../lib/schema';
-import { formatDate, publishedPosts, readingMinutes } from '../lib/posts';
+import { projects, services } from '../data/home';
+import { breadcrumb, graph, serviceList, webPage } from '../lib/schema';
+import { publishedPosts } from '../lib/posts';
 
-const posts = await publishedPosts();
-const featured = posts[0];
-const notes = posts.slice(1, 5);
-const selected = projects.slice(0, 4);
+const posts = (await publishedPosts()).slice(0, 3);
+const selected = projects.slice(0, 3);
 const icons = [
   '<rect x="14" y="14" width="28" height="28"/><path d="M20 14V6M28 14V6M36 14V6M20 42v8M28 42v8M36 42v8M14 20H6M14 28H6M14 36H6M42 20h8M42 28h8M42 36h8"/><circle cx="28" cy="28" r="5" stroke="#E0843A"/>',
   '<path d="M18 18L6 28l12 10M38 18l12 10-12 10"/><path d="M32 12L24 44" stroke="#E0843A"/>',
@@ -18,22 +15,16 @@ const icons = [
   '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22" stroke="#E0843A"/>',
 ];
 const disciplines = [
-  { service: services[0], href: '/services/pcb-design/', icon: icons[0], more: 'PCB design details' },
-  { service: services[1], href: '/services/embedded-firmware/', icon: icons[1], more: 'Embedded firmware details' },
-  { service: services[2], href: '/services/embedded-software/', icon: icons[2], more: 'Embedded software details' },
-  { service: services[4], href: '/services/mechanical-design/', icon: icons[3], more: 'Mechanical design details' },
-];
-const industries = [
-  { title: 'Industrial', text: 'Controllers, sensing and gateways built for long life and harsh environments.' },
-  { title: 'Consumer', text: 'Connected, battery-powered devices tuned for cost, size and the person using them.' },
-  { title: 'Automotive', text: 'Vehicle electronics, gateways and test equipment for the electrical environment of a car.' },
-  { title: 'Medical', text: 'Precise electronics developed with traceability and regulated-product practice in mind.' },
+  { service: services[0], href: '/services/pcb-design/', icon: icons[0] },
+  { service: services[1], href: '/services/embedded-firmware/', icon: icons[1] },
+  { service: services[2], href: '/services/embedded-software/', icon: icons[2] },
+  { service: services[4], href: '/services/mechanical-design/', icon: icons[3] },
 ];
 ---
 
-<Base title={site.title} description={site.description} jsonLd={graph(webPage(), faqPage(faq), breadcrumb([{ name: 'Home', path: '/' }]), ...serviceList())}>
+<Base title={site.title} description={site.description} jsonLd={graph(webPage(), breadcrumb([{ name: 'Home', path: '/' }]), ...serviceList())}>
   <main id="main">
-    <header class="c-hero">
+    <header class="c-hero home-hero">
       <svg class="circ" viewBox="0 0 900 900" fill="none" aria-hidden="true">
         <circle class="ring" cx="450" cy="450" r="430" stroke="#E0843A" stroke-width="2" />
         <circle cx="450" cy="450" r="330" fill="#E0843A" opacity=".1" />
@@ -47,104 +38,45 @@ const industries = [
       </svg>
       <div class="w">
         <div>
-          <p class="eyebrow">Electronics product development</p>
-          <h1>Electronics product development, to <b>mass production.</b></h1>
-          <p class="lead">Electronics product development and PCB design services. Hardware, firmware and mechanical design, from idea to production. Embedded systems consulting here covers hardware, embedded software and firmware, and enclosures, from the brief to production files.</p>
+          <h1>Hardware and firmware development, from brief to production.</h1>
+          <p class="lead">One engineering team for PCB design, embedded firmware, embedded Linux and enclosures. Bring us a single discipline or the whole product.</p>
           <div class="hcta">
-            <a class="btn btn-primary" href="#contact">Start a project</a>
-            <a class="btn-line" href="#services">Explore our services</a>
+            <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="hero">Get your free First Look</a>
+            <a class="hero-link" href="#work">See our work</a>
           </div>
+          <p class="pit-micro">Free 30-minute call, followed by a one-page written assessment.</p>
         </div>
-        {featured && (
-          <a class="feat" href={`/blog/${featured.id}/`} data-reveal>
-            <small>Engineering note</small>
-            <h2>{featured.data.title}</h2>
-            <span>Read the article →</span>
-          </a>
-        )}
       </div>
     </header>
 
-    <section class="plug-band">
-      <div class="w" data-reveal>
-        <h2>Short on engineers? <b>Plug in a full product team.</b></h2>
-        <p>Your engineer left and the launch date didn't move. Hiring takes months. Your roadmap doesn't wait.</p>
-        <div class="hcta">
-          <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="home-band">Get your free First Look</a>
-          <a class="btn-line" href="/plug-in-team/">See how it works →</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="stats">
+    <div class="proof-strip">
       <div class="w">
-        <div class="s"><b data-count="10" data-suffix="+">10+</b><span>years of experience</span></div>
-        <div class="s"><b data-count="50" data-suffix="+">50+</b><span>projects completed</span></div>
-        <div class="s"><b data-count="10">10</b><span>countries</span></div>
+        <div class="stats">
+          <div class="s"><b data-count="10" data-suffix="+">10+</b><span>years of experience</span></div>
+          <div class="s"><b data-count="50" data-suffix="+">50+</b><span>projects completed</span></div>
+          <div class="s"><b data-count="10">10</b><span>countries</span></div>
+        </div>
+        <Partners compact />
       </div>
     </div>
-
-    <Partners />
 
     <section class="c-sec" id="services">
       <div class="w">
         <div class="sh" data-reveal>
           <h2>What we <b>do</b></h2>
-          <p>Hardware, firmware, embedded software and mechanical under one roof, so the electronics, the code and the enclosure are designed together.</p>
         </div>
         <div class="svc">
           {disciplines.map((item, i) => (
-            <article data-reveal>
+            <a class="svc-card" href={item.href} data-reveal>
               <span class="no">0{i + 1}</span>
               <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={item.icon} />
               <h3>{item.service.title}</h3>
               <p>{item.service.text}</p>
-              <a class="more" href={item.href}>{item.more}</a>
-            </article>
+            </a>
           ))}
         </div>
-        <p class="team-link" data-reveal><a href="/services/#software">Apps &amp; connectivity, as part of your product</a></p>
-        <p class="team-link" data-reveal>Decision notes: <a href="/guides/two-layer-vs-four-layer-pcb/">two-layer vs four-layer PCB</a>, <a href="/guides/what-is-a-watchdog-timer/">what a watchdog timer does</a>, and <a href="/guides/what-is-an-ip-rating/">IP ratings for enclosures</a>.</p>
-        <p class="team-link" data-reveal><a href="/plug-in-team/">Need a whole team? → Plug-in team</a></p>
-      </div>
-    </section>
-
-    <section class="c-sec ind" id="industries">
-      <div class="w">
-        <div class="sh" data-reveal>
-          <h2>Industries we <b>build for</b></h2>
-          <p>Products that have to work on a factory floor, in a vehicle, in a clinic, or in someone’s hand.</p>
-        </div>
-        <div class="indg">
-          {industries.map((item) => (
-            <article class="ic" data-reveal>
-              <svg class="bg" viewBox="0 0 300 380" fill="none" stroke="#E0843A" opacity=".35" aria-hidden="true">
-                <path d="M30 70h120M30 110h80M30 150h140" />
-                <circle cx="220" cy="120" r="36" />
-              </svg>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="c-sec" id="process">
-      <div class="w">
-        <div class="sh" data-reveal>
-          <h2>How we <b>work</b></h2>
-          <p>Eight steps from the brief to production files, with a gate before the next one starts.</p>
-        </div>
-        <div class="how-line">
-          {steps.map((step) => (
-            <article class="step" data-reveal>
-              <div class="dot">{step.n}</div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
-        </div>
+        <p class="team-link" data-reveal>Industrial, consumer, automotive and medical products.</p>
+        <p class="team-link" data-reveal>Short on engineers? <a href="/plug-in-team/">See how our plug-in team works.</a></p>
       </div>
     </section>
 
@@ -154,14 +86,14 @@ const industries = [
           <h2>Selected <b>work</b></h2>
           <a class="more" href="/portfolio/">View all projects</a>
         </div>
-        <div class="cards4w">
+        <div class="cards3w">
           {selected.map((project) => (
             <article class="pcard" data-reveal>
               <div class="vis" set:html={project.art} />
               <div class="b">
                 <span class="tag">{project.kicker}</span>
                 <h3>{project.title}</h3>
-                <p>{project.summary}</p>
+                <p>{project.summary.split('. ')[0]}.</p>
               </div>
             </article>
           ))}
@@ -170,71 +102,43 @@ const industries = [
     </section>
 
     {posts.length > 0 && (
-      <section class="c-sec" id="blog">
+      <section class="c-sec note-row" id="blog">
         <div class="w">
           <div class="sh" data-reveal>
-            <h2>Engineering <b>notes</b></h2>
+            <h2>Latest <b>notes</b></h2>
             <a class="more" href="/blog/">All insights</a>
           </div>
-          <div class="ins">
-            {featured && (
-              <a class="big" href={`/blog/${featured.id}/`} data-reveal>
-                <span class="tag">{featured.data.category}</span>
-                <h3>{featured.data.title}</h3>
-                <span class="more">Read the article</span>
-              </a>
-            )}
-            {notes.map((post) => (
-              <a class="note-card" href={`/blog/${post.id}/`} data-reveal>
-                <span class="tag">{post.data.category}</span>
-                <h3>{post.data.title}</h3>
-                <p>{post.data.description}</p>
-                <span class="m">{formatDate(post.data.date)} · {readingMinutes(post.body)} min</span>
-              </a>
+          <ul class="note-titles">
+            {posts.map((post) => (
+              <li data-reveal><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     )}
 
-    <section class="c-sec" id="faq">
-      <div class="w faq-grid">
-        <div data-reveal>
-          <p class="eyebrow">FAQ</p>
-          <h2>Questions we hear before most projects.</h2>
-        </div>
-        <div data-reveal>
-          {faq.map((item, index) => (
-            <details open={index === 0}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section class="cta-band">
       <div class="w">
-        <h2>Let’s build your <b>next product.</b></h2>
+        <h2>Tell us about your <b>product.</b></h2>
         <div>
-          <p>Tell us what you are making. A short brief is enough. We reply within one business day.</p>
+          <p>A short brief is enough. A senior engineer replies within one business day, and we sign an NDA before you share files.</p>
           <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="home-end">Get your free First Look</a>
-          <a class="more" href="/contact/#brief-verdict" data-cta="verdict" data-cta-location="home-end">Order the 5-Day Project Verdict</a>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
     </section>
-
-    <section id="contact" class="contact dark">
-      <div class="w">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Tell us about the product.</h2>
-          <p class="lead">A short brief is enough. We reply within one business day.</p>
-        </div>
-        <ContactFlow />
-      </div>
-    </section>
   </main>
+  <script is:inline>
+    (function () {
+      var hash = location.hash.replace(/^#/, '');
+      var map = {
+        contact: '/contact/',
+        process: '/services/',
+        industries: '/services/',
+        faq: '/services/#faq',
+        blog: '/blog/'
+      };
+      if (map[hash]) location.replace(map[hash]);
+    })();
+  </script>
 </Base>

@@ -4,14 +4,14 @@ import DiscCta from '../../components/DiscCta.astro';
 import GeoScopeTable from '../../components/GeoScopeTable.astro';
 import { breadcrumb, faqPage, graph, webPageFor } from '../../lib/schema';
 import { site } from '../../config';
-import type { FaqItem } from '../../data/home';
+import { steps, type FaqItem } from '../../data/home';
 
 const title = 'Embedded Systems Consulting Services | Embedded Consultants';
 const description =
   'Hardware and PCB design, embedded firmware, embedded software and mechanical design from one team, from idea to production. Free First Look.';
 const faq: FaqItem[] = [
   {
-    q: 'Do I have to use all three disciplines?',
+    q: 'Do I have to use all four disciplines?',
     a: 'No. Many teams bring us in to cover one gap, such as firmware after an engineer leaves, embedded software nobody in-house can take over, or a board design nobody in-house can do. Because the other disciplines sit in the same team, we can step in when a problem crosses the line.',
   },
   {
@@ -19,9 +19,23 @@ const faq: FaqItem[] = [
     a: 'Industrial, consumer, automotive and medical. For regulated products we work with traceability and regulated-product practice in mind.',
   },
   {
+    q: 'Do you sign an NDA before the details?',
+    a: 'Yes. Send yours, or ask for ours. We sign it before you share anything confidential.',
+  },
+  {
+    q: 'Can you start from a prototype?',
+    a: 'Yes. A review, a redesign, or the move toward production.',
+  },
+  {
     q: 'How do we start?',
     a: 'Send a short brief. A senior engineer replies within one business day, we sign an NDA if you need one, and after a free 30-minute call you get a one-page written First Look within one business day.',
   },
+];
+const industries = [
+  { title: 'Industrial', text: 'Controllers, sensing and gateways built for long life and harsh environments.' },
+  { title: 'Consumer', text: 'Connected, battery-powered devices tuned for cost, size and the person using them.' },
+  { title: 'Automotive', text: 'Vehicle electronics, gateways and test equipment for the electrical environment of a car.' },
+  { title: 'Medical', text: 'Precise electronics developed with traceability and regulated-product practice in mind.' },
 ];
 const cards = [
   {
@@ -145,10 +159,42 @@ const cards = [
       </div>
     </section>
 
-    <section class="c-sec">
-      <div class="w pit-copy" data-reveal>
-        <h2>How we work</h2>
-        <p>Eight steps from the brief to production files: Discovery, Feasibility, Architecture, Schematic &amp; PCB, Firmware, Prototype, Validation, Production. Each step is a review point, with a written deliverable and a fixed price for that scope. Hourly work applies only to changes you request, estimated and approved in writing first. <a href="/plug-in-team/">See how a plug-in team works</a>.</p>
+    <section class="c-sec ind" id="industries">
+      <div class="w">
+        <div class="sh" data-reveal>
+          <h2>Industries we <b>build for</b></h2>
+          <p>Products that have to work on a factory floor, in a vehicle, in a clinic, or in someone’s hand.</p>
+        </div>
+        <div class="indg">
+          {industries.map((item) => (
+            <article class="ic" data-reveal>
+              <svg class="bg" viewBox="0 0 300 380" fill="none" stroke="#E0843A" opacity=".35" aria-hidden="true">
+                <path d="M30 70h120M30 110h80M30 150h140" />
+                <circle cx="220" cy="120" r="36" />
+              </svg>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c-sec" id="process">
+      <div class="w">
+        <div class="sh" data-reveal>
+          <h2>How we <b>work</b></h2>
+        </div>
+        <p class="pit-copy" data-reveal style="margin-bottom:36px">Eight steps from the brief to production files, with a gate before the next one starts. Each step is a review point, with a written deliverable and a fixed price for that scope. Hourly work applies only to changes you request, estimated and approved in writing first. <a href="/plug-in-team/">See how a plug-in team works</a>.</p>
+        <div class="how-line">
+          {steps.map((step) => (
+            <article class="step" data-reveal>
+              <div class="dot">{step.n}</div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 

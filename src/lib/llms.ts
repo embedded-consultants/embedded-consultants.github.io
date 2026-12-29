@@ -52,7 +52,7 @@ export async function llmsFullText(): Promise<string> {
     '',
     'Working hours for calls are Monday to Friday, 08:00–18:00 Central European time.',
     '',
-    `Contact is a project brief on ${site.url}/#contact. The visitor chooses disciplines, describes the product, and asks for a written reply or a free 30-minute call. A call request includes up to three time windows and can ask for a mutual NDA first. These are requests, not bookings. The first call and the initial research are free. A reply is due within one business day.`,
+    `Contact is a project brief on ${site.url}/contact/. Send a short brief and a senior engineer replies within one business day. We sign an NDA before you share files. A reply is due within one business day.`,
     '',
     `Same profiles: ${site.linkedin}, ${site.x} (${site.twitter}), and ${site.github}.`,
     '',

@@ -7,6 +7,12 @@ import valsogard from '../assets/partners/valsogard.webp';
 import prosys from '../assets/partners/prosys.webp';
 import aisler from '../assets/partners/aisler.webp';
 
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
 const logos = [
   { src: lyra, alt: 'Lyra', sq: false },
   { src: pcbdesign, alt: 'PCB Design', sq: false },
@@ -18,8 +24,8 @@ const logos = [
 ];
 ---
 
-<div class="partners">
-  <div class="w">
+{compact ? (
+  <div class="partners compact">
     <p>Partners and clients across the world</p>
     <ul>
       {logos.map((logo) => (
@@ -37,4 +43,25 @@ const logos = [
       ))}
     </ul>
   </div>
-</div>
+) : (
+  <div class="partners">
+    <div class="w">
+      <p>Partners and clients across the world</p>
+      <ul>
+        {logos.map((logo) => (
+          <li>
+            <img
+              class={logo.sq ? 'sq' : undefined}
+              src={logo.src.src}
+              width={logo.src.width}
+              height={logo.src.height}
+              alt={logo.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
