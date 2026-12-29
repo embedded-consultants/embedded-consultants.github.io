@@ -19,7 +19,7 @@
   --f-head: 'Sora Variable', 'Sora', system-ui, sans-serif;
   --f-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --max: 1120px;
+  --max: 1280px;
   --r: 14px;
   color-scheme: light;
 }
@@ -54,7 +54,7 @@ h1, h2, h3 {
 p { margin: 0; }
 
 .wrap {
-  width: min(var(--max), calc(100% - 64px));
+  width: min(var(--max), calc(100% - 96px));
   margin-inline: auto;
 }
 
@@ -1228,6 +1228,54 @@ footer .loc { display: block; font-size: 13px; margin-top: 4px; }
 .prose li { margin: 0.3rem 0; }
 .prose a { color: var(--copper-deep); }
 .prose strong { font-weight: 650; }
+.prose code,
+.prose pre {
+  font-family: var(--f-mono);
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+.prose :not(pre) > code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  padding: 12px 14px;
+  background: var(--sand);
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.prose pre code {
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: 0.9em;
+}
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1rem;
+  border-left: 3px solid var(--copper-deep);
+  color: var(--slate);
+  hanging-punctuation: first last;
+}
 
 .article-next {
   margin-top: 28px;
@@ -1260,7 +1308,7 @@ footer .loc { display: block; font-size: 13px; margin-top: 4px; }
   .nav-links .mobile-only .btn { width: 100%; }
 
   .hero .wrap, .why .top, .contact .wrap, .faq .wrap, .proof .wrap, .brief-layout { grid-template-columns: 1fr; gap: 32px; }
-  .progress span { font-size: 10px; }
+  .progress span { font-size: 11px; }
   .cards4, .steps, .outcomes { grid-template-columns: 1fr 1fr; }
   .cards3, .work-grid, .posts { grid-template-columns: 1fr; }
   .principles { grid-template-columns: 1fr; }

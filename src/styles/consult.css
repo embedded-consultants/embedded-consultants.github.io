@@ -12,6 +12,23 @@ body { background: #fff; color: var(--ink); }
 
 .w { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
 
+.nav-links a { white-space: nowrap; }
+
+.c-hero :focus-visible,
+.stats :focus-visible,
+.plug-band :focus-visible,
+.ind :focus-visible,
+.geo-scope :focus-visible,
+.next-box :focus-visible {
+  outline-color: var(--o);
+}
+
+.cta-band :focus-visible { outline-color: #0e1116; }
+.cta-band .btn-primary:focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+}
+
 header {
   background: #000;
   border-bottom: 0;
@@ -397,7 +414,7 @@ html.motion .pcard:hover, html.motion .note-card:hover {
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 500;
 }
-.geo-table-wrap { margin-top: 24px; overflow: visible; }
+.geo-table-wrap { margin-top: 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .geo-table {
   width: 100%;
   border-collapse: collapse;
@@ -458,13 +475,32 @@ html.motion .pcard:hover, html.motion .note-card:hover {
     display: block;
     margin-bottom: 2px;
     color: #8b93a0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .geo-table td:nth-child(2)::before { content: "Concrete deliverables"; }
   .geo-table td:nth-child(3)::before { content: "Typical inputs"; }
+}
+
+@media (max-width: 1080px) {
+  .nav { grid-template-columns: 1fr auto; grid-template-areas: "brand burger" "links links"; }
+  .brand { grid-area: brand; }
+  .burger { grid-area: burger; display: flex; }
+  .nav-cta { display: none; }
+  .nav-links {
+    grid-area: links;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 0 12px;
+  }
+  header.is-open .nav-links { display: flex; }
+  .nav-links a { min-height: 44px; display: flex; align-items: center; color: var(--paper); white-space: normal; }
+  .nav-links .mobile-only { display: block; margin-top: 8px; }
+  .nav-links .mobile-only .btn { width: 100%; }
 }
 
 .page-hero { padding: 72px 0 20px; }
@@ -504,7 +540,8 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 }
 
 @media (max-width: 900px) {
-  .w { width: min(1280px, calc(100% - 40px)); }
+  .w,
+  .wrap { width: min(1280px, calc(100% - 40px)); }
   .c-hero { padding: 56px 0 64px; }
   .c-hero .w, .stats .w, .svc, .svc.cols-3, .indg, .how-line, .cards4w, .ins, .faq-grid, .cta-band .w, .site-foot .fg, .partners .w, .page-list .post {
     grid-template-columns: 1fr;
