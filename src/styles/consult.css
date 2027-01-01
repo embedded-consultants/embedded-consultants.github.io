@@ -629,3 +629,55 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 @media (prefers-reduced-motion: reduce) {
   html.motion [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Homepage: accent color is reserved for clickable elements. */
+.page-home .home-hero .lead {
+  color: #c4cad4;
+  max-width: 42em;
+  margin: 20px 0 28px;
+}
+.page-home .hero-link {
+  color: #c4cad4;
+  font-weight: 600;
+}
+.page-home .hero-link:hover { color: var(--o); }
+.page-home .proof-strip .s b { color: var(--ink); }
+.page-home .partners img,
+.page-home .proof-strip .partners img {
+  filter: grayscale(1) contrast(1.05);
+}
+.page-home .svc .no { color: var(--g); }
+.page-home .svc-card:hover h3,
+.page-home .svc-card:focus-visible h3 { color: var(--copper-deep); }
+.page-home .pcard .tag { color: var(--g); }
+.page-home .pcard .vis svg { filter: grayscale(1); }
+.page-home .more { color: var(--copper-deep); }
+.page-home .team-link a { color: var(--copper-deep); }
+.page-home .note-titles a { color: var(--ink); }
+.page-home .note-titles a:hover { color: var(--copper-deep); }
+.page-home .cta-band {
+  background: var(--ink);
+  color: #fff;
+}
+.page-home .cta-band h2,
+.page-home .cta-band h2 b { color: #fff; }
+.page-home .cta-band p { color: #c4cad4; }
+.page-home .cta-band .mail {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--o);
+}
+.page-home .cta-band .btn-primary,
+.page-home .cta-band .btn-primary:hover {
+  background: var(--o);
+  color: #0e1116;
+}
+.page-home .cta-band .btn-primary:hover { background: #e8944e; }
+.page-home .cta-band :focus-visible { outline-color: var(--o); }
+.page-home .cta-band .btn-primary:focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+}
+html.motion .page-home .pcard:hover {
+  box-shadow: 0 16px 36px -22px rgba(14, 17, 22, 0.28);
+}

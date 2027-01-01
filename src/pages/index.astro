@@ -9,10 +9,10 @@ import { publishedPosts } from '../lib/posts';
 const posts = (await publishedPosts()).slice(0, 3);
 const selected = projects.slice(0, 3);
 const icons = [
-  '<rect x="14" y="14" width="28" height="28"/><path d="M20 14V6M28 14V6M36 14V6M20 42v8M28 42v8M36 42v8M14 20H6M14 28H6M14 36H6M42 20h8M42 28h8M42 36h8"/><circle cx="28" cy="28" r="5" stroke="#E0843A"/>',
-  '<path d="M18 18L6 28l12 10M38 18l12 10-12 10"/><path d="M32 12L24 44" stroke="#E0843A"/>',
-  '<rect x="12" y="10" width="32" height="36" rx="2"/><path d="M12 18h32"/><path d="M20 30l-5 5 5 5M36 30l5 5-5 5" stroke="#E0843A"/>',
-  '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22" stroke="#E0843A"/>',
+  '<rect x="14" y="14" width="28" height="28"/><path d="M20 14V6M28 14V6M36 14V6M20 42v8M28 42v8M36 42v8M14 20H6M14 28H6M14 36H6M42 20h8M42 28h8M42 36h8"/><circle cx="28" cy="28" r="5"/>',
+  '<path d="M18 18L6 28l12 10M38 18l12 10-12 10"/><path d="M32 12L24 44"/>',
+  '<rect x="12" y="10" width="32" height="36" rx="2"/><path d="M12 18h32"/><path d="M20 30l-5 5 5 5M36 30l5 5-5 5"/>',
+  '<path d="M28 6l20 11v22L28 50 8 39V17z"/><path d="M8 17l20 11 20-11M28 28v22"/>',
 ];
 const disciplines = [
   { service: services[0], href: '/services/pcb-design/', icon: icons[0] },
@@ -22,24 +22,24 @@ const disciplines = [
 ];
 ---
 
-<Base title={site.title} description={site.description} jsonLd={graph(webPage(), breadcrumb([{ name: 'Home', path: '/' }]), ...serviceList())}>
+<Base title={site.title} description={site.description} bodyClass="page-home" jsonLd={graph(webPage(), breadcrumb([{ name: 'Home', path: '/' }]), ...serviceList())}>
   <main id="main">
     <header class="c-hero home-hero">
       <svg class="circ" viewBox="0 0 900 900" fill="none" aria-hidden="true">
-        <circle class="ring" cx="450" cy="450" r="430" stroke="#E0843A" stroke-width="2" />
-        <circle cx="450" cy="450" r="330" fill="#E0843A" opacity=".1" />
-        <g stroke="#E0843A" stroke-width="2" opacity=".55">
+        <circle class="ring" cx="450" cy="450" r="430" stroke="#7D8796" stroke-width="2" />
+        <circle cx="450" cy="450" r="330" fill="#A7B0BE" opacity=".08" />
+        <g stroke="#7D8796" stroke-width="2" opacity=".55">
           <path d="M120 450H300L360 390H520L580 450H780" />
           <path d="M180 330H320L380 270H640" />
           <path d="M200 590H400L450 640H700" />
         </g>
-        <rect x="620" y="150" width="150" height="130" rx="6" fill="#161C24" stroke="#E0843A" stroke-width="2" />
-        <circle cx="695" cy="215" r="18" fill="#E0843A" />
+        <rect x="620" y="150" width="150" height="130" rx="6" fill="#161C24" stroke="#7D8796" stroke-width="2" />
+        <circle cx="695" cy="215" r="18" fill="#A7B0BE" />
       </svg>
       <div class="w">
         <div>
           <h1>Hardware and firmware development, from brief to production.</h1>
-          <p class="lead">One engineering team for PCB design, embedded firmware, embedded Linux and enclosures. Bring us a single discipline or the whole product.</p>
+          <p class="lead">PCB design, embedded firmware, embedded Linux and enclosures, from one team.</p>
           <div class="hcta">
             <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="hero">Get your free First Look</a>
             <a class="hero-link" href="#work">See our work</a>
