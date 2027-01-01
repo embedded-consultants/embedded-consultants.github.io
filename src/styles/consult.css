@@ -75,11 +75,15 @@ header {
 .home-hero .w { grid-template-columns: 1fr; }
 .home-hero h1 { max-width: 16ch; }
 .hero-link {
-  color: var(--ink);
+  color: var(--copper-deep);
   font-weight: 700;
   text-decoration: none;
 }
-.hero-link:hover { color: var(--copper-deep); }
+.hero-link:hover {
+  color: var(--copper-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .c-hero h1 {
   font-family: var(--f-head);
   font-weight: 300;
@@ -245,7 +249,16 @@ header {
   white-space: nowrap;
   color: var(--copper-deep);
 }
-.more::after { content: " →"; color: inherit; }
+.more::after { content: " →"; color: inherit; display: inline-block; }
+.more:hover {
+  color: var(--copper-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.more:hover::after { transform: translateX(3px); }
+.more.has-arrow::after { content: none; }
+.arr { display: inline-block; }
+a:hover .arr { transform: translateX(3px); }
 
 .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
 .svc.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -382,7 +395,18 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 .cta-band h2 { font-size: clamp(36px, 4vw, 54px); font-weight: 300; max-width: 12ch; margin: 0; color: var(--ink); }
 .cta-band h2 b { font-weight: 700; }
 .cta-band p { margin: 0 0 18px; font-size: 18px; color: var(--body); }
-.cta-band .mail { font-weight: 700; color: var(--copper-deep); white-space: nowrap; }
+.cta-band .mail-line { margin: 12px 0 0; font-size: 16px; color: var(--body); }
+.cta-band .mail {
+  font-weight: 700;
+  color: var(--copper-deep);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cta-band .mail:hover {
+  color: var(--copper-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .cta-band .btn-primary { margin-right: 14px; }
 .cta-band .more,
 .cta-band .more::after { color: var(--copper-deep); }
@@ -402,17 +426,6 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 .site-foot a { color: inherit; text-decoration: none; min-height: 0; display: inline; }
 .site-foot .soc a { display: flex; }
 .site-foot a:hover { color: var(--copper-deep); }
-.site-foot a.btn,
-.site-foot a.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  color: #1d1d1f;
-  background: var(--o);
-}
-.site-foot a.btn:hover,
-.site-foot a.btn-primary:hover { color: #1d1d1f; background: #e8944e; }
 .soc { display: flex; gap: 10px; margin-top: 18px; }
 .soc a {
   width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%;
@@ -452,8 +465,17 @@ html.motion .pcard:hover, html.motion .note-card:hover {
 .plug-band h2 b { font-weight: 700; color: var(--ink); }
 .plug-band p { color: var(--body); max-width: 40em; margin: 0 0 22px; }
 .plug-band .hcta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.team-link { margin: 28px 0 0; }
-.team-link a { font-weight: 700; color: var(--copper-deep); text-decoration: none; }
+.team-link { margin: 28px 0 0; color: var(--body); }
+.team-link a {
+  font-weight: 700;
+  color: var(--copper-deep);
+  text-decoration: none;
+}
+.team-link a:hover {
+  color: var(--copper-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .c-hero .lead a { color: var(--copper-deep); text-decoration: underline; text-underline-offset: 3px; }
 .cta-band .more, .c-hero .more { white-space: normal; display: inline-block; margin-top: 12px; }
 
@@ -646,10 +668,14 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
   margin: 20px 0 28px;
 }
 .page-home .hero-link {
-  color: var(--ink);
+  color: var(--copper-deep);
   font-weight: 600;
 }
-.page-home .hero-link:hover { color: var(--copper-deep); }
+.page-home .hero-link:hover {
+  color: var(--copper-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .page-home .proof-strip .s b { color: var(--ink); }
 .page-home .partners img,
 .page-home .proof-strip .partners img {
@@ -670,11 +696,8 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 .page-home .cta-band h2,
 .page-home .cta-band h2 b { color: var(--ink); }
 .page-home .cta-band p { color: var(--body); }
-.page-home .cta-band .mail {
-  display: inline-block;
-  margin-top: 12px;
-  color: var(--copper-deep);
-}
+.page-home .cta-band .mail-line { color: var(--body); }
+.page-home .cta-band .mail { color: var(--copper-deep); }
 .page-home .cta-band .btn-primary,
 .page-home .cta-band .btn-primary:hover {
   background: var(--o);
@@ -688,4 +711,8 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 }
 html.motion .page-home .pcard:hover {
   box-shadow: 0 16px 36px -22px rgba(29, 29, 31, 0.22);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .more::after,
+  .arr { transition: transform 0.15s ease; }
 }

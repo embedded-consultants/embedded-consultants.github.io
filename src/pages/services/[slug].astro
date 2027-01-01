@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DiscCta from '../../components/DiscCta.astro';
+import ClosingMail from '../../components/ClosingMail.astro';
 import GeoScopeTable from '../../components/GeoScopeTable.astro';
 import Partners from '../../components/Partners.astro';
 import { breadcrumb, faqPage, graph } from '../../lib/schema';
@@ -166,7 +167,7 @@ const service = {
         <div>
           <p>{page.finalText}</p>
           <DiscCta discipline={ctaDiscipline} location={page.slug} />
-          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <ClosingMail />
         </div>
       </div>
     </section>

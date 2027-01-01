@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DiscCta from '../../components/DiscCta.astro';
+import ClosingMail from '../../components/ClosingMail.astro';
 import GeoScopeTable from '../../components/GeoScopeTable.astro';
 import { breadcrumb, faqPage, graph, webPageFor } from '../../lib/schema';
 import { site } from '../../config';
@@ -225,7 +226,7 @@ const cards = [
         <div>
           <p>A short brief is enough. So are half-finished files.</p>
           <DiscCta location="services" />
-          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <ClosingMail />
         </div>
       </div>
     </section>

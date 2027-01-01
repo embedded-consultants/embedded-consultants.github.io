@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Partners from '../components/Partners.astro';
+import ClosingMail from '../components/ClosingMail.astro';
 import { site } from '../config';
 import { projects, services } from '../data/home';
 import { breadcrumb, graph, serviceList, webPage } from '../lib/schema';
@@ -44,7 +45,7 @@ const disciplines = [
             <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="hero">Get your free First Look</a>
             <a class="hero-link" href="#work">See our work</a>
           </div>
-          <p class="pit-micro">Free 30-minute call, followed by a one-page written assessment.</p>
+          <p class="pit-micro">Free 30-minute call, then a one-page written assessment.</p>
         </div>
       </div>
     </header>
@@ -76,7 +77,7 @@ const disciplines = [
           ))}
         </div>
         <p class="team-link" data-reveal>Industrial, consumer, automotive and medical products.</p>
-        <p class="team-link" data-reveal>Short on engineers? <a href="/plug-in-team/">See how our plug-in team works.</a></p>
+        <p class="team-link" data-reveal>Short on engineers? <a href="/plug-in-team/">See how our plug-in team works <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -84,7 +85,7 @@ const disciplines = [
       <div class="w">
         <div class="sh" data-reveal>
           <h2>Selected <b>work</b></h2>
-          <a class="more" href="/portfolio/">View all projects</a>
+          <a class="more has-arrow" href="/portfolio/">View all projects <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="cards3w">
           {selected.map((project) => (
@@ -105,8 +106,8 @@ const disciplines = [
       <section class="c-sec note-row" id="blog">
         <div class="w">
           <div class="sh" data-reveal>
-            <h2>Latest <b>notes</b></h2>
-            <a class="more" href="/blog/">All insights</a>
+            <h2>Latest <b>insights</b></h2>
+            <a class="more has-arrow" href="/blog/">All insights <span class="arr" aria-hidden="true">→</span></a>
           </div>
           <ul class="note-titles">
             {posts.map((post) => (
@@ -123,7 +124,7 @@ const disciplines = [
         <div>
           <p>A short brief is enough. A senior engineer replies within one business day, and we sign an NDA before you share files.</p>
           <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="home-end">Get your free First Look</a>
-          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <ClosingMail />
         </div>
       </div>
     </section>

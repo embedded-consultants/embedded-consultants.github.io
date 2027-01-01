@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ClosingMail from '../components/ClosingMail.astro';
 import { breadcrumb, faqPage, graph } from '../lib/schema';
 import { absolute, site } from '../config';
 
@@ -61,7 +62,7 @@ const gates = [
           <p class="lead"><a href="/services/pcb-design/">Hardware</a>, <a href="/services/pcb-design/">PCB</a>, <a href="/services/embedded-firmware/">firmware</a>, <a href="/services/embedded-software/">embedded software</a> and <a href="/services/mechanical-design/">mechanical</a> from one team, for a date that is already committed and a team that is not. A free First Look is a 30-minute call, then a one-page written assessment within one business day. NDA first. The 5-Day Project Verdict is optional: a skill and headcount gap map, ranked risks, and a gate plan with a fixed price for the first gates.</p>
           <div class="hcta">
             <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing">Get your free First Look</a>
-            <a class="more" href={verdictHref} data-cta="verdict" data-cta-location="landing">Order the 5-Day Project Verdict →</a>
+            <a class="more has-arrow" href={verdictHref} data-cta="verdict" data-cta-location="landing">Order the 5-Day Project Verdict <span class="arr" aria-hidden="true">→</span></a>
           </div>
           <p class="pit-micro">Free 30-minute call · written First Look within 1 business day · NDA before you share anything</p>
         </div>
@@ -168,7 +169,7 @@ const gates = [
         <div>
           <p>A short brief is enough. So are half-finished files and a vague idea of what went wrong. We reply within one business day, sign an NDA before you share anything confidential, and you'll get a written First Look after a free 30-minute call.</p>
           <a class="btn btn-primary" href="/contact/" data-cta="first_look" data-cta-location="landing">Get your free First Look</a>
-          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <ClosingMail />
           <p class="pit-micro">NDA first · Reply within one business day</p>
         </div>
       </div>
