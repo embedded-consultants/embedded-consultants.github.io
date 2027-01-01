@@ -13,12 +13,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-INK = (14, 17, 22, 255)
-PAPER = (247, 246, 242, 255)
-COPPER = (217, 112, 43, 255)
-MIST = (163, 169, 179, 255)
-GRAPHITE = (22, 26, 33, 255)
-LINE = (42, 48, 58, 255)
+INK = (29, 29, 31, 255)
+PAPER = (255, 255, 255, 255)
+COPPER = (224, 132, 58, 255)
+MIST = (110, 110, 115, 255)
+GRAPHITE = (245, 245, 247, 255)
+LINE = (210, 210, 215, 255)
 
 SORA = ROOT / "scripts" / "fonts" / "Sora-Variable.ttf"
 INTER = Path("/usr/share/fonts/truetype/macos/Inter-SemiBold.ttf")
@@ -73,30 +73,19 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.FreeTypeFont, wid
     return lines
 
 
-def og_card(path: Path, eyebrow: str, title: str, footer: str) -> None:
+def og_card(path: Path, eyebrow: str, title: str, footer: str, description: str = "") -> None:
     w, h = 1200, 630
-    image = Image.new("RGBA", (w, h), INK)
+    image = Image.new("RGBA", (w, h), PAPER)
     draw = ImageDraw.Draw(image)
-    # Schematic grid, fading toward the left so the type stays clear.
     for x in range(0, w, 48):
-        shade = 32 + int(18 * (x / w))
-        draw.line([(x, 0), (x, h)], fill=(shade, shade + 4, shade + 10, 255))
+        draw.line([(x, 0), (x, h)], fill=(245, 245, 247, 255))
     for y in range(0, h, 48):
-        draw.line([(0, y), (w, y)], fill=(32, 36, 44, 255))
-    fade = Image.new("L", (w, h), 0)
-    fade_draw = ImageDraw.Draw(fade)
-    fade_draw.rectangle((0, 0, 820, h), fill=210)
-    fade_draw.rectangle((820, 0, w, h), fill=80)
-    fade = fade.filter(ImageFilter.GaussianBlur(40))
-    veil = Image.new("RGBA", (w, h), INK)
-    image = Image.composite(veil, image, fade)
-    draw = ImageDraw.Draw(image)
+        draw.line([(0, y), (w, y)], fill=(245, 245, 247, 255))
 
-    # Copper trace ornament on the right.
-    draw.line([(860, 90), (1080, 90), (1120, 130), (1120, 520)], fill=COPPER, width=3)
+    draw.line([(860, 90), (1080, 90), (1120, 130), (1120, 520)], fill=LINE, width=3)
     draw.ellipse((1112, 512, 1128, 528), fill=COPPER)
     draw.line([(900, 180), (1040, 180), (1080, 220)], fill=LINE, width=2)
-    draw.rounded_rectangle((930, 250, 1110, 420), radius=16, outline=COPPER, width=3)
+    draw.rounded_rectangle((930, 250, 1110, 420), radius=16, outline=LINE, width=3)
     draw.rounded_rectangle((968, 286, 1072, 384), radius=8, outline=COPPER, width=2)
 
     mark = Path("/tmp/ec-wordmark-og.png")
@@ -105,7 +94,7 @@ def og_card(path: Path, eyebrow: str, title: str, footer: str) -> None:
         logo = resize_height(logo, 40)
         image.alpha_composite(logo, (72, 58))
 
-    draw.text((72, 150), eyebrow.upper(), font=mono(22), fill=COPPER)
+    draw.text((72, 150), eyebrow.upper(), font=mono(22), fill=MIST)
 
     face = font(64, 600)
     lines = wrap(draw, title, face, 760)
@@ -114,10 +103,19 @@ def og_card(path: Path, eyebrow: str, title: str, footer: str) -> None:
         lines = wrap(draw, title, face, 760)
     y = 210
     for line in lines:
-        draw.text((72, y), line, font=face, fill=PAPER)
+        draw.text((72, y), line, font=face, fill=INK)
         y += int(face.size * 1.18)
 
-    draw.line([(72, 560), (420, 560)], fill=COPPER, width=3)
+    if description:
+        desc_face = font(24, 400)
+        y += 12
+        for line in wrap(draw, description, desc_face, 760)[:2]:
+            if y > 500:
+                break
+            draw.text((72, y), line, font=desc_face, fill=MIST)
+            y += 32
+
+    draw.line([(72, 560), (420, 560)], fill=LINE, width=3)
     draw.text((72, 574), footer, font=mono(20), fill=MIST)
     path.parent.mkdir(parents=True, exist_ok=True)
     image.convert("RGB").save(path, "PNG", optimize=True)
@@ -202,7 +200,7 @@ def prepare_og() -> None:
     cards = [
         (
             "og-default.png",
-            "Embedded Consultants  ·  Novi Sad",
+            "Embedded Consultants",
             "Electronic products, engineered from idea to production.",
             "embedded-consultants.com",
         ),

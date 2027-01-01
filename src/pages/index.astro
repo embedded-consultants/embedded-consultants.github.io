@@ -26,15 +26,15 @@ const disciplines = [
   <main id="main">
     <header class="c-hero home-hero">
       <svg class="circ" viewBox="0 0 900 900" fill="none" aria-hidden="true">
-        <circle class="ring" cx="450" cy="450" r="430" stroke="#7D8796" stroke-width="2" />
-        <circle cx="450" cy="450" r="330" fill="#A7B0BE" opacity=".08" />
-        <g stroke="#7D8796" stroke-width="2" opacity=".55">
+        <circle class="ring" cx="450" cy="450" r="430" stroke="#d2d2d7" stroke-width="2" />
+        <circle cx="450" cy="450" r="330" fill="#d2d2d7" opacity=".18" />
+        <g stroke="#6e6e73" stroke-width="2" opacity=".35">
           <path d="M120 450H300L360 390H520L580 450H780" />
           <path d="M180 330H320L380 270H640" />
           <path d="M200 590H400L450 640H700" />
         </g>
-        <rect x="620" y="150" width="150" height="130" rx="6" fill="#161C24" stroke="#7D8796" stroke-width="2" />
-        <circle cx="695" cy="215" r="18" fill="#A7B0BE" />
+        <rect x="620" y="150" width="150" height="130" rx="6" fill="#ffffff" stroke="#6e6e73" stroke-width="2" />
+        <circle cx="695" cy="215" r="18" fill="#6e6e73" />
       </svg>
       <div class="w">
         <div>
@@ -69,7 +69,7 @@ const disciplines = [
           {disciplines.map((item, i) => (
             <a class="svc-card" href={item.href} data-reveal>
               <span class="no">0{i + 1}</span>
-              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0E1116" stroke-width="2" aria-hidden="true" set:html={item.icon} />
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#1d1d1f" stroke-width="2" aria-hidden="true" set:html={item.icon} />
               <h3>{item.service.title}</h3>
               <p>{item.service.text}</p>
             </a>
